@@ -1,0 +1,22 @@
+<head class="insert" th:insert="@{/Application/Components/login_header}" />
+
+<div class="content-wrapper full-page-wrapper d-flex align-items-center auth login-bg">
+    <div class="card col-lg-4 mx-auto">
+        <div class="card-body px-5 py-5">
+            <h3 class="card-title text-left mb-3">2FA</h3>
+            <form method="post">
+                <div class="form-group">
+                    <label>Enter Google Authenticator Code</label>
+                    <input name="username" type="text" class="form-control p_input" required>
+                </div>
+
+                <div class="text-center">
+                    <button style="width: 100%;" type="submit" class="btn btn-primary btn-block enter-btn">Login</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+
+<ftr class="insert" th:insert="@{/Application/Components/login_footer}" />

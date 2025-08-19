@@ -1,0 +1,369 @@
+<hdr class="insert" th:insert="@{/Admin/Components/panel_header}" />
+
+
+
+
+<!-- partial -->
+<div class="main-panel">
+  <div class="content-wrapper">
+    <div class="page-header">
+      <h3 class="page-title">
+                <span class="page-title-icon bg-gradient-primary text-white mr-2">
+                  <i class="mdi mdi-package-variant-closed"></i>
+                </span><span th:text="#{label.storenewpost}"/>
+      </h3>
+    </div>
+
+    <div class="row">
+
+      <div class="col-lg-12 grid-margin stretch-card">
+        <div class="card">
+          <div class="card-body">
+            <form enctype="multipart/form-data" class="forms-sample" method="post" action="/Admin/Panel/Store/NewStore/Done">
+
+              <div class="form-group">
+                <label for="exampleInputUsername1" th:text="#{label.title}"/>
+                <input type="text" class="form-control" id="exampleInputUsername1" th:placeholder="#{label.title}" name="title" required>
+              </div>
+
+              <div class="form-group">
+                <label for="exampleInputUsername1" th:text="#{label.category}"/>
+                <select class="form-control" name="category" required>
+                    <option th:each="category : ${categories}" th:value="${category.getId()}" th:text="${category.getTitle()}"/>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="exampleInputUsername1" th:text="#{label.status}"/>
+                <select class="form-control" name="visible" required>
+                  <option value="1" th:text="#{label.active}"/>
+                  <option value="0" th:text="#{label.deactive}">
+                </select>
+              </div>
+
+
+              <div class="form-group">
+                <label for="exampleInputUsername1" th:text="#{label.price}"/>
+                <input type="number" class="form-control" id="exampleInputUsername1" th:placeholder="#{label.price}" name="price" required>
+              </div>
+
+
+              <!--type start-->
+              <div>
+                <div class="form-group">
+                  <label for="exampleInputUsername1" th:text="#{label.type}"/>
+                  <select onchange="onchnage_store_type(this)" id="store_type_combo" class="form-control" placeholder="{{__('all_strings.image_addrs')}}" name="type">
+                    <option value="PRODUCT" th:text="#{label.product}"/>
+                    <option value="FILE" th:text="#{label.file}"/>
+                  </select>
+                </div>
+
+                <!--On change store type event start-->
+                <script>
+
+                                    function onchnage_store_type(e){
+
+                                        var store_type_combo=window.document.getElementById("store_type_combo");
+                                        var file_upload = window.document.getElementById("file_upload");
+                                        var file_product=window.document.getElementById("file_product");
+
+                                        if(store_type_combo.value=="FILE")
+                                        {
+                                            file_upload.style.display="block";
+                                            file_product.required=true;
+                                        }
+                                        else
+                                        {
+                                            file_upload.style.display="none";
+                                            file_product.required=false;
+                                        }
+
+                                    }
+
+                                </script>
+                <!--On change store type event end-->
+
+                <div class="form-group" id="file_upload" style="display: none;">
+                  <label for="exampleInputPassword1" th:text="#{label.file}"/>
+                  <input type="file" class="form-control" id="file_product" name="file">
+                </div>
+              </div>
+              <!--type end-->
+
+              <!--Image upload start-->
+              <div>
+                <div class="form-group">
+                  <label for="exampleInputUsername1"  th:text="#{label.imageupload}"/>
+                  <div style="display: flex;">
+                    <label style="width: 60px;cursor: pointer;color: white;border-radius:3px;font-size: 18px;height: 35px;background: var(--primary);display: flex;justify-content: center;align-items: center;">
+                      +
+                      <input type="file" onchange="upload_store_image(this)" style="display: none;margin : 7px;height: 40px;" class="btn btn-gradient-primary mr-2"/>
+                    </label>
+                  </div>
+                </div>
+
+                <div id="uploaded_image_box" style="display: flex;">
+
+                </div>
+
+                <input type="hidden" id="store_photos" value="" name="all_images"/>
+
+                <!--wait area start-->
+                <div id="wait_panel" style="display: none;z-index: 999999999;position: fixed;top: 0;left: 0;width: 100%;height: 100vh;background: #66666699;">
+                </div>
+                <!--wait area end-->
+
+                <script>
+
+                                    var images_and_id_array=[];
+                                    var index=0;
+
+                                    //upload file
+                                    function upload_store_image(e)
+                                    {
+                                        var F = new FormData();
+                                        F.append('UploadFile', e.files[0]);
+
+                                        //Ajax start
+                                        var xhttp = new XMLHttpRequest();
+                                        var store_photos=window.document.getElementById("store_photos");
+                                        var upload_wait_box=window.document.getElementById("wait_panel");
+                                        var uploaded_image_box=window.document.getElementById("uploaded_image_box");
+
+                                        upload_wait_box.style.display="block";
+
+                                        xhttp.onreadystatechange=function () {
+                                            if(this.readyState==4 && this.status==200)
+                                            {
+                                                console.log(this.responseText);
+                                                store_photos.value+=JSON.parse(this.responseText).file_id+",";
+                                                upload_wait_box.style.display="none";
+                                                const [file] = e.files
+                                                uploaded_image_box.innerHTML+="<div class='preview_upload_imgae_div'><btn onclick='remove_store_image(this,\""+JSON.parse(this.responseText).file_hash+"\")' class='preview_upload_imgae_btn'><i class='mdi mdi-delete'></i></btn><img width='250px' src='"+URL.createObjectURL(file)+"'/></div>";
+                                                images_and_id_array.push([JSON.parse(this.responseText).file_id,file]);
+                                            }
+                                        };
+
+                                        xhttp.open("Post","/File/Upload",true);
+                                        xhttp.setRequestHeader("Cache-Control", "no-cache");
+                                        xhttp.setRequestHeader("X-Requested-With", "XMLHttpRequest");
+
+                                        xhttp.send(F);
+                                        //Ajax end
+
+                                    }
+                                    //upload end
+
+                                    //remove uploaded a image start
+                                    function remove_store_image(e,indexx)
+                                    {
+                                        var uploaded_image_box=window.document.getElementById("uploaded_image_box");
+                                        var temp=images_and_id_array;
+                                        images_and_id_array=[];
+                                        uploaded_image_box.innerHTML="";
+                                        for(var i=0;i<temp.length;i++)
+                                        {
+                                            var data=temp[i];
+                                            if(data[0]!=parseInt(indexx))
+                                            {
+                                                images_and_id_array.push(data);
+                                            }
+                                        }
+
+                                        for(var i=0;i<images_and_id_array.length;i++)
+                                        {
+                                            var data=images_and_id_array[i];
+                                            uploaded_image_box.innerHTML+="<div class='preview_upload_imgae_div'><btn onclick='remove_store_image(this,\""+data[0]+"\")' class='preview_upload_imgae_btn'><i class='mdi mdi-delete'></i></btn><img width='250px' src='"+URL.createObjectURL(data[1])+"'/></div>";
+                                        }
+
+                                        var store_photos=window.document.getElementById("store_photos");
+                                        var sval=store_photos.value;
+                                        sval=sval.replace(indexx+",","");
+                                        store_photos.value=sval;
+
+                                    }
+                                    //remove uploaded a image end
+
+                                </script>
+                <style>
+
+                                    .preview_upload_imgae_div
+                                    {
+                                        width: 250px;
+                                        margin:14px;
+                                        cursor: pointer;
+                                        display: flex;
+                                        justify-content: center;
+                                        align-items: center;
+                                    }
+
+                                    .preview_upload_imgae_btn
+                                    {
+                                        position: absolute;
+                                        color: red;
+                                        font-size: 36px;
+                                        display: none;
+                                    }
+
+                                    .preview_upload_imgae_div:hover .preview_upload_imgae_btn
+                                    {
+                                        display: block;
+                                    }
+
+                                    .preview_upload_imgae_div>btn>i{
+                                        color: #F00;
+                                    }
+
+                                </style>
+              </div>
+              <!--Image upload end-->
+
+              <br>
+              <br>
+
+
+              <!--attr start-->
+              <div>
+                <div class="form-group">
+                  <label for="exampleInputUsername1"  th:text="#{label.attributes}"/>
+                  <div style="display: flex;">
+                    <input type="text" style="margin: 5px" class="form-control" id="attr_imageaddress" th:placeholder="#{label.key}">
+                    <input type="text" style="margin: 5px" class="form-control" id="attr_imagelink" th:placeholder="#{label.value}">
+                    <btn onclick="AddNewattr(this)" style="margin : 7px;height: 40px;" class="btn btn-gradient-primary mr-2">+</btn>
+                  </div>
+                </div>
+                <input value="[]" name="attr" type="hidden" style="margin: 5px" class="form-control" id="attr_input" placeholder="{{__('all_strings.imageaddress')}}">
+                <div class="form-group">
+                  <label for="exampleInputUsername1" th:text="#{label.attributes}"/>
+
+                  <table class="table">
+                    <thead>
+                    <tr>
+                      <th th:text="#{label.key}"/>
+                      <th th:text="#{label.value}"/>
+                      <th th:text="#{label.event}"/>
+                    </tr>
+                    </thead>
+                    <tbody id="attr_table_content">
+
+                    </tbody>
+                  </table>
+
+                </div>
+              </div>
+              <script>
+
+
+                                //load event start
+                                window.addEventListener('load',function (e) {
+
+                                    //get load slider
+                                    attr_load(e);
+
+                                });
+                                //load event end
+
+
+                                //get on click add new slider item start
+                                function AddNewattr(e){
+                                    var attr_input=window.document.getElementById("attr_input");
+                                    var attr_imagelink=window.document.getElementById("attr_imagelink");
+                                    var attr_imageaddress=window.document.getElementById("attr_imageaddress");
+
+                                    var attr_input_json=JSON.parse(attr_input.value);
+
+                                    var n_js={"key":attr_imageaddress.value,"value":attr_imagelink.value};
+                                    attr_input_json.push(n_js);
+
+                                    attr_input.value=JSON.stringify(attr_input_json);
+
+                                    attr_imageaddress.value=attr_imagelink.value="";
+
+                                    attr_load(e);
+                                }
+                                //get on click add new slider item end
+
+
+                                //load all silders function start
+                                function attr_load(e){
+                                    var attr_input=window.document.getElementById("attr_input");
+                                    var attr_input_js=JSON.parse(attr_input.value);
+                                    var attr_table_content=window.document.getElementById("attr_table_content");
+
+                                    attr_table_content.innerHTML="";
+
+                                    for(var i=0;i<attr_input_js.length;i++)
+                                    {
+                                        attr_table_content.innerHTML+="<tr><td><a href='"+attr_input_js[i].address+"'><i class='mdi mdi-image'/></a></td><td><a href='"+attr_input_js[i].link+"'><i class='mdi mdi-link'/></a></td><td><btn style='color: #F00;cursor: pointer;' onclick='get_remove_attr("+i+")'>-</btn></td></tr>";
+                                    }
+                                }
+
+                                function attr_load(){
+                                    var attr_input=window.document.getElementById("attr_input");
+                                    var attr_input_js=JSON.parse(attr_input.value);
+                                    var attr_table_content=window.document.getElementById("attr_table_content");
+
+                                    attr_table_content.innerHTML="";
+
+                                    for(var i=0;i<attr_input_js.length;i++)
+                                    {
+                                        attr_table_content.innerHTML+="<tr><td>"+attr_input_js[i].key+"</td><td>"+attr_input_js[i].value+"</td><td><btn style='color: #F00;cursor: pointer;' onclick='get_remove_attr("+i+")'>-</btn></td></tr>";
+                                    }
+                                }
+                                //load all silders function end
+
+
+                                //get remove slider item start
+                                function get_remove_attr(index)
+                                {
+                                    var attr_input=window.document.getElementById("attr_input");
+                                    var attr_input_js=JSON.parse(attr_input.value);
+                                    delete attr_input_js[index];
+
+                                    var result=JSON.stringify(attr_input_js);
+                                    result=result.replaceAll(",null","");
+                                    result=result.replaceAll("null,","");
+                                    result=result.replaceAll(",null,",",");
+
+                                    attr_input.value=result;
+
+                                    attr_load();
+
+                                }
+                                //get remove slider item end
+
+
+                            </script>
+              <!--attr end-->
+
+
+              <br>
+              <br>
+
+              <div class="form-group">
+                <label for="exampleInputUsername1" th:text="#{label.attributes}"/>
+                <textarea style="height: 150px;" class="form-control" id="exampleInputUsername1" name="cntent"></textarea>
+              </div>
+
+
+
+              <button type="submit" style="width: 100%;" class="btn btn-gradient-primary mr-2" th:text="#{label.done}"/>
+
+            </form>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+  <!-- content-wrapper ends -->
+
+
+
+
+
+
+<hdr class="insert" th:insert="@{/Admin/Components/panel_footer}" />
+
+

@@ -1,0 +1,92 @@
+.dash_height_order_and_crency
+{
+    height: 400px;
+}
+
+.dash_height_kycstatus_and_crency
+{
+    height: 550px;
+}
+
+.footer a
+{
+    text-decoration: none;
+}
+
+.me-4, .rtl .navbar .navbar-menu-wrapper .search-field
+{
+    margin-right: 0 !important;
+}
+
+.kyc_text
+{
+    width: 100%;
+}
+
+.kyc_text>*
+{
+    text-align: left;
+}
+
+*::-webkit-scrollbar {
+    display: none;
+}
+
+body::-webkit-scrollbar {
+    width: 10px;
+    display: block;
+    background: transparent;
+}
+
+body::-webkit-scrollbar-track {
+    border-radius: 5px;
+}
+
+body::-webkit-scrollbar-thumb {
+    background-color: #888; /* Change this to your desired thumb color */
+    border-radius: 2px;
+}
+
+.dropdown .dropdown-menu .dropdown-item {
+    font-size: 1rem;
+    padding: 8px 10px;
+    display: flex;
+    justify-content: left;
+    align-items: center;
+}
+
+.action-menu-item-icon
+{
+    margin-right: 10px;
+}
+
+@media screen and (max-width : 1024px)
+{
+    .dash_height_order_and_crency,.dash_height_kycstatus_and_crency
+    {
+        height: auto;
+    }
+}
+
+.p_input
+{
+    color: #FFF;
+}
+
+.form-control:focus
+{
+    background-color: #FFF;
+}
+
+.content-wrapper
+{
+    height: 100vh;
+}
+
+.form-group label
+{
+    font-size: 0.875rem;
+    line-height: 1;
+    vertical-align: top;
+    margin-bottom: 10px;
+}
