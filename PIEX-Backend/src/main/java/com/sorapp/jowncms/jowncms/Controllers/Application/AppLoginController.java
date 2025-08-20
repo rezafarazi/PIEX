@@ -21,6 +21,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.http.server.ServletServerHttpRequest;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -59,6 +60,11 @@ public class AppLoginController
         ModelAndView response=new ModelAndView();
         response.addObject("title","PIEX | Login");
 
+        if(CheckLogin(request))
+        {
+            response.setViewName("redirect:/User/Panel/Dashboard");
+        }
+
         response.setViewName("Application/login");
         return response;
     }
@@ -66,6 +72,11 @@ public class AppLoginController
     @PostMapping("/Login")
     public String Login(String username, String password, HttpServletResponse response, HttpServletRequest request)
     {
+        if(CheckLogin(request))
+        {
+            return "redirect:/User/Panel/Dashboard";
+        }
+
         try
         {
             String pass = Hashing.sha256().hashString(password, StandardCharsets.UTF_8).toString();
@@ -117,6 +128,12 @@ public class AppLoginController
     public ModelAndView Login2AF(HttpServletRequest request)
     {
         ModelAndView response=new ModelAndView();
+
+        if(CheckLogin(request))
+        {
+            response.setViewName("redirect:/User/Panel/Dashboard");
+        }
+
         response.addObject("title","PIEX | 2AF Login");
         response.setViewName("Application/auth2flogin");
         return response;
@@ -125,6 +142,11 @@ public class AppLoginController
     @PostMapping("/Login2F")
     public String Login2AFSubmit(HttpServletRequest request,HttpServletResponse response,String twofpass) throws Exception
     {
+        if(CheckLogin(request))
+        {
+            return "redirect:/User/Panel/Dashboard";
+        }
+
         String Token=request.getSession().getAttribute("lgt").toString();
         user_data = User_Services.LoginByToken(Token);
 
@@ -168,6 +190,22 @@ public class AppLoginController
 
 
 
+
+    public boolean CheckLogin(HttpServletRequest request)
+    {
+        Cookie []cookies=request.getCookies();
+        String auth="";
+
+        for(int i=0;i<cookies.length;i++)
+        {
+            if(cookies[i].getName().equals("auth"))
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
 
 
 }

@@ -40,6 +40,12 @@ public class AppSignupController
     public ModelAndView Signup(HttpServletRequest request)
     {
         ModelAndView response=new ModelAndView();
+
+        if(CheckLogin(request))
+        {
+            response.setViewName("redirect:/User/Panel/Dashboard");
+        }
+
         response.addObject("title","PIEX | Signup");
         response.setViewName("Application/signup_step_1");
 
@@ -116,6 +122,23 @@ public class AppSignupController
         {
             return "redirect:/Signup?message=Verify code is wrong.";
         }
+    }
+
+
+    public boolean CheckLogin(HttpServletRequest request)
+    {
+        Cookie []cookies=request.getCookies();
+        String auth="";
+
+        for(int i=0;i<cookies.length;i++)
+        {
+            if(cookies[i].getName().equals("auth"))
+            {
+                return true;
+            }
+        }
+
+        return false;
     }
 
 }
