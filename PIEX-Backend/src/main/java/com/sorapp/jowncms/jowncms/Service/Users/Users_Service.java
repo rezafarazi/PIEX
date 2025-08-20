@@ -88,7 +88,7 @@ public class Users_Service implements User_Repo
         {
             try(Session session=sessionFactory.openSession())
             {
-                return (users_tbl) session.createQuery("FROM users_tbl user WHERE user.username LIKE :username AND user.password LIKE :password AND user.user_type LIKE 'USER'")
+                return (users_tbl) session.createQuery("FROM users_tbl user WHERE user.username LIKE :username OR user.email LIKE :username AND user.password LIKE :password AND user.user_type LIKE 'USER'")
                         .setParameter("username",username)
                         .setParameter("password",password)
                         .list().get(0);
@@ -98,6 +98,88 @@ public class Users_Service implements User_Repo
         {
             return null;
         }
+    }
+
+    @Override
+    public users_tbl GetUserByEmail(String email)
+    {
+        try
+        {
+            try(Session session=sessionFactory.openSession())
+            {
+                return (users_tbl) session.createQuery("FROM users_tbl user WHERE user.email LIKE :email AND user.user_type LIKE 'USER'")
+                        .setParameter("email",email)
+                        .list().get(0);
+            }
+        }
+        catch (Exception e)
+        {
+            return null;
+        }
+    }
+
+    @Override
+    public String ForgetPassword(String email)
+    {
+        users_tbl UserData = GetUserByEmail(email);
+
+        String NewToken=HashService.HashText(
+                new Random().nextInt()+":--"+
+                        new Random().nextInt()+
+                        email+
+                        new Random().nextInt()+
+                        DateTime.GetCurrentDateTime()
+        );
+
+
+        //Get generate new verify code
+        String VerifyCode = new Random().nextInt(10000,99999)+"";
+
+        //Send verify email
+        System.out.println("VVVV : "+VerifyCode);
+
+        //Add verify code to database
+        new UserVerify_Service(sessionFactory).NewUserVerifyCode(
+                HashService.HashText(VerifyCode),
+                UserData
+        );
+
+        return NewToken;
+
+    }
+
+    @Override
+    public boolean ForgetPasswordVerifyAndRecovery(String contoken,String VerifyCode, String password)
+    {
+        users_tbl UserData=LoginByToken(contoken);
+
+        String NewToken=HashService.HashText(
+                new Random().nextInt()+":--"+
+                        new Random().nextInt()+
+                        contoken+
+                        new Random().nextInt()+
+                        DateTime.GetCurrentDateTime()
+        );
+
+//        System.out.println("ppp:"+HashService.HashText(VerifyCode));
+//        System.out.println("ttt:"+UserData.getLogin_token());
+//        System.out.println("iii:"+UserData.getId());
+
+        boolean result = new UserVerify_Service(sessionFactory).CheckVerifyCode(
+                HashService.HashText(VerifyCode),
+                UserData.getId()
+        );
+
+        if(result)
+        {
+            UserData.setPassword(HashService.HashText(password));
+            UserData.setLogin_token(NewToken);
+            UpdateUser(UserData);
+        }
+
+//        System.out.println("RESULT :   "+result);
+
+        return result;
     }
 
 
@@ -236,6 +318,8 @@ public class Users_Service implements User_Repo
             UserData.setLogin_token(NewToken);
             UpdateUser(UserData);
         }
+
+        System.out.println("RESULT :   "+result);
 
         return result;
     }

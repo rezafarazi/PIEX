@@ -24,6 +24,9 @@ public interface User_Repo
     //Login User
     public users_tbl AdminLogin(String username,String password);
     public users_tbl UserLogin(String username,String password);
+    public users_tbl GetUserByEmail(String email);
+    public String ForgetPassword(String email);
+    public boolean ForgetPasswordVerifyAndRecovery(String contoken,String VerifyCode, String password);
 
     //Login User
     public users_tbl LoginByToken(String token);

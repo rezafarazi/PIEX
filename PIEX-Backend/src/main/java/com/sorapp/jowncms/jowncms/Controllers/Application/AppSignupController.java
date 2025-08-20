@@ -65,6 +65,12 @@ public class AppSignupController
             return response;
         }
 
+        if(email.toUpperCase().contains("@GMAIL.COM") || email.toUpperCase().contains("@YAHOO.COM") || email.toUpperCase().contains("@OUTLOOK.COM"))
+        {
+            response.setViewName("redirect:/Signup?message=Please Enter an valid Email");
+            return response;
+        }
+
         //Get Add new User
         String LoginToken = UserService.SignupUserFirstStep(username,password,email);
 
@@ -115,7 +121,6 @@ public class AppSignupController
 
             String Berar_Token = Encription.ENC(json);
 
-            System.out.println("FOUND OK");
             response.addCookie(new Cookie("auth", Berar_Token));
             return "redirect:/User/Panel/Dashboard";
         }
@@ -124,6 +129,7 @@ public class AppSignupController
             return "redirect:/Signup?message=Verify code is wrong.";
         }
     }
+
 
 
     public boolean CheckLogin(HttpServletRequest request)
@@ -136,12 +142,16 @@ public class AppSignupController
         }
 
         for (Cookie cookie : cookies) {
-            if ("auth".equals(cookie.getName())) {
+            if (cookie.getName().equals("auth"))
+            {
+                System.out.println(cookie.getValue().toString());
                 return true;
             }
         }
 
+        System.out.println("Auth is null");
         return false;
     }
+
 
 }

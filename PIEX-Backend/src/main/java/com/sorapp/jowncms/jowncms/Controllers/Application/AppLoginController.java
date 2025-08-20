@@ -71,11 +71,13 @@ public class AppLoginController
     }
 
     @PostMapping("/Login")
-    public String Login(String username, String password, HttpServletResponse response, HttpServletRequest request)
+    public ModelAndView Login(String username, String password, HttpServletResponse responsee, HttpServletRequest request)
     {
+        ModelAndView response=new ModelAndView();
         if(CheckLogin(request))
         {
-            return "redirect:/User/Panel/Dashboard";
+            response.setViewName("redirect:/User/Panel/Dashboard");
+            return response;
         }
 
         try
@@ -87,8 +89,8 @@ public class AppLoginController
                 System.out.println("FOUND USER");
                 if(!user_data.getUser_type().contains("USER"))
                 {
-                    System.out.println("FOUND USER RED");
-                    return "redirect:/Login";
+                    response.setViewName("redirect:/Login");
+                    return response;
                 }
                 else
                 {
@@ -100,28 +102,59 @@ public class AppLoginController
                         //Most Change This
                         //String Berar_Token = Base64.getEncoder().encodeToString(json.getBytes());
 
-                        String Berar_Token = Encription.ENC(json);
+                        if(user_data.getStatus().equals("1"))
+                        {
+                            String Berar_Token = Encription.ENC(json);
+                            System.out.println("FOUND OK");
+                            responsee.addCookie(new Cookie("auth", Berar_Token));
 
-                        System.out.println("FOUND OK");
-                        response.addCookie(new Cookie("auth", Berar_Token));
-                        return "redirect:/User/Panel/Dashboard";
+                            response.setViewName("redirect:/User/Panel/Dashboard");
+                            return response;
+                        }
+                        else if(user_data.getStatus().equals("2"))
+                        {
+                            response.addObject("contoken",user_data.getLogin_token());
+                            response.addObject("title","PIEX | Step 3");
+                            response.setViewName("Application/signup_step_3");
+                            return response;
+                        }
+                        else if(user_data.getStatus().equals("3"))
+                        {
+                            response.addObject("contoken",user_data.getLogin_token());
+                            response.addObject("title","PIEX | Step 2");
+                            response.setViewName("Application/signup_step_2");
+                            return response;
+                        }
+                        else if(user_data.getStatus().equals("5"))
+                        {
+                            response.setViewName("redirect:/Login?message=User is disabled");
+                            return response;
+                        }
+                        else
+                        {
+                            response.setViewName("redirect:/Login");
+                            return response;
+                        }
                     }
                     else
                     {
                         System.out.println("FOUND USER Auth2");
                         request.getSession().setAttribute("lgt", user_data.getLogin_token());
-                        return "redirect:/Login2AF";
+                        response.setViewName("redirect:/Login2AF");
+                        return response;
                     }
                 }
             }
             else
             {
-                return "redirect:/Login";
+                response.setViewName("redirect:/Login");
+                return response;
             }
         }
         catch (Exception e)
         {
-            return "redirect:/Login";
+            response.setViewName("redirect:/Login");
+            return response;
         }
     }
 
