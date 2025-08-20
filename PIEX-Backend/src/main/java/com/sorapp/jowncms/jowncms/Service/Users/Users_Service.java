@@ -9,6 +9,7 @@ import com.sorapp.jowncms.jowncms.Repository.User_Repo;
 import com.sorapp.jowncms.jowncms.Service.City.City_Service;
 import com.sorapp.jowncms.jowncms.Service.DateTime.DateTime;
 import com.sorapp.jowncms.jowncms.Service.File.File_Service;
+import com.sorapp.jowncms.jowncms.Service.UserType.UserType_Service;
 import com.sorapp.jowncms.jowncms.Service.UserVerify.UserVerify_Service;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -57,12 +58,12 @@ public class Users_Service implements User_Repo
     {
         try(Session session=sessionFactory.openSession())
         {
-            Long user = (Long) session.createQuery("FROM users_tbl user WHERE user.username LIKE :username AND user.email LIKE :email")
-                    .setParameter("username",username)
+            List user = session.createQuery("FROM users_tbl user WHERE user.username LIKE :user AND user.email LIKE :email")
+                    .setParameter("user",username)
                     .setParameter("email",email)
-                    .uniqueResult();
+                    .list();
 
-            return user != null && user > 0;
+            return user.size() > 0;
         }
     }
 
@@ -72,16 +73,12 @@ public class Users_Service implements User_Repo
     {
         try(Session session=sessionFactory.openSession())
         {
-            users_tbl user = (users_tbl) session.createQuery("FROM users_tbl user WHERE user.login_token LIKE :token")
+            List user = session.createQuery("FROM users_tbl user WHERE user.login_token LIKE :token")
                     .setParameter("token",token)
-                    .list().get(0);
+                    .list();
 
-            if(user!=null)
-            {
-                return true;
-            }
+            return user.size() > 0;
         }
-        return false;
     }
 
     @Override
@@ -143,10 +140,13 @@ public class Users_Service implements User_Repo
     public String SignupUserFirstStep(String username, String password, String email)
     {
         //Get first file
-        file_tbl first_profile = new File_Service().GetFirstFile();
+        file_tbl first_profile = new File_Service(sessionFactory).GetFirstFile();
 
         //Get default city
-        city_tbl default_city = new City_Service().GetDefaultCity();
+        city_tbl default_city = new City_Service(sessionFactory).GetDefaultCity();
+
+        //Get Dafault user type
+        userstype_tbl default_user = new UserType_Service(sessionFactory).GetUserType("USER");
 
         //Get generate login token
         String LoginToken = HashService.HashText(
@@ -161,14 +161,16 @@ public class Users_Service implements User_Repo
                         username
         );
 
-        NewUser("-","-",username,
-                HashService.HashText(password),LoginToken,"-",
-                email,"-", DateTime.GetCurrentDateTime(),
-                "USER","2","-",
-                "-","",first_profile,default_city
+
+        users_tbl NUserDate = NewUser("-", "-", username,
+                HashService.HashText(password), LoginToken, "-",
+                email, "-", DateTime.GetCurrentDateTime(),
+                "USER", "3", "-",
+                "-", "",  // Added empty string for google_auth
+                first_profile, default_city, default_user
         );
 
-        return LoginToken;
+        return NUserDate.getLogin_token();
     }
 
     @Override
@@ -189,6 +191,7 @@ public class Users_Service implements User_Repo
         UserData.setFamily(last_name);
         UserData.setPhone(phone);
         UserData.setLogin_token(NewToken);
+        UserData.setStatus("2");
 
         //Get Update user
         UpdateUser(UserData);
@@ -200,7 +203,7 @@ public class Users_Service implements User_Repo
         System.out.println("VVVV : "+VerifyCode);
 
         //Add verify code to database
-        new UserVerify_Service().NewUserVerifyCode(
+        new UserVerify_Service(sessionFactory).NewUserVerifyCode(
                 HashService.HashText(VerifyCode),
                 UserData
         );
@@ -222,20 +225,30 @@ public class Users_Service implements User_Repo
         //Get user data
         users_tbl UserData=LoginByToken(contoken);
 
-        boolean result = new UserVerify_Service().CheckVerifyCode(
+        boolean result = new UserVerify_Service(sessionFactory).CheckVerifyCode(
                 HashService.HashText(VerifyCode),
                 UserData.getId()
         );
+
+        if(result)
+        {
+            UserData.setStatus("1");
+            UserData.setLogin_token(NewToken);
+            UpdateUser(UserData);
+        }
 
         return result;
     }
 
 
     @Override
-    public users_tbl NewUser(String name, String family, String username, String password, String LoginToken, String phone, String email, String bio, String date_time, String user_type, String status, String website, String address, String google_auth, file_tbl profile_image_file_id, city_tbl city_id)
+    public users_tbl NewUser(String name, String family, String username, String password, String LoginToken,
+                             String phone, String email, String bio, String date_time, String user_type,
+                             String status, String website, String address, String google_auth,
+                             file_tbl profile_image_file_id, city_tbl city_id,userstype_tbl user_type_id)
     {
-        password= HashService.HashText(password);
-        LoginToken = HashService.HashText(name+date_time+family+username+password);
+        //password= HashService.HashText(password);
+        //LoginToken = HashService.HashText(name+date_time+family+username+password);
 
         users_tbl NUser=new users_tbl(
             username,
@@ -253,7 +266,8 @@ public class Users_Service implements User_Repo
             address,
             "",
             profile_image_file_id,
-            city_id
+            city_id,
+            user_type_id
         );
 
         try(Session session=sessionFactory.openSession())

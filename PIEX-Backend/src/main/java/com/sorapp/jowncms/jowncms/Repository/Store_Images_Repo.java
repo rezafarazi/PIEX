@@ -1,11 +1,9 @@
 package com.sorapp.jowncms.jowncms.Repository;
 
 import com.sorapp.jowncms.jowncms.Models.file_tbl;
-import com.sorapp.jowncms.jowncms.Models.hospital_img_tbl;
 import com.sorapp.jowncms.jowncms.Models.store_images_tbl;
 import com.sorapp.jowncms.jowncms.Models.store_tbl;
 
-import java.util.ArrayList;
 import java.util.List;
 
 public interface Store_Images_Repo

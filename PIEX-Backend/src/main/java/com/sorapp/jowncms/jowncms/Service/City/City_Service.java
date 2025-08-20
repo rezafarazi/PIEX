@@ -18,6 +18,10 @@ public class City_Service implements City_Repo
     private SessionFactory sessionFactory;
 
 
+    public City_Service(SessionFactory sessionFactory) {
+        this.sessionFactory = sessionFactory;
+    }
+
     @Override
     public city_tbl GetCity(int id)
     {

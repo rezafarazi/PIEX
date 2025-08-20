@@ -6,6 +6,7 @@ import com.sorapp.jowncms.jowncms.Models.userstype_tbl;
 import com.sorapp.jowncms.jowncms.Repository.User_Verify_Repo;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
@@ -20,27 +21,45 @@ public class UserVerify_Service implements User_Verify_Repo
     @Autowired
     private SessionFactory sessionFactory;
 
+    public UserVerify_Service(SessionFactory sessionFactory) {
+        this.sessionFactory = sessionFactory;
+    }
+
 
     @Override
     public boolean CheckVerifyCode(String hash, int user_id)
     {
-        try(Session session=sessionFactory.openSession())
+        try (Session session = sessionFactory.openSession())
         {
-            List<userstype_tbl> Result = session.createQuery("FROM user_verify_tbl WHERE user_verify_tbl.user_id.id=:id").setParameter("id",user_id).list();
+            // Check if verify code exists and matches
+            Long count = (Long) session.createQuery(
+                            "SELECT COUNT(*) FROM user_verify_tbl uv WHERE uv.user_id.id = :userId AND uv.hash_code = :hash")
+                    .setParameter("userId", user_id)
+                    .setParameter("hash", hash)
+                    .uniqueResult();
 
-            if (Result.size() > 0)
+            if (count != null && count > 0)
             {
-                List<userstype_tbl> RemoveResult = session.createQuery("FROM user_verify_tbl WHERE user_verify_tbl.user_id.id=:id").setParameter("id",user_id).list();
+                // Delete the verify code
+                Transaction transaction = session.beginTransaction();
+                try {
+                    session.createQuery(
+                                    "DELETE FROM user_verify_tbl uv WHERE uv.user_id.id = :userId AND uv.hash_code = :hash")
+                            .setParameter("userId", user_id)
+                            .setParameter("hash", hash)
+                            .executeUpdate();
 
-                session.beginTransaction();
-                session.remove(RemoveResult);
-                session.getTransaction().commit();
-
-                return true;
+                    transaction.commit();
+                    return true;
+                } catch (Exception e) {
+                    if (transaction != null) {
+                        transaction.rollback();
+                    }
+                    return false;
+                }
             }
+            return false;
         }
-
-        return false;
     }
 
     @Override
@@ -50,7 +69,7 @@ public class UserVerify_Service implements User_Verify_Repo
 
         user_verify_tbl NUser=new user_verify_tbl();
         NUser.setUser_id(user_id);
-        NUser.setHash_code(rnd.nextInt(1111,9999)+"");
+        NUser.setHash_code(hash_code);
 
         try(Session session=sessionFactory.openSession())
         {

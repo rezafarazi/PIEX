@@ -18,6 +18,10 @@ public class UserType_Service implements Users_Type_Repo
     private SessionFactory sessionFactory;
 
 
+    public UserType_Service(SessionFactory sessionFactory) {
+        this.sessionFactory = sessionFactory;
+    }
+
     @Override
     public List<userstype_tbl> GetAllUserType()
     {
@@ -33,6 +37,16 @@ public class UserType_Service implements Users_Type_Repo
         try(Session session=sessionFactory.openSession())
         {
             return (userstype_tbl) session.createQuery("FROM userstype_tbl usrtype WHERE usrtype.id=:id").setParameter("id",user_type_id).list().get(0);
+//            return session.get(hub_tbl.class, id);
+        }
+    }
+
+    @Override
+    public userstype_tbl GetUserType(String user_type)
+    {
+        try(Session session=sessionFactory.openSession())
+        {
+            return (userstype_tbl) session.createQuery("FROM userstype_tbl usrtype WHERE usrtype.en_title LIKE :type").setParameter("type",user_type).list().get(0);
 //            return session.get(hub_tbl.class, id);
         }
     }

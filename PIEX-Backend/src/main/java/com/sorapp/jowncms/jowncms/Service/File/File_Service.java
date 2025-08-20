@@ -16,6 +16,11 @@ public class File_Service implements File_Repo
     private SessionFactory sessionFactory;
 
 
+    public File_Service(SessionFactory sessionFactory)
+    {
+        this.sessionFactory = sessionFactory;
+    }
+
     @Override
     public file_tbl GetFileByHash(String hash)
     {
@@ -39,6 +44,8 @@ public class File_Service implements File_Repo
     @Override
     public file_tbl GetFirstFile()
     {
+        System.out.println("******************************"+sessionFactory.openSession().toString());
+
         try(Session session=sessionFactory.openSession())
         {
             return (file_tbl) session.createQuery("FROM file_tbl file").list().get(0);

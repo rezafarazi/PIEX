@@ -14,6 +14,7 @@ public class users_tbl
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id")
     int id;
     String username;
     String password;
@@ -72,7 +73,9 @@ public class users_tbl
     public users_tbl() {
     }
 
-    public users_tbl(int id, String username, String password, String name, String family, String phone, String email, String bio, String login_token, String date_time, String user_type, String status, String website, String address) {
+    public users_tbl(int id, String username, String password, String name, String family,
+                     String phone, String email, String bio, String login_token, String date_time,
+                     String user_type, String status, String website, String address) {
         this.id = id;
         this.username = username;
         this.password = password;
@@ -89,7 +92,9 @@ public class users_tbl
         this.address = address;
     }
 
-    public users_tbl(String username, String password, String name, String family, String phone, String email, String bio, String login_token, String date_time, String user_type, String status, String website, String address, String google_auth, file_tbl profile_image_file_id, city_tbl city_id) {
+    public users_tbl(String username, String password, String name, String family, String phone, String email,
+                     String bio, String login_token,String date_time, String user_type, String status,
+                     String website, String address, String google_auth, file_tbl profile_image_file_id, city_tbl city_id) {
         this.username = username;
         this.password = password;
         this.name = name;
@@ -106,6 +111,55 @@ public class users_tbl
         this.google_auth = google_auth;
         this.profile_image_file_id = profile_image_file_id;
         this.city_id = city_id;
+    }
+
+    public users_tbl(int id, String username, String password, String name, String family,
+                     String phone, String email, String bio, String login_token, String date_time,
+                     String user_type, String status, String website, String address, String google_auth,
+                     file_tbl profile_image_file_id, city_tbl city_id, userstype_tbl user_type_id)
+    {
+        this.id = id;
+        this.username = username;
+        this.password = password;
+        this.name = name;
+        this.family = family;
+        this.phone = phone;
+        this.email = email;
+        this.bio = bio;
+        this.login_token = login_token;
+        this.date_time = date_time;
+        this.user_type = user_type;
+        this.status = status;
+        this.website = website;
+        this.address = address;
+        this.google_auth = google_auth;
+        this.profile_image_file_id = profile_image_file_id;
+        this.city_id = city_id;
+        this.user_type_id = user_type_id;
+    }
+
+    public users_tbl(String username, String password, String name, String family,
+                     String phone, String email, String bio, String login_token,
+                     String date_time, String user_type, String status, String website,
+                     String address, String google_auth, file_tbl profile_image_file_id,
+                     city_tbl city_id, userstype_tbl user_type_id) {
+        this.username = username;
+        this.password = password;
+        this.name = name;
+        this.family = family;
+        this.phone = phone;
+        this.email = email;
+        this.bio = bio;
+        this.login_token = login_token;
+        this.date_time = date_time;
+        this.user_type = user_type;
+        this.status = status;
+        this.website = website;
+        this.address = address;
+        this.google_auth = google_auth;
+        this.profile_image_file_id = profile_image_file_id;
+        this.city_id = city_id;
+        this.user_type_id = user_type_id;
     }
 
     public int getId() {

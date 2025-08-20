@@ -13,6 +13,7 @@ public interface Users_Type_Repo
 
     //Get User Type
     public userstype_tbl GetUserType(int user_type_id);
+    public userstype_tbl GetUserType(String user_type);
 
     //New Type
     public userstype_tbl NewType(String title,String en_title);

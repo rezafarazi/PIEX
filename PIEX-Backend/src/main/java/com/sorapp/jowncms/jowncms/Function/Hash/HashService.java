@@ -1,8 +1,10 @@
 package com.sorapp.jowncms.jowncms.Function.Hash;
 
+import com.google.common.hash.Hashing;
 import org.yaml.snakeyaml.external.biz.base64Coder.Base64Coder;
 
 import java.io.*;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.security.DigestInputStream;
 import java.security.MessageDigest;
@@ -14,16 +16,19 @@ public class HashService
     //Get Hash Text start
     public static String HashText(String text)
     {
-        try
-        {
-            MessageDigest md = MessageDigest.getInstance("SHA3-256");
-            byte[] result = md.digest(text.getBytes());
-            return new String(result);
-        }
-        catch (Exception e)
-        {
-            return "";
-        }
+//        try
+//        {
+//            MessageDigest md = MessageDigest.getInstance("SHA3-256");
+//            byte[] result = md.digest(text.getBytes());
+//            return new String(result);
+//        }
+//        catch (Exception e)
+//        {
+//            return "";
+//        }
+
+        return Hashing.sha256().hashString(text, StandardCharsets.UTF_8).toString();
+
     }
     //Get Hash Text end
 

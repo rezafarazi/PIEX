@@ -18,7 +18,7 @@
         <property name="hibernate.connection.useUnicode">true</property>
 
         <!-- Hibernate settings -->
-        <property name="show_sql">true</property>
+        <property name="show_sql">false</property>
         <property name="format_sql">true</property>
         <property name="hbm2ddl.auto">update</property>
 
@@ -42,10 +42,8 @@
         <mapping class="com.sorapp.jowncms.jowncms.Models.transcation_tbl"/>
         <mapping class="com.sorapp.jowncms.jowncms.Models.notifications_tbl"/>
         <mapping class="com.sorapp.jowncms.jowncms.Models.settings_tbl"/>
-        <mapping class="com.sorapp.jowncms.jowncms.Models.hospital_img_tbl"/>
         <mapping class="com.sorapp.jowncms.jowncms.Models.discount_code_tbl"/>
         <mapping class="com.sorapp.jowncms.jowncms.Models.city_tbl"/>
-        <mapping class="com.sorapp.jowncms.jowncms.Models.hospital_tbl"/>
         <mapping class="com.sorapp.jowncms.jowncms.Models.file_tbl"/>
         <mapping class="com.sorapp.jowncms.jowncms.Models.orders_tbl"/>
 

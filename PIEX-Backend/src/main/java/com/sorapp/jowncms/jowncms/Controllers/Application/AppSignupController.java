@@ -72,7 +72,6 @@ public class AppSignupController
     public ModelAndView SignupVerifyHandle(HttpServletRequest request, @RequestParam String contoken,@RequestParam String fname,@RequestParam String lname,@RequestParam String phone)
     {
         ModelAndView response=new ModelAndView();
-
         if(!UserService.GetCheckUserExist(contoken))
         {
             response.setViewName("redirect:/Signup?message=We have a few problem in signup steps please try it.");
