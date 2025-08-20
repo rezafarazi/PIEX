@@ -44,6 +44,7 @@ public class AppSignupController
         if(CheckLogin(request))
         {
             response.setViewName("redirect:/User/Panel/Dashboard");
+            return response;
         }
 
         response.addObject("title","PIEX | Signup");
@@ -127,13 +128,15 @@ public class AppSignupController
 
     public boolean CheckLogin(HttpServletRequest request)
     {
-        Cookie []cookies=request.getCookies();
-        String auth="";
+        Cookie[] cookies = request.getCookies();
 
-        for(int i=0;i<cookies.length;i++)
-        {
-            if(cookies[i].getName().equals("auth"))
-            {
+        // Handle case where no cookies exist
+        if (cookies == null) {
+            return false;
+        }
+
+        for (Cookie cookie : cookies) {
+            if ("auth".equals(cookie.getName())) {
                 return true;
             }
         }

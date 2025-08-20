@@ -63,6 +63,7 @@ public class AppLoginController
         if(CheckLogin(request))
         {
             response.setViewName("redirect:/User/Panel/Dashboard");
+            return response;
         }
 
         response.setViewName("Application/login");
@@ -132,6 +133,7 @@ public class AppLoginController
         if(CheckLogin(request))
         {
             response.setViewName("redirect:/User/Panel/Dashboard");
+            return response;
         }
 
         response.addObject("title","PIEX | 2AF Login");
@@ -193,17 +195,21 @@ public class AppLoginController
 
     public boolean CheckLogin(HttpServletRequest request)
     {
-        Cookie []cookies=request.getCookies();
-        String auth="";
+        Cookie[] cookies = request.getCookies();
 
-        for(int i=0;i<cookies.length;i++)
-        {
-            if(cookies[i].getName().equals("auth"))
-            {
+        // Handle case where no cookies exist
+        if (cookies == null) {
+            return false;
+        }
+
+        for (Cookie cookie : cookies) {
+            if ("auth".equals(cookie.getName())) {
+                System.out.println("Auth is found");
                 return true;
             }
         }
 
+        System.out.println("Auth is null");
         return false;
     }
 
