@@ -2,6 +2,7 @@ package com.sorapp.jowncms.jowncms.Config;
 
 import com.sorapp.jowncms.jowncms.Middleware.AdminAuthCheckMiddleware;
 import com.sorapp.jowncms.jowncms.Middleware.RequestLoggerMiddleware;
+import com.sorapp.jowncms.jowncms.Middleware.UserAuthCheckMiddleware;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.MessageSource;
 import org.springframework.context.annotation.Bean;
@@ -25,6 +26,9 @@ public class WebConfig implements WebMvcConfigurer
     public AdminAuthCheckMiddleware AdminAuthCheck;
 
     @Autowired
+    public UserAuthCheckMiddleware UserAuthCheck;
+
+    @Autowired
     public RequestLoggerMiddleware RequestLogger;
 
     @Override
@@ -36,6 +40,7 @@ public class WebConfig implements WebMvcConfigurer
 
         //Get check auth in admin
         registry.addInterceptor(AdminAuthCheck).addPathPatterns("/Admin/Panel/**");
+        registry.addInterceptor(UserAuthCheck).addPathPatterns("/User/Panel/**");
 
     }
     //Admin Auth Check End

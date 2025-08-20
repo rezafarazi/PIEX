@@ -237,12 +237,12 @@ public class AppLoginController
 
         for (Cookie cookie : cookies) {
             if ("auth".equals(cookie.getName())) {
-                System.out.println("Auth is found");
+//                System.out.println("Auth is found");
                 return true;
             }
         }
 
-        System.out.println("Auth is null");
+//        System.out.println("Auth is null");
         return false;
     }
 

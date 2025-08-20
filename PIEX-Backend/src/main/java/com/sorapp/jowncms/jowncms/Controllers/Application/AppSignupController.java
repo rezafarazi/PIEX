@@ -144,12 +144,12 @@ public class AppSignupController
         for (Cookie cookie : cookies) {
             if (cookie.getName().equals("auth"))
             {
-                System.out.println(cookie.getValue().toString());
+//                System.out.println(cookie.getValue().toString());
                 return true;
             }
         }
 
-        System.out.println("Auth is null");
+//        System.out.println("Auth is null");
         return false;
     }
 
