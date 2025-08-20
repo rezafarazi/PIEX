@@ -53,6 +53,7 @@ public class AdminAuthCheckMiddleware implements HandlerInterceptor
                 if(user.getUser_type().contains("ADMIN"))
                 {
                     user_data = user;
+
                     return true;
                 }
             }

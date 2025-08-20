@@ -1,0 +1,55 @@
+<head class="insert" th:insert="@{/Application/Components/panel_header}" />
+
+<div class="content-wrapper">
+    <div class="row ">
+        <div class="col-md-12 grid-margin">
+            <div class="card">
+                <div class="card-body">
+                    <h4 class="card-title">Notifications</h4>
+                    <div class="table-responsive">
+                        <table class="table">
+                            <thead>
+                            <tr>
+                                <th> No </th>
+                                <th> Title </th>
+                                <th> Content </th>
+                                <th> Status </th>
+                                <th> Date </th>
+                                <th> Action </th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                                <tr th:each="notification,status:${user_notifications}">
+                                <td th:text="${(status.index + 1 )}"/>
+                                <td th:text="${notification.getTitle()}"/>
+                                <td th:text="${notification.getContent()}"/>
+                                <td>
+                                    <div class="badge badge-outline-success">Seened</div>
+                                </td>
+                                <td th:text='${notification.getDatetime().split(" ")[0]}'/>
+                                <td>
+                                    <div class="dropdown">
+                                        <button type="button" class="btn p-0 hide-arrow" data-bs-toggle="dropdown">
+                                            <i class="mdi mdi-dots-vertical"></i>
+                                        </button>
+                                        <div class="dropdown-menu">
+                                            <a class="dropdown-item" target="_blank" href="/Messages/PDFReport/7">
+                                                <i class="mdi mdi-eye action-menu-item-icon"></i>View
+                                            </a>
+                                            <a th:if="${(!notification.getLink().equals(''))}" class="dropdown-item" target="_blank" th:href="${notification.getLink()}">
+                                                <i class="mdi mdi-eye action-menu-item-icon"></i>Link
+                                            </a>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<ftr class="insert" th:insert="@{/Application/Components/panel_footer}" />

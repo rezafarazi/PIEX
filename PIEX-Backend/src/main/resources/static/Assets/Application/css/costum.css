@@ -78,10 +78,10 @@ body::-webkit-scrollbar-thumb {
     background-color: #FFF;
 }
 
-.content-wrapper
-{
-    height: 100vh;
-}
+/*.content-wrapper*/
+/*{*/
+/*    height: 100vh;*/
+/*}*/
 
 .form-group label
 {
@@ -89,4 +89,10 @@ body::-webkit-scrollbar-thumb {
     line-height: 1;
     vertical-align: top;
     margin-bottom: 10px;
+}
+
+.notifications_text
+{
+    text-decoration: none;
+    color: #FFF;
 }

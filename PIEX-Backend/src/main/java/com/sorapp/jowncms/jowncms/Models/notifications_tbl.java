@@ -13,6 +13,7 @@ public class notifications_tbl
     String title;
     String content;
     String link;
+    String datetime;
     String from_user;
     boolean seen;
     @ManyToOne
@@ -22,13 +23,14 @@ public class notifications_tbl
     public notifications_tbl() {
     }
 
-    public notifications_tbl(String title, String content, String link, String from_user, boolean seen, users_tbl user_id) {
+    public notifications_tbl(String title, String content, String link, String from_user, boolean seen, users_tbl user_id,String datetime) {
         this.title = title;
         this.content = content;
         this.link = link;
         this.from_user = from_user;
         this.seen = seen;
         this.user_id = user_id;
+        this.datetime = datetime;
     }
 
     public int getId() {
@@ -85,5 +87,14 @@ public class notifications_tbl
 
     public void setUser_id(users_tbl user_id) {
         this.user_id = user_id;
+    }
+
+
+    public String getDatetime() {
+        return datetime;
+    }
+
+    public void setDatetime(String datetime) {
+        this.datetime = datetime;
     }
 }

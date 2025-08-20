@@ -1,4 +1,4 @@
-@font-face
+/*@font-face
 {
     font-family: 'iran_sans';
     src: url('../fonts/IRANSans/IRANSans.ttf');
@@ -75,7 +75,7 @@ body
 .table thead th,.table th, .table td
 {
     text-align: center;
-}
+}*/
 
 #iframe_dialog
 {

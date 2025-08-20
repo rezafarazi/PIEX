@@ -30,6 +30,7 @@ import org.springframework.web.servlet.ModelAndView;
 import javax.servlet.http.Cookie;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
+import javax.servlet.http.HttpSession;
 import java.nio.charset.StandardCharsets;
 import java.util.Optional;
 
@@ -213,12 +214,30 @@ public class AppLoginController
 
 
     /****************Logout Start****************/
-    @RequestMapping("/Panel/Logout")
-    public String Logout(HttpServletResponse response)
+    @RequestMapping("/User/Panel/Logout")
+    public String Logout(HttpServletResponse response,HttpServletRequest request)
     {
-        Cookie auth_c = new Cookie("auth",null);
-        auth_c.setPath("/");
-        response.addCookie(auth_c);
+        // Create cookie with same name and empty value
+        Cookie authCookie = new Cookie("auth", null);
+
+        // Set the same path as the original cookie
+        authCookie.setPath("/");
+
+        // Set domain if your cookie was set with a specific domain
+        // authCookie.setDomain("yourdomain.com");
+
+        // Set cookie to expire immediately
+        authCookie.setMaxAge(0);
+
+        // Add cookie to response to remove it
+        response.addCookie(authCookie);
+
+        // Optional: Invalidate session if you're using sessions
+        HttpSession session = request.getSession(false);
+        if (session != null) {
+            session.invalidate();
+        }
+
         return "redirect:/";
     }
     /****************Logout End****************/

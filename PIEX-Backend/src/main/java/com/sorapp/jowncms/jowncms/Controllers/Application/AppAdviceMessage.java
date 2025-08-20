@@ -6,7 +6,7 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.RequestParam;
 
 @ControllerAdvice
-public class AppAdvice
+public class AppAdviceMessage
 {
 
     @ModelAttribute

@@ -18,4 +18,8 @@ public interface Notification_Repo
     //Seen notification
     public void SeenNotification(int id);
 
+    //Seen notification
+    public void SeenUserNotification(int user_id);
+
+
 }
