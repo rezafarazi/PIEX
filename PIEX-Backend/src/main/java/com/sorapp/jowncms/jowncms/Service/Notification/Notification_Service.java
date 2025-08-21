@@ -29,7 +29,7 @@ public class Notification_Service implements Notification_Repo
         try {
             session = sessionFactory.openSession();
             return session.createQuery(
-                            "FROM notifications_tbl n WHERE n.user_id.id = :userId",
+                            "FROM notifications_tbl n WHERE n.user_id.id = :userId ORDER BY n.id desc",
                             notifications_tbl.class)
                     .setParameter("userId", user_id)
                     .list();

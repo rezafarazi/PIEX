@@ -22,6 +22,45 @@
 </div>
 <!-- page-body-wrapper ends -->
 </div>
+
+
+
+<div id="dialog_background_size" style="display: none;">
+
+    <div class="dialog_background" onclick="close_dialog(this)">
+    </div>
+
+    <!--ajax form start-->
+    <div id="aj_dialog_content" style="display: none;">
+
+    </div>
+    <!--ajax form end-->
+
+    <script>
+
+        function open_ajax_form_dialog(e,text)
+        {
+            var dialog_background_size=window.document.getElementById("dialog_background_size");
+            dialog_background_size.style.display="flex";
+
+            var aj_dialog_content=window.document.getElementById("aj_dialog_content");
+            aj_dialog_content.style.display="block";
+            aj_dialog_content.innerHTML=text;
+        }
+
+        function close_dialog(e)
+        {
+            var dialog_background_size=window.document.getElementById("dialog_background_size");
+            var aj_dialog_content=window.document.getElementById("aj_dialog_content");
+            dialog_background_size.style.display="none";
+            aj_dialog_content.style.display="none";
+        }
+
+    </script>
+
+</div>
+
+
 <!-- container-scroller -->
 <!-- plugins:js -->
 <script th:src="@{/Assets/Application/vendors/js/vendor.bundle.base.js}"></script>
@@ -43,6 +82,7 @@
 <!-- endinject -->
 <!-- Custom js for this page -->
 <script th:src="@{/Assets/Application/js/dashboard.js}"></script>
+<script th:src="@{/Assets/Application/js/main.js}"></script>
 <!-- End custom js for this page -->
 </body>
 </html>

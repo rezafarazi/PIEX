@@ -123,3 +123,8 @@ function On_Chnage_Json_File(e)
     file_reder.readAsText(json_file_chooser.files[0]);
 }
 //Get Chosee Json File in Create Theme End
+
+
+
+
+

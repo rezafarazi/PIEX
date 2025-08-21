@@ -33,11 +33,11 @@
                                             <i class="mdi mdi-dots-vertical"></i>
                                         </button>
                                         <div class="dropdown-menu">
-                                            <a class="dropdown-item" target="_blank" href="/Messages/PDFReport/7">
+                                            <a th:attr="data-dialog-text=${notification.getContent()}"  onclick="open_ajax_form_dialog(this, this.getAttribute('data-dialog-text'))" class="dropdown-item">
                                                 <i class="mdi mdi-eye action-menu-item-icon"></i>View
                                             </a>
                                             <a th:if="${(!notification.getLink().equals(''))}" class="dropdown-item" target="_blank" th:href="${notification.getLink()}">
-                                                <i class="mdi mdi-eye action-menu-item-icon"></i>Link
+                                                <i class="mdi mdi-link action-menu-item-icon"></i>Link
                                             </a>
                                         </div>
                                     </div>
