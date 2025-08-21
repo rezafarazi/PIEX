@@ -1,0 +1,133 @@
+<head class="insert" th:insert="@{/Application/Components/panel_header}" />
+
+<div class="content-wrapper">
+
+    <div th:if="${message != null and !message.isEmpty()}">
+        <nav aria-label="breadcrumb" role="navigation">
+            <ol class="breadcrumb bg-warning">
+                <li class="breadcrumb-item active" aria-current="page" th:text="${message}"/>
+            </ol>
+        </nav>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6 grid-margin stretch-card">
+            <div class="card">
+                <div class="card-body">
+                    <h4 class="card-title text-center mb-4">Edit Profile</h4>
+                    <p class="card-description text-center">Please fill in account data</p>
+                    <form method="post" class="forms-sample" id="profileForm">
+                        <div class="form-group">
+                            <label for="firstName">First Name</label>
+                            <input th:value="${profile.getName()}" type="text" class="form-control" id="firstName" name="name" placeholder="First Name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="lastName">Last Name</label>
+                            <input th:value="${profile.getFamily()}" type="text" class="form-control" id="lastName" name="family" placeholder="Last Name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="username">Username</label>
+                            <input th:value="${profile.getUsername()}" type="text" class="form-control" id="username" name="username" placeholder="Username" required readonly>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone</label>
+                            <input th:value="${profile.getPhone()}" type="text" class="form-control" id="phone" name="phone" placeholder="Phone number" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input th:value="${profile.getEmail()}" type="email" class="form-control" id="email" name="email" placeholder="Email" required readonly>
+                        </div>
+                        <div class="form-group">
+                            <label for="newPassword">New Password</label>
+                            <input type="password" class="form-control" id="newPassword" name="newPassword" placeholder="New Password">
+                        </div>
+                        <div class="form-group">
+                            <label for="newPassword">Confirm New Password</label>
+                            <input type="password" class="form-control" id="newPassword" name="rnewPassword" placeholder="New Password">
+                        </div>
+                        <button type="submit" class="btn btn-primary me-2">Save Changes</button>
+                        <a href="/User/Panel/Profile/Active2AF" th:if='${profile.getGoogle_auth().equals("")}' type="button" class="btn btn-secondary" id="toggle2FA">Enable Google 2FA</a>
+                        <a href="/User/Panel/Profile/Deactive2AF" th:unless='${profile.getGoogle_auth().equals("")}' type="button" class="btn btn-secondary" id="toggle2FA">Disable Google 2FA</a>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 grid-margin stretch-card">
+            <div class="card">
+                <div class="card-body">
+                    <h4 class="card-title text-center mb-4">Canadian KYC Form</h4>
+                    <p class="card-description text-center">Please fill in your information and upload required documents</p>
+                    <form class="forms-sample">
+                        <div class="form-group">
+                            <label for="kycFullName">Full Name</label>
+                            <input type="text" class="form-control" id="kycFullName" name="kycFullName" placeholder="Full Name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="kycDOB">Date of Birth</label>
+                            <input type="date" class="form-control" id="kycDOB" name="kycDOB" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="kycSIN">Social Insurance Number (SIN)</label>
+                            <input type="text" class="form-control" id="kycSIN" name="kycSIN" placeholder="SIN" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="kycAddress">Residential Address</label>
+                            <input type="text" class="form-control" id="kycAddress" name="kycAddress" placeholder="Address" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="kycPhone">Phone Number</label>
+                            <input type="tel" class="form-control" id="kycPhone" name="kycPhone" placeholder="Phone Number" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="kycEmail">Email</label>
+                            <input type="email" class="form-control" id="kycEmail" name="kycEmail" placeholder="Email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="kycGender">Gender</label>
+                            <select class="form-control" id="kycGender" name="kycGender" required>
+                                <option value="">Select</option>
+                                <option value="male">Male</option>
+                                <option value="female">Female</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Upload Valid ID (Passport, Driver's License, or PR Card)</label>
+                            <input type="file" name="kycIdDoc" class="file-upload-default" id="kycIdDoc" accept="image/*,application/pdf" required>
+                            <div class="input-group col-xs-12">
+                                <input type="text" class="form-control file-upload-info" disabled placeholder="Upload ID Document">
+                                <span class="input-group-append">
+                            <button class="file-upload-browse btn btn-primary" type="button">Upload</button>
+                          </span>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Upload Proof of Address (Utility Bill, Bank Statement, etc.)</label>
+                            <input type="file" name="kycAddressDoc" class="file-upload-default" id="kycAddressDoc" accept="image/*,application/pdf" required>
+                            <div class="input-group col-xs-12">
+                                <input type="text" class="form-control file-upload-info" disabled placeholder="Upload Address Document">
+                                <span class="input-group-append">
+                            <button class="file-upload-browse btn btn-primary" type="button">Upload</button>
+                          </span>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Upload Selfie with ID</label>
+                            <input type="file" name="kycSelfie" class="file-upload-default" id="kycSelfie" accept="image/*" required>
+                            <div class="input-group col-xs-12">
+                                <input type="text" class="form-control file-upload-info" disabled placeholder="Upload Selfie">
+                                <span class="input-group-append">
+                            <button class="file-upload-browse btn btn-primary" type="button">Upload</button>
+                          </span>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary me-2">Submit</button>
+                        <button type="reset" class="btn btn-dark">Cancel</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<ftr class="insert" th:insert="@{/Application/Components/panel_footer}" />

@@ -365,6 +365,23 @@ public class Users_Service implements User_Repo
     }
 
     @Override
+    public users_tbl UpdateProfile(users_tbl new_user_data,String name, String family, String phone, String newPassword)
+    {
+        new_user_data.setName(name);
+        new_user_data.setFamily(family);
+        new_user_data.setPhone(phone);
+
+        if(!newPassword.equals(""))
+        {
+            new_user_data.setPassword(HashService.HashText(newPassword));
+        }
+
+        UpdateUser(new_user_data);
+
+        return new_user_data;
+    }
+
+    @Override
     public users_tbl UpdateUser(users_tbl new_user_data)
     {
         try(Session session=sessionFactory.openSession())

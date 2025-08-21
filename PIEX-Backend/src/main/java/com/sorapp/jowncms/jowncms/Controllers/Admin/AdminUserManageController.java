@@ -126,7 +126,7 @@ public class AdminUserManageController
     public ModelAndView ProfileActive2F(HttpServletRequest request, HttpServletResponse response) throws Exception
     {
         ModelAndView responsee=new ModelAndView();
-        responsee.addObject("title","فعال سازی رمز دوم");
+        responsee.addObject("title","Active 2AF");
         responsee.addObject("user_data",AdminAuthCheckMiddleware.user_data);
 
         responsee.addObject("qrcode","/Admin/Panel/Profile/Active2F/QRCODE");

@@ -1,0 +1,28 @@
+<head class="insert" th:insert="@{/Application/Components/panel_header}" />
+
+<div class="content-wrapper">
+
+    <div th:if="${message != null and !message.isEmpty()}">
+        <nav aria-label="breadcrumb" role="navigation">
+            <ol class="breadcrumb bg-warning">
+                <li class="breadcrumb-item active" aria-current="page" th:text="${message}"/>
+            </ol>
+        </nav>
+    </div>
+
+    <div class="row">
+        <div class="col-md-12 grid-margin stretch-card">
+            <div class="card">
+                <div class="card-body">
+                    <h4 class="card-title text-center mb-4">Active 2AF</h4>
+                    <p class="card-description text-center">Please Scan this QR code with Authenticator Application mobile or Web Browser Plug-in</p>
+                    <div>
+                        <img style="display:block;margin:0 auto;" th:src="${qrcode}" width="200px" height="200px" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<ftr class="insert" th:insert="@{/Application/Components/panel_footer}" />

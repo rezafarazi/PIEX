@@ -2,7 +2,6 @@ package com.sorapp.jowncms.jowncms.Controllers.Application;
 
 import com.sorapp.jowncms.jowncms.Function.Encript.EncriptService;
 import com.sorapp.jowncms.jowncms.Models.users_tbl;
-import com.sorapp.jowncms.jowncms.Service.UserVerify.UserVerify_Service;
 import com.sorapp.jowncms.jowncms.Service.Users.Users_Service;
 import com.warrenstrange.googleauth.GoogleAuthenticator;
 import lombok.RequiredArgsConstructor;
@@ -21,7 +20,7 @@ import javax.servlet.http.HttpServletRequest;
 @RequiredArgsConstructor
 @Controller
 @RequestMapping("/")
-public class AppForgetPassword
+public class AppForgetPasswordController
 {
 
     @Autowired
