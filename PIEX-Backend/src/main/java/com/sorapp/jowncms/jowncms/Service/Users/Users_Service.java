@@ -463,7 +463,7 @@ public class Users_Service implements User_Repo
         try(Session session=sessionFactory.openSession())
         {
             session.beginTransaction();
-            session.save(NUser);
+            session.update(NUser);
             session.getTransaction().commit();
         }
 

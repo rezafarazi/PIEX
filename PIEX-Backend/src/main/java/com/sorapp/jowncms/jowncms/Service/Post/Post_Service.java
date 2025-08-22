@@ -88,7 +88,7 @@ public class Post_Service implements Posts_Repo
         try(Session session=sessionFactory.openSession())
         {
             session.beginTransaction();
-            session.save(post);
+            session.update(post);
             session.getTransaction().commit();
         }
 

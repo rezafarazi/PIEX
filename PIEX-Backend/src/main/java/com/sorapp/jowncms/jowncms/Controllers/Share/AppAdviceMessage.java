@@ -1,4 +1,4 @@
-package com.sorapp.jowncms.jowncms.Controllers.Application;
+package com.sorapp.jowncms.jowncms.Controllers.Share;
 
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.ControllerAdvice;

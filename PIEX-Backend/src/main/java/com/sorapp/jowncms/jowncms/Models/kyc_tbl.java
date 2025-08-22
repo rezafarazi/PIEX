@@ -57,7 +57,7 @@ public class kyc_tbl
     @JoinColumn(name = "uswi")
     file_tbl uswi_file;
 
-    public kyc_tbl(String full_name, String birth_date, String sin, String residential_address, String phone, String email, String gender, users_tbl user_id, file_tbl uvi_file, file_tbl upoa_file, file_tbl uswi) {
+    public kyc_tbl(String full_name, String birth_date, String sin, String residential_address, String phone, String email, String gender, users_tbl user_id, file_tbl uvi_file, file_tbl upoa_file, file_tbl uswi_file) {
         this.full_name = full_name;
         this.birth_date = birth_date;
         this.sin = sin;

@@ -15,6 +15,7 @@ public interface KYC_Repo
     public int CheckExistKYC(int user_id);
 
     public kyc_tbl GetKYC(int user_id);
+    public kyc_tbl GetKYCByUserId(int user_id);
 
     public void UpdateKYC(kyc_tbl kyc_data);
 

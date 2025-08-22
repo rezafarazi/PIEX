@@ -8,13 +8,12 @@ import com.google.zxing.common.BitMatrix;
 import com.google.zxing.qrcode.QRCodeWriter;
 import com.sorapp.jowncms.jowncms.Function.Encript.EncriptService;
 import com.sorapp.jowncms.jowncms.Middleware.AdminAuthCheckMiddleware;
-import com.sorapp.jowncms.jowncms.Models.city_tbl;
-import com.sorapp.jowncms.jowncms.Models.file_tbl;
-import com.sorapp.jowncms.jowncms.Models.users_tbl;
-import com.sorapp.jowncms.jowncms.Models.userstype_tbl;
+import com.sorapp.jowncms.jowncms.Middleware.UserAuthCheckMiddleware;
+import com.sorapp.jowncms.jowncms.Models.*;
 import com.sorapp.jowncms.jowncms.Repository.FileUpload_Repo;
 import com.sorapp.jowncms.jowncms.Service.Category.Category_Service;
 import com.sorapp.jowncms.jowncms.Service.City.City_Service;
+import com.sorapp.jowncms.jowncms.Service.KYC.KYC_Service;
 import com.sorapp.jowncms.jowncms.Service.Notification.Notification_Service;
 import com.sorapp.jowncms.jowncms.Service.Post.Post_Service;
 import com.sorapp.jowncms.jowncms.Service.Report.Report_Service;
@@ -44,6 +43,7 @@ import javax.servlet.http.Cookie;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import java.time.LocalDateTime;
+import java.util.List;
 
 
 @Slf4j
@@ -60,19 +60,10 @@ public class AdminUserManageController
     Users_Service User_Services;
 
     @Autowired
-    Category_Service Category_Services;
-
-    @Autowired
-    Post_Service Posts_Services;
-
-    @Autowired
     City_Service City_Services;
 
     @Autowired
     FileUpload_Repo FileUploadRepo;
-
-    @Autowired
-    Setting_Service Setting_Services;
 
     @Autowired
     UserType_Service UserType_Services;
@@ -81,16 +72,7 @@ public class AdminUserManageController
     Notification_Service Notification_Services;
 
     @Autowired
-    Transation_Service Transation_Services;
-
-    @Autowired
-    Report_Service Report_Services;
-
-    @Autowired
-    Reports_Service Reports_Services;
-
-    @Value("${FileManagerRoot}")
-    String FileManager;
+    KYC_Service KYCService;
 
     private final GoogleAuthenticator gAuth;
 
@@ -296,7 +278,19 @@ public class AdminUserManageController
     {
         users_tbl user = User_Services.GetUser(Integer.parseInt(user_id));
         Notification_Services.NewNotification(title,content_text,link,AdminAuthCheckMiddleware.user_data.getUsername(),false,user);
-        return "redirect:" + request.getHeader("referer");
+        return "redirect:" + request.getHeader("referer")+"?message=Notification Successfuly sended";
+    }
+
+
+    @RequestMapping(value = "/Panel/UserManager/User/GetNotifications/{user_id}",method = RequestMethod.GET)
+    public ModelAndView GetNotifications(HttpServletRequest request ,@PathVariable String user_id) throws Exception
+    {
+        List<notifications_tbl> notifications=Notification_Services.GetAllUserNotifications(Integer.parseInt(user_id));
+
+        ModelAndView response=new ModelAndView();
+        response.addObject("notifications",notifications);
+        response.setViewName("Admin/notifications");
+        return response;
     }
 
 
@@ -360,8 +354,67 @@ public class AdminUserManageController
 
         return "redirect:/Admin/Panel/UserManager/User/"+user_dt.getId();
     }
+
+
     /****************Usermanager End****************/
 
+
+
+
+
+    /****************KYC Start****************/
+    @RequestMapping("/Panel/UserManager/User/KYC/{id}")
+    public ModelAndView GetUserKYC(HttpServletRequest request,@PathVariable String id) throws Exception
+    {
+        ModelAndView response=new ModelAndView();
+
+        //Get KYC Data
+        kyc_tbl kyc = KYCService.GetKYCByUserId(Integer.parseInt(id));
+
+        response.addObject("KYC",kyc);
+        response.setViewName("Admin/kyc");
+        return response;
+    }
+
+
+    @RequestMapping("/Panel/UserManager/User/KYC/Accept/{id}")
+    public String GetUserAcceptKYC(HttpServletRequest request,@PathVariable String id) throws Exception
+    {
+        kyc_tbl kyc = KYCService.GetKYC(Integer.parseInt(id));
+        try
+        {
+            //Get KYC Data
+            kyc.setStatus("1");
+            KYCService.UpdateKYC(kyc);
+
+            return "redirect:/Admin/Panel/UserManager/User/KYC/"+kyc.getUser_id().getId()+"?message=KYC Accepted.";
+        }
+        catch (Exception e)
+        {
+            System.err.println(e.getMessage());
+            return "redirect:/Admin/Panel/UserManager/User/KYC/"+kyc.getUser_id().getId()+"?message=We can not set new status in sended KYC.";
+        }
+    }
+
+    @RequestMapping("/Panel/UserManager/User/KYC/Reject/{id}")
+    public String GetUserRejectKYC(HttpServletRequest request,@PathVariable String id) throws Exception
+    {
+        kyc_tbl kyc = KYCService.GetKYC(Integer.parseInt(id));
+        try
+        {
+            //Get KYC Data
+            kyc.setStatus("3");
+            KYCService.UpdateKYC(kyc);
+
+            return "redirect:/Admin/Panel/UserManager/User/KYC/"+kyc.getUser_id().getId()+"?message=KYC Rejected.";
+        }
+        catch (Exception e)
+        {
+            System.err.println(e.getMessage());
+            return "redirect:/Admin/Panel/UserManager/User/KYC/"+kyc.getUser_id().getId()+"?message=We can not set new status in sended KYC.";
+        }
+    }
+    /****************KYC End****************/
 
 
 

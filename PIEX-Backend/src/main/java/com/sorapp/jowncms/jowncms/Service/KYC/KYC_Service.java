@@ -61,6 +61,22 @@ public class KYC_Service implements KYC_Repo
     }
 
     @Override
+    public kyc_tbl GetKYCByUserId(int user_id)
+    {
+        try
+        {
+            try (Session session = sessionFactory.openSession()) {
+                return (kyc_tbl) session.createQuery("FROM kyc_tbl kyc WHERE kyc.user_id.id=:user_id").setParameter("user_id", user_id).list().get(0);
+            }
+        }
+        catch (Exception e)
+        {
+
+        }
+        return new kyc_tbl(null,null,null,null,null,null,null,null,null,null,null,null);
+    }
+
+    @Override
     public int CheckExistKYC(int user_id)
     {
         try(Session session=sessionFactory.openSession())
@@ -81,12 +97,11 @@ public class KYC_Service implements KYC_Repo
     @Override
     public void UpdateKYC(kyc_tbl kyc_data)
     {
-        try(Session session = sessionFactory.openSession())
+        try(Session session=sessionFactory.openSession())
         {
             session.beginTransaction();
             session.update(kyc_data);
             session.getTransaction().commit();
-
         }
     }
 
