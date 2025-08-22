@@ -355,7 +355,7 @@ body::-webkit-scrollbar-thumb {
 }
 
 
-#aj_dialog_content
+#aj_dialog_content,#aj_dialog_new_order
 {
     z-index: 9999;
     width: 50%;
@@ -370,12 +370,12 @@ body::-webkit-scrollbar-thumb {
     color: #333333;
 }
 
-#aj_dialog_content::-webkit-scrollbar
+#aj_dialog_content::-webkit-scrollbar,#aj_dialog_new_order::-webkit-scrollbar
 {
     display: none;
 }
 
-#aj_dialog_content>p
+#aj_dialog_content>p,#aj_dialog_new_order>p
 {
     font-size: 20px;
 }
@@ -441,7 +441,7 @@ body::-webkit-scrollbar-thumb {
         width: 75%;
     }
 
-    #aj_dialog_content
+    #aj_dialog_content,#aj_dialog_new_order
     {
         width: 90%;
         height: 90%;
@@ -1047,4 +1047,18 @@ marquee
 {
     direction: ltr !important;
     text-align: left !important;
+}
+
+.dialog_input
+{
+    height: calc(2.25rem + 2px);
+    font-weight: normal;
+    font-size: 0.875rem;
+    padding: 0.625rem 0.6875rem;
+    background-color: #eeeeee !important;
+    border-radius: 2px;
+    color: #333333 !important;
+    outline: none;
+    border: none;
+    border-radius: 5px;
 }

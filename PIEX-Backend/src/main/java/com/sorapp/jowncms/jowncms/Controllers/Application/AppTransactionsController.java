@@ -33,6 +33,8 @@ public class AppTransactionsController
         List<exchange_transactions_tbl> exchanges=ExchangeService.GetTransactionsFromUserSide(UserAuthCheckMiddleware.user_data.getId());
         result.addObject("Exchanges",exchanges);
 
+        result.addObject("title","PIEX | Transactions");
+
         return result;
     }
 

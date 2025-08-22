@@ -35,6 +35,30 @@
     </div>
     <!--ajax form end-->
 
+    <!--ajax form start-->
+    <div id="aj_dialog_new_order" style="display: none;">
+        <div class="col-md-12 grid-margin stretch-card">
+            <div class="card" style="border: none;outline: none;">
+                <div class="card-body" style="background: var(--white-color);border: none;outline: none;">
+                    <div class="form-group">
+                        <label for="hmc">How much currency do you want to sell?</label>
+                        <input type="text" class="form-control dialog_input" id="hmc" placeholder="1000" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="kycGender">Gender</label>
+                        <select class="form-control dialog_input" id="kycGender" name="sex" required>
+                            <option value="">Select</option>
+                            <option value="IRR">ريال</option>
+                            <option value="CAD">CAD</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary me-2">Add To Orders</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--ajax form end-->
+
     <script>
 
         function open_ajax_form_dialog(e,text,browser=false)
@@ -55,12 +79,24 @@
             }
         }
 
+        function GetOpenNewOrderDialog(e)
+        {
+            var dialog_background_size=window.document.getElementById("dialog_background_size");
+            dialog_background_size.style.display="flex";
+
+            var aj_dialog_new_order=window.document.getElementById("aj_dialog_new_order");
+            aj_dialog_new_order.style.display="block";
+        }
+
         function close_dialog(e)
         {
             var dialog_background_size=window.document.getElementById("dialog_background_size");
             var aj_dialog_content=window.document.getElementById("aj_dialog_content");
+            var aj_dialog_new_order=window.document.getElementById("aj_dialog_new_order");
+
             dialog_background_size.style.display="none";
             aj_dialog_content.style.display="none";
+            aj_dialog_new_order.style.display="none";
         }
 
     </script>
