@@ -57,6 +57,13 @@ public class AdminLoginController
     {
         ModelAndView response=new ModelAndView();
         response.setViewName("Admin/login");
+
+        if(CheckLogin(request))
+        {
+            response.setViewName("redirect:/User/Panel/Dashboard");
+            return response;
+        }
+
         return response;
     }
 
@@ -159,6 +166,28 @@ public class AdminLoginController
     /****************Logout End****************/
 
 
+
+
+
+    public boolean CheckLogin(HttpServletRequest request)
+    {
+        Cookie[] cookies = request.getCookies();
+
+        // Handle case where no cookies exist
+        if (cookies == null) {
+            return false;
+        }
+
+        for (Cookie cookie : cookies) {
+            if ("auth".equals(cookie.getName())) {
+//                System.out.println("Auth is found");
+                return true;
+            }
+        }
+
+//        System.out.println("Auth is null");
+        return false;
+    }
 
 
 
