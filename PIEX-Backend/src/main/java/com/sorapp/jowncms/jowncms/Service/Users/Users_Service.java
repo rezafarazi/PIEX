@@ -1,14 +1,13 @@
 package com.sorapp.jowncms.jowncms.Service.Users;
 
 import com.sorapp.jowncms.jowncms.Function.Hash.HashService;
-import com.sorapp.jowncms.jowncms.Models.city_tbl;
-import com.sorapp.jowncms.jowncms.Models.file_tbl;
-import com.sorapp.jowncms.jowncms.Models.users_tbl;
-import com.sorapp.jowncms.jowncms.Models.userstype_tbl;
+import com.sorapp.jowncms.jowncms.Models.*;
+import com.sorapp.jowncms.jowncms.Repository.KYC_Repo;
 import com.sorapp.jowncms.jowncms.Repository.User_Repo;
 import com.sorapp.jowncms.jowncms.Service.City.City_Service;
 import com.sorapp.jowncms.jowncms.Service.DateTime.DateTime;
 import com.sorapp.jowncms.jowncms.Service.File.File_Service;
+import com.sorapp.jowncms.jowncms.Service.KYC.KYC_Service;
 import com.sorapp.jowncms.jowncms.Service.UserType.UserType_Service;
 import com.sorapp.jowncms.jowncms.Service.UserVerify.UserVerify_Service;
 import org.hibernate.Session;
@@ -244,7 +243,7 @@ public class Users_Service implements User_Repo
         );
 
 
-        users_tbl NUserDate = NewUser("-", "-", username,
+        users_tbl NUserData = NewUser("-", "-", username,
                 HashService.HashText(password), LoginToken, "-",
                 email, "-", DateTime.GetCurrentDateTime(),
                 "USER", "3", "-",
@@ -252,7 +251,13 @@ public class Users_Service implements User_Repo
                 first_profile, default_city, default_user
         );
 
-        return NUserDate.getLogin_token();
+        //Get create KYC
+        kyc_tbl KYC=new kyc_tbl();
+        KYC.setUser_id(NUserData);
+        KYC.setStatus("0");
+        new KYC_Service(sessionFactory).AddNewKYC(KYC);
+
+        return NUserData.getLogin_token();
     }
 
     @Override
@@ -296,13 +301,13 @@ public class Users_Service implements User_Repo
     @Override
     public boolean SignupUserThredStep(String contoken, String VerifyCode)
     {
-        String NewToken=HashService.HashText(
-                new Random().nextInt()+"vjkbnvjkdfbk"+
-                        new Random().nextInt()+
-                        contoken+
-                        new Random().nextInt()+
-                        DateTime.GetCurrentDateTime()
-        );
+//        String NewToken=HashService.HashText(
+//                new Random().nextInt()+"vjkbnvjkdfbk"+
+//                        new Random().nextInt()+
+//                        contoken+
+//                        new Random().nextInt()+
+//                        DateTime.GetCurrentDateTime()
+//        );
 
         //Get user data
         users_tbl UserData=LoginByToken(contoken);
@@ -315,7 +320,7 @@ public class Users_Service implements User_Repo
         if(result)
         {
             UserData.setStatus("1");
-            UserData.setLogin_token(NewToken);
+//            UserData.setLogin_token(NewToken);
             UpdateUser(UserData);
         }
 

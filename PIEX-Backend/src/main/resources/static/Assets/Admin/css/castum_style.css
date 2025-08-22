@@ -148,13 +148,13 @@ body
 
 .card-title
 {
-    text-align: right;
+    text-align: left;
 }
 
 
 .form-group>label
 {
-    width: 100%;text-align: right;
+    width: 100%;text-align: left;
 }
 
 .card

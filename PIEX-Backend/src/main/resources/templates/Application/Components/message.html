@@ -1,0 +1,20 @@
+<div th:if="${message != null and !message.isEmpty()}">
+    <nav aria-label="breadcrumb" role="navigation">
+        <div th:switch="true">
+            <!-- Success case -->
+            <ol th:case="${message.contains('Success') || message.contains('Accept')}" class="breadcrumb bg-success">
+                <li style="color: #FFF;" class="breadcrumb-item active" aria-current="page" th:text="${message}"/>
+            </ol>
+
+            <!-- Error case -->
+            <ol th:case="${message.contains('Reject') || message.contains('Error')}" class="breadcrumb bg-danger">
+                <li style="color: #FFF;" class="breadcrumb-item active" aria-current="page" th:text="${message}"/>
+            </ol>
+
+            <!-- Default case -->
+            <ol th:case="*" class="breadcrumb bg-warning">
+                <li class="breadcrumb-item active" aria-current="page" th:text="${message}"/>
+            </ol>
+        </div>
+    </nav>
+</div>

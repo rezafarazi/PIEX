@@ -20,6 +20,7 @@ import org.springframework.web.servlet.view.RedirectView;
 import javax.servlet.http.Cookie;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
+import java.util.Base64;
 import java.util.Optional;
 
 @Slf4j
@@ -65,11 +66,11 @@ public class AppSignupController
             return response;
         }
 
-        if(email.toUpperCase().contains("@GMAIL.COM") || email.toUpperCase().contains("@YAHOO.COM") || email.toUpperCase().contains("@OUTLOOK.COM"))
-        {
-            response.setViewName("redirect:/Signup?message=Please Enter an valid Email");
-            return response;
-        }
+//        if(!email.toUpperCase().contains("@GMAIL.COM") || !email.toUpperCase().contains("@YAHOO.COM") || !email.toUpperCase().contains("@OUTLOOK.COM"))
+//        {
+//            response.setViewName("redirect:/Signup?message=Please Enter an valid Email");
+//            return response;
+//        }
 
         //Get Add new User
         String LoginToken = UserService.SignupUserFirstStep(username,password,email);
@@ -117,7 +118,7 @@ public class AppSignupController
             String json = ow.writeValueAsString(UserService.LoginByToken(contoken));
 
             //Most Change This
-            //String Berar_Token = Base64.getEncoder().encodeToString(json.getBytes());
+//            String Berar_Token = Base64.getEncoder().encodeToString(json.getBytes());
 
             String Berar_Token = Encription.ENC(json);
 

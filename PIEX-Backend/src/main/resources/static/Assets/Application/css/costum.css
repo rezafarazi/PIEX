@@ -1029,3 +1029,22 @@ marquee
     /*margin-top: 20px;*/
     margin-bottom: 20px;
 }
+
+.form-group .file-upload-default
+{
+    display: block;
+    position: relative;
+    margin: 10px 0px;
+    visibility:visible;
+}
+
+.input-group, .asColorPicker-wrap
+{
+    display: none;
+}
+
+.card-title
+{
+    direction: ltr !important;
+    text-align: left !important;
+}

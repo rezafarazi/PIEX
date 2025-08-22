@@ -23,13 +23,7 @@
                     <input name="password" type="password" class="form-control p_input" required>
                 </div>
 
-                <div th:if="${message != null and !message.isEmpty()}">
-                    <nav aria-label="breadcrumb" role="navigation">
-                        <ol class="breadcrumb bg-warning">
-                            <li class="breadcrumb-item active" aria-current="page" th:text="${message}"/>
-                        </ol>
-                    </nav>
-                </div>
+                <message class="insert" th:insert="@{/Application/Components/message}"/>
 
                 <div class="text-center">
                     <button style="width: 100%;" type="submit" class="btn btn-primary btn-block enter-btn">Signup</button>

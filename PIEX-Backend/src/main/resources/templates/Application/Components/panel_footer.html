@@ -32,20 +32,27 @@
 
     <!--ajax form start-->
     <div id="aj_dialog_content" style="display: none;">
-
     </div>
     <!--ajax form end-->
 
     <script>
 
-        function open_ajax_form_dialog(e,text)
+        function open_ajax_form_dialog(e,text,browser=false)
         {
             var dialog_background_size=window.document.getElementById("dialog_background_size");
             dialog_background_size.style.display="flex";
 
             var aj_dialog_content=window.document.getElementById("aj_dialog_content");
             aj_dialog_content.style.display="block";
-            aj_dialog_content.innerHTML=text;
+
+            if(browser)
+            {
+                aj_dialog_content.innerHTML="<iframe src='"+text+"' style='width: 100%;height: 100%;'></iframe>";
+            }
+            else
+            {
+                aj_dialog_content.innerHTML=text;
+            }
         }
 
         function close_dialog(e)
@@ -82,7 +89,7 @@
 <!-- endinject -->
 <!-- Custom js for this page -->
 <script th:src="@{/Assets/Application/js/dashboard.js}"></script>
-<script th:src="@{/Assets/Application/js/main.js}"></script>
+<script th:src="@{/Assets/Admin/js/main.js}"></script>
 <!-- End custom js for this page -->
 </body>
 </html>

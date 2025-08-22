@@ -26,13 +26,7 @@
                                 <a href="/ForgetPassword" class="forgot-pass">Forgot password</a>
                             </div>
 
-                            <div th:if="${message != null and !message.isEmpty()}">
-                                <nav aria-label="breadcrumb" role="navigation">
-                                    <ol class="breadcrumb bg-warning">
-                                        <li class="breadcrumb-item active" aria-current="page" th:text="${message}"/>
-                                    </ol>
-                                </nav>
-                            </div>
+                            <message class="insert" th:insert="@{/Application/Components/message}"/>
 
                             <div class="text-center">
                                 <button style="width: 100%;" type="submit" class="btn btn-primary btn-block enter-btn">Login</button>
