@@ -47,6 +47,7 @@
         <mapping class="com.sorapp.jowncms.jowncms.Models.file_tbl"/>
         <mapping class="com.sorapp.jowncms.jowncms.Models.orders_tbl"/>
         <mapping class="com.sorapp.jowncms.jowncms.Models.kyc_tbl"/>
+        <mapping class="com.sorapp.jowncms.jowncms.Models.exchange_transactions_tbl"/>
 
     </session-factory>
 

@@ -8,7 +8,7 @@ import javax.annotation.Nullable;
 import javax.persistence.*;
 
 @Entity
-@Table(name = "kyc_tbl")
+@Table(name = "kyc_tbls")
 public class kyc_tbl
 {
 

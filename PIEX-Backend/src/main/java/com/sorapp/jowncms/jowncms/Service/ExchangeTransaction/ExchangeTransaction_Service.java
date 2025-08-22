@@ -1,0 +1,65 @@
+package com.sorapp.jowncms.jowncms.Service.ExchangeTransaction;
+
+import com.sorapp.jowncms.jowncms.Models.exchange_transactions_tbl;
+import com.sorapp.jowncms.jowncms.Repository.ExchangeTransaction_Repo;
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
+
+import java.util.List;
+
+@Component
+public class ExchangeTransaction_Service implements ExchangeTransaction_Repo
+{
+
+    @Autowired
+    SessionFactory sessionFactory;
+
+    @Override
+    public void AddNewTransaction(exchange_transactions_tbl transaction)
+    {
+        try(Session session=sessionFactory.openSession())
+        {
+            session.beginTransaction();
+            session.save(transaction);
+            session.getTransaction().commit();
+        }
+    }
+
+    @Override
+    public exchange_transactions_tbl GetTransaction(int transaction_id)
+    {
+        try(Session session=sessionFactory.openSession())
+        {
+            return (exchange_transactions_tbl) session.createQuery("FROM exchange_transactions_tbl EXCHANGE WHERE EXCHANGE.id=:id").setParameter("id",transaction_id).list().get(0);
+        }
+    }
+
+    @Override
+    public void GetSubmitTransaction(exchange_transactions_tbl transaction) {
+        try(Session session=sessionFactory.openSession())
+        {
+            session.beginTransaction();
+            session.update(transaction);
+            session.getTransaction().commit();
+        }
+    }
+
+    @Override
+    public List<exchange_transactions_tbl> GetTransactionsFromUserSide(int user_id) {
+        try(Session session=sessionFactory.openSession())
+        {
+            return session.createQuery("FROM exchange_transactions_tbl EXCHANGE WHERE EXCHANGE.user_id.id=:id").setParameter("id",user_id).list();
+        }
+    }
+
+    @Override
+    public List<exchange_transactions_tbl> GetTransactionsFromAdminSide(int admin_id) {
+        try(Session session=sessionFactory.openSession())
+        {
+            return session.createQuery("FROM exchange_transactions_tbl EXCHANGE WHERE EXCHANGE.admin_id.id=:id").setParameter("id",admin_id).list();
+        }
+    }
+
+}
