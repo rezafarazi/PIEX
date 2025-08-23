@@ -89,7 +89,7 @@ public class AppLoginController
             user_data = User_Services.UserLogin(username, pass);
             if (user_data != null)
             {
-                System.out.println("FOUND USER");
+//                System.out.println("FOUND USER");
                 if(!user_data.getUser_type().contains("USER"))
                 {
                     response.setViewName("redirect:/Login");
@@ -108,7 +108,7 @@ public class AppLoginController
                         if(user_data.getStatus().equals("1"))
                         {
                             String Berar_Token = Encription.ENC(json);
-                            System.out.println("FOUND OK");
+//                            System.out.println("FOUND OK");
                             responsee.addCookie(new Cookie("auth", Berar_Token));
 
                             response.setViewName("redirect:/User/Panel/Dashboard");

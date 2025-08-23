@@ -218,7 +218,8 @@
                                                     <th> Country</th>
                                                     <th> Country Name </th>
                                                     <th> Count </th>
-                                                    <th> Start Date </th>
+                                                    <th> Rate </th>
+                                                    <th> Last Update </th>
                                                 </tr>
                                                 </thead>
                                                 <tbody>
@@ -228,47 +229,53 @@
                                                     </td>
                                                     <td>USA</td>
                                                     <td class="text-right"> 1 </td>
-                                                    <td class="text-right font-weight-medium"> 1.5 CAD </td>
+                                                    <td th:text='${CurrencyExchangeSell.get("USD").toString() + " CAD"}' class="text-right font-weight-medium"/>
+                                                    <td th:text="${CurrencyExchangeSellDateTime}" class="text-right"/>
                                                 </tr>
                                                 <tr>
                                                     <td>
-                                                        <i class="flag-icon flag-icon-de"></i>
+                                                        <i class="flag-icon flag-icon-eu"></i>
                                                     </td>
-                                                    <td>Germany</td>
+                                                    <td>EURO</td>
                                                     <td class="text-right"> 1 </td>
-                                                    <td class="text-right font-weight-medium"> 1.6 CAD </td>
+                                                    <td th:text='${CurrencyExchangeSell.get("EUR").toString() + " CAD"}' class="text-right font-weight-medium"/>
+                                                    <td th:text="${CurrencyExchangeSellDateTime}" class="text-right"/>
                                                 </tr>
                                                 <tr>
                                                     <td>
-                                                        <i class="flag-icon flag-icon-au"></i>
+                                                        <i class="flag-icon flag-icon-ir"></i>
                                                     </td>
-                                                    <td>Australia</td>
+                                                    <td>IRR</td>
                                                     <td class="text-right"> 1 </td>
-                                                    <td class="text-right font-weight-medium"> 1.7 CAD </td>
+                                                    <td th:text='${CurrencyExchangeSell.get("IRR").toString() + " CAD"}' class="text-right font-weight-medium"/>
+                                                    <td th:text="${CurrencyExchangeSellDateTime}" class="text-right"/>
                                                 </tr>
                                                 <tr>
                                                     <td>
-                                                        <i class="flag-icon flag-icon-au"></i>
+                                                        <i class="flag-icon flag-icon-tr"></i>
                                                     </td>
-                                                    <td>Australia</td>
+                                                    <td>TRY</td>
                                                     <td class="text-right"> 1 </td>
-                                                    <td class="text-right font-weight-medium"> 1.7 CAD </td>
+                                                    <td th:text='${CurrencyExchangeSell.get("TRY").toString() + " CAD"}' class="text-right font-weight-medium"/>
+                                                    <td th:text="${CurrencyExchangeSellDateTime}" class="text-right"/>
                                                 </tr>
                                                 <tr>
                                                     <td>
-                                                        <i class="flag-icon flag-icon-gb"></i>
+                                                        <i class="flag-icon flag-icon-gb-eng"></i>
                                                     </td>
-                                                    <td>United Kingdom</td>
+                                                    <td>GBP</td>
                                                     <td class="text-right"> 1 </td>
-                                                    <td class="text-right font-weight-medium"> 1.0 CAD </td>
+                                                    <td th:text='${CurrencyExchangeSell.get("GBP").toString() + " CAD"}' class="text-right font-weight-medium"/>
+                                                    <td th:text="${CurrencyExchangeSellDateTime}" class="text-right"/>
                                                 </tr>
                                                 <tr>
                                                     <td>
-                                                        <i class="flag-icon flag-icon-ro"></i>
+                                                        <i class="flag-icon flag-icon-"></i>
                                                     </td>
-                                                    <td>Romania</td>
+                                                    <td>UAE</td>
                                                     <td class="text-right"> 1 </td>
-                                                    <td class="text-right font-weight-medium"> 1.1 CAD </td>
+                                                    <td th:text='${CurrencyExchangeSell.get("AED").toString() + " CAD"}' class="text-right font-weight-medium"/>
+                                                    <td th:text="${CurrencyExchangeSellDateTime}" class="text-right"/>
                                                 </tr>
                                                 </tbody>
                                             </table>
