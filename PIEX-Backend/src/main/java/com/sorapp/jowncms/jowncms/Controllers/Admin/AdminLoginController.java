@@ -4,6 +4,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.ObjectWriter;
 import com.google.common.hash.Hashing;
 import com.sorapp.jowncms.jowncms.Function.Encript.EncriptService;
+import com.sorapp.jowncms.jowncms.Middleware.UserAuthCheckMiddleware;
 import com.sorapp.jowncms.jowncms.Models.users_tbl;
 import com.sorapp.jowncms.jowncms.Repository.FileUpload_Repo;
 import com.sorapp.jowncms.jowncms.Service.Category.Category_Service;
@@ -127,7 +128,7 @@ public class AdminLoginController
         String Token=request.getSession().getAttribute("lgt").toString();
         user_data = User_Services.LoginByToken(Token);
 
-        boolean auth_status = gAuth.authorize(user_data.getUsername(), Integer.parseInt(twofpass));
+        boolean auth_status = gAuth.authorize(user_data.getGoogle_auth(), Integer.parseInt(twofpass));
 
         if(auth_status)
         {
@@ -178,10 +179,13 @@ public class AdminLoginController
             return false;
         }
 
+
         for (Cookie cookie : cookies) {
-            if ("auth".equals(cookie.getName())) {
-//                System.out.println("Auth is found");
-                return true;
+            if (cookie.getName().equals("auth"))
+            {
+                if(!cookie.getValue().equals(""))
+                    if(UserAuthCheckMiddleware.user_data!=null)
+                        return true;
             }
         }
 

@@ -26,6 +26,7 @@ import org.springframework.http.server.ServletServerHttpRequest;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.ModelAndView;
 
 import javax.servlet.http.Cookie;
@@ -177,7 +178,7 @@ public class AppLoginController
     }
 
     @PostMapping("/Login2F")
-    public String Login2AFSubmit(HttpServletRequest request,HttpServletResponse response,String twofpass) throws Exception
+    public String Login2AFSubmit(HttpServletRequest request,HttpServletResponse response,@RequestParam String twofpass) throws Exception
     {
         if(CheckLogin(request))
         {
@@ -187,7 +188,7 @@ public class AppLoginController
         String Token=request.getSession().getAttribute("lgt").toString();
         user_data = User_Services.LoginByToken(Token);
 
-        boolean auth_status = gAuth.authorize(user_data.getUsername(), Integer.parseInt(twofpass));
+        boolean auth_status = gAuth.authorize(user_data.getGoogle_auth(), Integer.parseInt(twofpass));
 
         if(auth_status)
         {
