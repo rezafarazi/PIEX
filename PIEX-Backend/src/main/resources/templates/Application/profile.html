@@ -94,7 +94,7 @@
                             <button class="file-upload-browse btn btn-primary" type="button">Upload</button>
                           </span>
                             </div>
-                            <a th:onclick="'open_ajax_form_dialog(this,\'' + @{|/Files/s/${KYC.getUvi_file().getFile_hash()}|} + '\',true)'" style="text-decoration: none; color: #0090e7;" href="javascript:void(0)">Show file ...</a>
+                            <a th:if="${KYC.getUvi_file()!=null}" th:onclick="'open_ajax_form_dialog(this,\'' + @{|/Files/s/${KYC.getUvi_file().getFile_hash()}|} + '\',true)'" style="text-decoration: none; color: #0090e7;" href="javascript:void(0)">Show file ...</a>
                         </div>
 
                         <div class="form-group">
@@ -106,7 +106,7 @@
                             <button class="file-upload-browse btn btn-primary" type="button">Upload</button>
                           </span>
                             </div>
-                            <a th:onclick="'open_ajax_form_dialog(this,\'' + @{|/Files/s/${KYC.getUpoa_file().getFile_hash()}|} + '\',true)'" style="text-decoration: none; color: #0090e7;" href="javascript:void(0)">Show file ...</a>
+                            <a th:if="${KYC.getUpoa_file()!=null}" th:onclick="'open_ajax_form_dialog(this,\'' + @{|/Files/s/${KYC.getUpoa_file().getFile_hash()}|} + '\',true)'" style="text-decoration: none; color: #0090e7;" href="javascript:void(0)">Show file ...</a>
                         </div>
 
                         <div class="form-group">
@@ -118,7 +118,7 @@
                             <button class="file-upload-browse btn btn-primary" type="button">Upload</button>
                           </span>
                             </div>
-                            <a th:onclick="'open_ajax_form_dialog(this,\'' + @{|/Files/s/${KYC.getuswi_file().getFile_hash()}|} + '\',true)'" style="text-decoration: none; color: #0090e7;" href="javascript:void(0)">Show file ...</a>
+                            <a th:if="${KYC.getuswi_file()!=null}" th:onclick="'open_ajax_form_dialog(this,\'' + @{|/Files/s/${KYC.getuswi_file().getFile_hash()}|} + '\',true)'" style="text-decoration: none; color: #0090e7;" href="javascript:void(0)">Show file ...</a>
                         </div>
 
 

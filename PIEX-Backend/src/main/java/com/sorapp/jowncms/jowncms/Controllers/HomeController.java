@@ -15,8 +15,7 @@ public class HomeController
     public ModelAndView Home()
     {
         ModelAndView result=new ModelAndView();
-        result.setViewName("Admin/Home/index");
-        result.addObject("name","رضا");
+        result.setViewName("Home/index");
         return result;
     }
 

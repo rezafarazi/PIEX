@@ -16,20 +16,28 @@ public class AppAdviceMessage
                                     @RequestParam(value = "warning", required = false) String warning,
                                     Model model)
     {
-
         if (message != null && !message.trim().isEmpty()) {
-            model.addAttribute("message", message);
+            model.addAttribute("message", escapeHtml(message));
         }
         if (error != null && !error.trim().isEmpty()) {
-            model.addAttribute("error", error);
+            model.addAttribute("error", escapeHtml(error));
         }
         if (success != null && !success.trim().isEmpty()) {
-            model.addAttribute("success", success);
+            model.addAttribute("success", escapeHtml(success));
         }
         if (warning != null && !warning.trim().isEmpty()) {
-            model.addAttribute("warning", warning);
+            model.addAttribute("warning", escapeHtml(warning));
         }
 
+    }
+
+
+    private String escapeHtml(String input) {
+        return input.replace("&", "&amp;")
+                .replace("<", "&lt;")
+                .replace(">", "&gt;")
+                .replace("\"", "&quot;")
+                .replace("'", "&#x27;");
     }
 
 }

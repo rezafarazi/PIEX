@@ -4,6 +4,7 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.ObjectWriter;
 import com.sorapp.jowncms.jowncms.Function.Encript.EncriptService;
+import com.sorapp.jowncms.jowncms.Middleware.UserAuthCheckMiddleware;
 import com.sorapp.jowncms.jowncms.Service.UserVerify.UserVerify_Service;
 import com.sorapp.jowncms.jowncms.Service.Users.Users_Service;
 import lombok.RequiredArgsConstructor;
@@ -145,8 +146,9 @@ public class AppSignupController
         for (Cookie cookie : cookies) {
             if (cookie.getName().equals("auth"))
             {
-//                System.out.println(cookie.getValue().toString());
-                return true;
+                if(!cookie.getValue().equals(""))
+                    if(UserAuthCheckMiddleware.user_data!=null)
+                        return true;
             }
         }
 

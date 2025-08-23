@@ -4,6 +4,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.ObjectWriter;
 import com.google.common.hash.Hashing;
 import com.sorapp.jowncms.jowncms.Function.Encript.EncriptService;
+import com.sorapp.jowncms.jowncms.Middleware.UserAuthCheckMiddleware;
 import com.sorapp.jowncms.jowncms.Models.users_tbl;
 import com.sorapp.jowncms.jowncms.Repository.FileUpload_Repo;
 import com.sorapp.jowncms.jowncms.Service.Category.Category_Service;
@@ -213,34 +214,26 @@ public class AppLoginController
 
 
 
-    /****************Logout Start****************/
     @RequestMapping("/User/Panel/Logout")
-    public String Logout(HttpServletResponse response,HttpServletRequest request)
-    {
-        // Create cookie with same name and empty value
-        Cookie authCookie = new Cookie("auth", null);
-
-        // Set the same path as the original cookie
+    public String Logout(HttpServletResponse response, HttpServletRequest request) {
+        // Clear the cookie properly
+        Cookie authCookie = new Cookie("auth", null); // Use null instead of empty string
         authCookie.setPath("/");
-
-        // Set domain if your cookie was set with a specific domain
-        // authCookie.setDomain("yourdomain.com");
-
-        // Set cookie to expire immediately
         authCookie.setMaxAge(0);
-
-        // Add cookie to response to remove it
+        authCookie.setHttpOnly(true); // Add security flag if original had it
         response.addCookie(authCookie);
 
-        // Optional: Invalidate session if you're using sessions
+        // Clear static user data
+        UserAuthCheckMiddleware.user_data = null;
+
+        // Invalidate session
         HttpSession session = request.getSession(false);
         if (session != null) {
             session.invalidate();
         }
 
-        return "redirect:/";
+        return "redirect:/Login"; // Redirect to login page
     }
-    /****************Logout End****************/
 
 
 
@@ -254,10 +247,13 @@ public class AppLoginController
             return false;
         }
 
+
         for (Cookie cookie : cookies) {
-            if ("auth".equals(cookie.getName())) {
-//                System.out.println("Auth is found");
-                return true;
+            if (cookie.getName().equals("auth"))
+            {
+                if(!cookie.getValue().equals(""))
+                    if(UserAuthCheckMiddleware.user_data!=null)
+                        return true;
             }
         }
 
