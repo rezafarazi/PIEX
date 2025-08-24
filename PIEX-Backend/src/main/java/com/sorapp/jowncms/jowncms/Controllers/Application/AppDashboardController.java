@@ -1,5 +1,6 @@
 package com.sorapp.jowncms.jowncms.Controllers.Application;
 
+import com.sorapp.jowncms.jowncms.Concept.Currencies_Concept;
 import com.sorapp.jowncms.jowncms.Middleware.UserAuthCheckMiddleware;
 import com.sorapp.jowncms.jowncms.Service.ExchangeCurrencyHistory.ExchangeCurrencyHistory_Service;
 import com.sorapp.jowncms.jowncms.Service.Notification.Notification_Service;
@@ -38,11 +39,9 @@ public class AppDashboardController
             ExchangeCurrencyHistory_Service.CurrencyList=ExchangeCurrencyHistoryService.GetLatestCurrencyData();
         }
 
-        String Currency=ExchangeCurrencyHistory_Service.CurrencyList.getCurrency().toString();
-        JSONObject CurrencyJson=new JSONObject(Currency);
-
-        result.addObject("CurrencyExchangeSell", CurrencyJson);
-        result.addObject("CurrencyExchangeSellDateTime", ExchangeCurrencyHistory_Service.CurrencyList.getDatetime().split(" ")[0]);
+        //Get Currency to CurrencyConcept
+        Currencies_Concept CurrencyData=new Currencies_Concept(ExchangeCurrencyHistoryService.GetLatestCurrencyData().getCurrency().toString());
+        result.addObject("CurrencyExchangeSell", CurrencyData);
 
         result.setViewName("Application/dashboard");
         return result;
