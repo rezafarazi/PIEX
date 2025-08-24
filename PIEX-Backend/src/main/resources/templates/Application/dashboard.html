@@ -1,6 +1,9 @@
 <head class="insert" th:insert="@{/Application/Components/panel_header}" />
 
 <div class="content-wrapper">
+
+    <message class="insert" th:insert="@{/Application/Components/message}"/>
+
                 <div class="row">
                     <div class="col-sm-3 grid-margin">
                         <div class="card">
@@ -289,16 +292,20 @@
                                         <p class="text-muted mb-0">Upload User Documents For Admin</p>
                                     </div>
                                     <div class="align-self-center flex-grow text-right text-md-center text-xl-right py-md-2 py-xl-0">
-                                        <h6 class="font-weight-bold mb-0">Done</h6>
+                                        <h6 th:if='${!KYCStatus.equals("1")}' class="font-weight-bold mb-0 text-warning">Pending</h6>
+                                        <h6 th:if='${KYCStatus.equals("1")}' class="font-weight-bold mb-0 text-success">Done</h6>
                                     </div>
                                 </div>
                                 <div class="bg-gray-dark d-flex d-md-block d-xl-flex flex-row py-3 px-4 px-md-3 px-xl-4 rounded mt-3">
                                     <div class="text-md-center text-xl-left kyc_text">
                                         <h6 class="mb-1">Approved by Administrator</h6>
-                                        <p class="text-muted mb-0">Check User Upladed Documents From Admin</p>
+                                        <p class="text-muted mb-0">Check User Uploaded Documents From Admin</p>
                                     </div>
                                     <div class="align-self-center flex-grow text-right text-md-center text-xl-right py-md-2 py-xl-0">
-                                        <h6 class="font-weight-bold mb-0">Progress</h6>
+                                        <h6 th:if='${KYCStatus.equals("0")}' class="font-weight-bold mb-0 text-warning">Pending</h6>
+                                        <h6 th:if='${KYCStatus.equals("2")}' class="font-weight-bold mb-0 text-info">In Progress</h6>
+                                        <h6 th:if='${KYCStatus.equals("1")}' class="font-weight-bold mb-0 text-success">Approved</h6>
+                                        <h6 th:if='${KYCStatus.equals("3")}' class="font-weight-bold mb-0 text-danger">Rejected</h6>
                                     </div>
                                 </div>
                             </div>
@@ -308,3 +315,215 @@
             </div>
 
 <ftr class="insert" th:insert="@{/Application/Components/panel_footer}" />
+<script>
+    (function($) {
+        'use strict';
+        $.fn.andSelf = function() {
+            return this.addBack.apply(this, arguments);
+        }
+        $(function() {
+            if ($("#transaction-history").length) {
+                var kycStatus = [[${KYCStatus}]];
+                var statusText = "";
+                var colors = ["#111111", "#111111", "#111111"];
+                var dataValues = [33, 33, 34];
+
+                if (kycStatus == 0) {
+                    statusText = "No Data";
+                    colors = ["#00d25b", "#111111", "#111111"]; // Step 1 completed, others pending
+                } else if (kycStatus == 1) {
+                    statusText = "Active";
+                    colors = ["#00d25b", "#00d25b", "#00d25b"]; // All completed
+                } else if (kycStatus == 2) {
+                    statusText = "Wait For Accept from Admin";
+                    colors = ["#00d25b", "#00d25b", "#111111"]; // Steps 1 and 2 completed, 3 pending
+                } else if (kycStatus == 3) {
+                    statusText = "Reject";
+                    colors = ["#00d25b", "#00d25b", "#ff0000"]; // Steps 1 and 2 completed, 3 rejected (red)
+                }
+
+                var areaData = {
+                    labels: ["Step : Login", "Step : Upload KYC", "Step : Accept KYC FROM Admin"],
+                    datasets: [{
+                        data: dataValues,
+                        backgroundColor: colors
+                    }]
+                };
+                var areaOptions = {
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    segmentShowStroke: false,
+                    cutoutPercentage: 70,
+                    elements: {
+                        arc: {
+                            borderWidth: 0
+                        }
+                    },
+                    legend: {
+                        display: false
+                    },
+                    tooltips: {
+                        enabled: true
+                    }
+                }
+                var transactionhistoryChartPlugins = {
+                    beforeDraw: function(chart) {
+                        var width = chart.chart.width,
+                            height = chart.chart.height,
+                            ctx = chart.chart.ctx;
+
+                        ctx.restore();
+                        var fontSize = 1;
+                        ctx.font = fontSize + "rem sans-serif";
+                        ctx.textAlign = 'center';
+                        ctx.textBaseline = "middle";
+                        ctx.fillStyle = "#ffffff";
+
+                        var text = "KYC Status",
+                            textX = Math.round(width / 2),
+                            textY = height / 2 - 20;
+
+                        ctx.fillText(text, textX, textY);
+
+                        ctx.restore();
+                        var fontSize = 0.75;
+                        ctx.font = fontSize + "rem sans-serif";
+                        ctx.textAlign = 'center';
+                        ctx.textBaseline = "middle";
+                        ctx.fillStyle = "#6c7293";
+
+                        var texts = statusText,
+                            textsX = Math.round(width / 2),
+                            textsY = height / 2 + 20;
+
+                        ctx.fillText(texts, textsX, textsY);
+                        ctx.save();
+                    }
+                }
+                var transactionhistoryChartCanvas = $("#transaction-history").get(0).getContext("2d");
+                var transactionhistoryChart = new Chart(transactionhistoryChartCanvas, {
+                    type: 'doughnut',
+                    data: areaData,
+                    options: areaOptions,
+                    plugins: transactionhistoryChartPlugins
+                });
+            }
+            if ($("#transaction-history-arabic").length) {
+                var areaData = {
+                    labels: ["Paypal", "Stripe","Cash"],
+                    datasets: [{
+                        data: [55, 25, 20],
+                        backgroundColor: [
+                            "#111111","#00d25b","#ffab00"
+                        ]
+                    }
+                    ]
+                };
+                var areaOptions = {
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    segmentShowStroke: false,
+                    cutoutPercentage: 70,
+                    elements: {
+                        arc: {
+                            borderWidth: 0
+                        }
+                    },
+                    legend: {
+                        display: false
+                    },
+                    tooltips: {
+                        enabled: true
+                    }
+                }
+                var transactionhistoryChartPlugins = {
+                    beforeDraw: function(chart) {
+                        var width = chart.chart.width,
+                            height = chart.chart.height,
+                            ctx = chart.chart.ctx;
+
+                        ctx.restore();
+                        var fontSize = 1;
+                        ctx.font = fontSize + "rem sans-serif";
+                        ctx.textAlign = 'left';
+                        ctx.textBaseline = "middle";
+                        ctx.fillStyle = "#ffffff";
+
+                        var text = "$1200",
+                            textX = Math.round((width - ctx.measureText(text).width) / 2),
+                            textY = height / 2.4;
+
+                        ctx.fillText(text, textX, textY);
+
+                        ctx.restore();
+                        var fontSize = 0.75;
+                        ctx.font = fontSize + "rem sans-serif";
+                        ctx.textAlign = 'left';
+                        ctx.textBaseline = "middle";
+                        ctx.fillStyle = "#6c7293";
+
+                        var texts = "-",
+                            textsX = Math.round((width - ctx.measureText(text).width) / 1.93),
+                            textsY = height / 1.7;
+
+                        ctx.fillText(texts, textsX, textsY);
+                        ctx.save();
+                    }
+                }
+                var transactionhistoryChartCanvas = $("#transaction-history-arabic").get(0).getContext("2d");
+                var transactionhistoryChart = new Chart(transactionhistoryChartCanvas, {
+                    type: 'doughnut',
+                    data: areaData,
+                    options: areaOptions,
+                    plugins: transactionhistoryChartPlugins
+                });
+            }
+            if ($('#owl-carousel-basic').length) {
+                $('#owl-carousel-basic').owlCarousel({
+                    loop: true,
+                    margin: 10,
+                    dots: false,
+                    nav: true,
+                    autoplay: true,
+                    autoplayTimeout: 4500,
+                    navText: ["<i class='mdi mdi-chevron-left'></i>", "<i class='mdi mdi-chevron-right'></i>"],
+                    responsive: {
+                        0: {
+                            items: 1
+                        },
+                        600: {
+                            items: 1
+                        },
+                        1000: {
+                            items: 1
+                        }
+                    }
+                });
+            }
+            var isrtl = $("body").hasClass("rtl");
+            if ($('#owl-carousel-rtl').length) {
+                $('#owl-carousel-rtl').owlCarousel({
+                    loop: true,
+                    margin: 10,
+                    dots: false,
+                    nav: true,
+                    rtl: isrtl,
+                    autoplay: true,
+                    autoplayTimeout: 4500,
+                    navText: ["<i class='mdi mdi-chevron-right'></i>", "<i class='mdi mdi-chevron-left'></i>"],
+                    responsive: {
+                        0: {
+                            items: 1
+                        },
+                        600: {
+                            items: 1
+                        },
+                        1000: {
+                            items: 1
+                        }
+                    }
+                });
+            }
+        });
+    })(jQuery);
+</script>
