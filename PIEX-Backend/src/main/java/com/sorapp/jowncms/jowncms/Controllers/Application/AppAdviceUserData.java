@@ -2,12 +2,14 @@ package com.sorapp.jowncms.jowncms.Controllers.Application;
 
 import com.sorapp.jowncms.jowncms.Middleware.UserAuthCheckMiddleware;
 import com.sorapp.jowncms.jowncms.Models.notifications_tbl;
+import com.sorapp.jowncms.jowncms.Models.users_tbl;
 import com.sorapp.jowncms.jowncms.Service.Notification.Notification_Service;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ModelAttribute;
 
+import javax.servlet.http.HttpServletRequest;
 import java.util.List;
 
 @ControllerAdvice
@@ -19,13 +21,16 @@ public class AppAdviceUserData
 
 
     @ModelAttribute
-    public void AddUserPanelAttributes(Model model)
+    public void AddUserPanelAttributes(Model model, HttpServletRequest request)
     {
         try {
-            if (UserAuthCheckMiddleware.user_data != null) {
-                model.addAttribute("user_data", UserAuthCheckMiddleware.user_data);
+            users_tbl USERDATA=UserAuthCheckMiddleware.getAuthenticatedUser(request);
 
-                List<notifications_tbl> notifications = NotificationsService.GetAllUserNotifications(UserAuthCheckMiddleware.user_data.getId());
+            if (USERDATA != null) {
+
+                model.addAttribute("user_data", USERDATA);
+
+                List<notifications_tbl> notifications = NotificationsService.GetAllUserNotifications(USERDATA.getId());
 
                 boolean have_notif = false;
                 for (notifications_tbl notif : notifications) {

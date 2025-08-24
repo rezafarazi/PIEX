@@ -147,7 +147,7 @@ public class AppSignupController
             if (cookie.getName().equals("auth"))
             {
                 if(!cookie.getValue().equals(""))
-                    if(UserAuthCheckMiddleware.user_data!=null)
+                    if(UserAuthCheckMiddleware.getAuthenticatedUser(request)!=null)
                         return true;
             }
         }

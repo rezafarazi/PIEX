@@ -12,78 +12,116 @@ import javax.servlet.http.Cookie;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
+import java.util.Arrays;
+import java.util.Optional;
 
 @Component
-public class UserAuthCheckMiddleware implements HandlerInterceptor
-{
+public class UserAuthCheckMiddleware implements HandlerInterceptor {
 
-
-    public static users_tbl user_data;
-
-
-    //Check Log Variable
-    private static final Logger LOGGER=LoggerFactory.getLogger(UserAuthCheckMiddleware.class);
+    private static final Logger logger = LoggerFactory.getLogger(UserAuthCheckMiddleware.class);
+    private static final String AUTH_COOKIE_NAME = "auth";
+    private static final String USER_ATTRIBUTE = "authenticated_user";
+    private static final String REQUIRED_USER_TYPE = "USER";
 
     @Autowired
-    EncriptService Encription;
+    private EncriptService encryptionService;
 
-
-    //Get Check Auth On Evry Request in /Admin/ Start
     @Override
-    public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) throws IOException {
-        try {
-            Cookie[] cookies = request.getCookies();
-            String auth = null; // Use null instead of empty string
+    public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler)
+            throws IOException {
 
-            if (cookies == null) {
-                response.sendRedirect("/Login");
+        try {
+            Optional<String> authCookieValue = getAuthCookieValue(request);
+
+            if (!authCookieValue.isPresent()) {
+                logger.debug("No auth cookie found, redirecting to login");
+                redirectToLogin(response);
                 return false;
             }
 
-            // Find auth cookie
-            for (Cookie cookie : cookies) {
-                if ("auth".equals(cookie.getName())) {
-                    auth = cookie.getValue();
-//                    System.out.println("Auth cookie value: '" + auth + "'");
-                    break;
-                }
-            }
+            Optional<users_tbl> user = authenticateUser(authCookieValue.get());
 
-            // Check if auth cookie exists and has a valid value
-            if (auth != null && !auth.trim().isEmpty()) {
-                try {
-                    String json = Encription.DEC(auth);
-                    users_tbl user = new users_tbl().FromJson(json);
-
-                    if (user != null && user.getUser_type() != null && user.getUser_type().contains("USER")) {
-                        user_data = user;
-                        return true;
-                    }
-                } catch (Exception e) {
-                    System.err.println("Error decrypting/parsing auth cookie: " + e.getMessage());
-                    // Clear invalid cookie
-                    clearInvalidAuthCookie(response);
-                }
+            if (user.isPresent()) {
+                // Store user in request scope instead of static variable
+                request.setAttribute(USER_ATTRIBUTE, user.get());
+                logger.debug("User authenticated successfully: {}", user.get().getUsername());
+                return true;
+            } else {
+                logger.warn("Authentication failed for cookie value");
+                clearAuthCookie(response);
+                redirectToLogin(response);
+                return false;
             }
 
         } catch (Exception e) {
-            System.err.println("Error in auth middleware: " + e.getMessage());
+            logger.error("Unexpected error in authentication middleware", e);
+            clearAuthCookie(response);
+            redirectToLogin(response);
+            return false;
+        }
+    }
+
+    private Optional<String> getAuthCookieValue(HttpServletRequest request) {
+        Cookie[] cookies = request.getCookies();
+
+        if (cookies == null) {
+            return Optional.empty();
         }
 
-        // Clear user data and redirect
-        user_data = null;
-        response.sendRedirect("/Login");
-        return false;
+        return Arrays.stream(cookies)
+                .filter(cookie -> AUTH_COOKIE_NAME.equals(cookie.getName()))
+                .map(Cookie::getValue)
+                .filter(value -> value != null && !value.trim().isEmpty())
+                .findFirst();
     }
 
-    private void clearInvalidAuthCookie(HttpServletResponse response) {
-        Cookie authCookie = new Cookie("auth", null);
+    private Optional<users_tbl> authenticateUser(String encryptedAuth) {
+        try {
+            String decryptedJson = encryptionService.DEC(encryptedAuth);
+
+            if (decryptedJson == null || decryptedJson.trim().isEmpty()) {
+                logger.warn("Decrypted auth data is empty");
+                return Optional.empty();
+            }
+
+            users_tbl user = new users_tbl().FromJson(decryptedJson);
+
+            if (isValidUser(user)) {
+                return Optional.of(user);
+            } else {
+                logger.warn("Invalid user data or insufficient permissions");
+                return Optional.empty();
+            }
+
+        } catch (Exception e) {
+            logger.error("Error during user authentication", e);
+            return Optional.empty();
+        }
+    }
+
+    private boolean isValidUser(users_tbl user) {
+        return user != null
+                && user.getUser_type() != null
+                && user.getUser_type().contains(REQUIRED_USER_TYPE)
+                && user.getUsername() != null
+                && !user.getUsername().trim().isEmpty();
+    }
+
+    private void clearAuthCookie(HttpServletResponse response) {
+        Cookie authCookie = new Cookie(AUTH_COOKIE_NAME, null);
         authCookie.setPath("/");
         authCookie.setMaxAge(0);
+        authCookie.setHttpOnly(true); // Security improvement
         response.addCookie(authCookie);
+        logger.debug("Auth cookie cleared");
     }
-    //Get Check Auth On Evry Request in /Admin/ End
 
+    private void redirectToLogin(HttpServletResponse response) throws IOException {
+        response.sendRedirect("/Login");
+    }
 
-
+    // Utility method to get authenticated user from request
+    public static users_tbl getAuthenticatedUser(HttpServletRequest request) {
+        return (users_tbl) request.getAttribute(USER_ATTRIBUTE);
+    }
 }

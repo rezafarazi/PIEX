@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.servlet.ModelAndView;
 
+import javax.servlet.http.HttpServletRequest;
 import java.util.List;
 
 @Slf4j
@@ -24,13 +25,13 @@ public class AppTransactionsController
     ExchangeTransaction_Service ExchangeService;
 
     @GetMapping("/Transactions")
-    public ModelAndView Transactions()
+    public ModelAndView Transactions(HttpServletRequest request)
     {
         ModelAndView result=new ModelAndView();
         result.setViewName("Application/transactions");
 
         //Get transactions
-        List<exchange_transactions_tbl> exchanges=ExchangeService.GetTransactionsFromUserSide(UserAuthCheckMiddleware.user_data.getId());
+        List<exchange_transactions_tbl> exchanges=ExchangeService.GetTransactionsFromUserSide(UserAuthCheckMiddleware.getAuthenticatedUser(request).getId());
         result.addObject("Exchanges",exchanges);
 
         result.addObject("title","PIEX | Transactions");

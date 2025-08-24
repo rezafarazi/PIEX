@@ -13,6 +13,8 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.servlet.ModelAndView;
 
+import javax.servlet.http.HttpServletRequest;
+
 @Slf4j
 @RequiredArgsConstructor
 @Controller
@@ -49,14 +51,14 @@ public class AppDashboardController
 
 
     @GetMapping("/Notifications")
-    public ModelAndView Notifications()
+    public ModelAndView Notifications(HttpServletRequest request)
     {
         ModelAndView result=new ModelAndView();
         result.addObject("title","PIEX | Notifications");
         result.setViewName("Application/notifications");
 
         //Get set seen all user notifications
-        NotificationsService.SeenUserNotification(UserAuthCheckMiddleware.user_data.getId());
+        NotificationsService.SeenUserNotification(UserAuthCheckMiddleware.getAuthenticatedUser(request).getId());
 
         return result;
     }

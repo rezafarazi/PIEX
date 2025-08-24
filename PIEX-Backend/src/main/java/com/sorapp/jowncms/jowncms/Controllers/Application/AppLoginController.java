@@ -225,7 +225,7 @@ public class AppLoginController
         response.addCookie(authCookie);
 
         // Clear static user data
-        UserAuthCheckMiddleware.user_data = null;
+//        UserAuthCheckMiddleware.user_data = null;
 
         // Invalidate session
         HttpSession session = request.getSession(false);
@@ -253,8 +253,8 @@ public class AppLoginController
             if (cookie.getName().equals("auth"))
             {
                 if(!cookie.getValue().equals(""))
-                    if(UserAuthCheckMiddleware.user_data!=null)
-                        return true;
+//                    if(UserAuthCheckMiddleware.user_data!=null)
+                    return true;
             }
         }
 

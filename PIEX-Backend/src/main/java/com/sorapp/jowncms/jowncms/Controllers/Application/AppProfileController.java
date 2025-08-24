@@ -56,18 +56,18 @@ public class AppProfileController
 
 
     @GetMapping("/Profile")
-    public ModelAndView Profile()
+    public ModelAndView Profile(HttpServletRequest request)
     {
         ModelAndView result=new ModelAndView();
         result.addObject("title","PIEX | Profile");
 
         //Get user profile data
-        result.addObject("profile",UserService.GetUser(UserAuthCheckMiddleware.user_data.getId()));
+        result.addObject("profile",UserService.GetUser(UserAuthCheckMiddleware.getAuthenticatedUser(request).getId()));
 
         result.setViewName("Application/profile");
 
 
-        int KYC_ID = KYCService.CheckExistKYC(UserAuthCheckMiddleware.user_data.getId());
+        int KYC_ID = KYCService.CheckExistKYC(UserAuthCheckMiddleware.getAuthenticatedUser(request).getId());
         if(KYC_ID<=0)
         {
             result.addObject("message","We have a few problem in server side please try again a few moment later.");
@@ -100,10 +100,10 @@ public class AppProfileController
 
 
     @PostMapping("/KYCSubmit")
-    public String SubmitKYC(@RequestParam String full_name,@RequestParam String brith_date,@RequestParam String sin,@RequestParam String ra,@RequestParam String phone,@RequestParam String email,@RequestParam String sex,MultipartFile kycIdDoc,MultipartFile kycAddressDoc,MultipartFile kycSelfie) throws Exception
+    public String SubmitKYC(HttpServletRequest request,@RequestParam String full_name,@RequestParam String brith_date,@RequestParam String sin,@RequestParam String ra,@RequestParam String phone,@RequestParam String email,@RequestParam String sex,MultipartFile kycIdDoc,MultipartFile kycAddressDoc,MultipartFile kycSelfie) throws Exception
     {
         //Get check kyc exist
-        int KYC_ID = KYCService.CheckExistKYC(UserAuthCheckMiddleware.user_data.getId());
+        int KYC_ID = KYCService.CheckExistKYC(UserAuthCheckMiddleware.getAuthenticatedUser(request).getId());
         if(KYC_ID<=0)
         {
             return "redirect:/User/Panel/Profile?message=We have a few problem in server side please try again a few moment later.";
@@ -147,7 +147,7 @@ public class AppProfileController
 
 
     @PostMapping("/Profile")
-    public String ProfileChange(@RequestParam String name,@RequestParam String family,@RequestParam String phone,@RequestParam String newPassword,@RequestParam String rnewPassword)
+    public String ProfileChange(HttpServletRequest request,@RequestParam String name,@RequestParam String family,@RequestParam String phone,@RequestParam String newPassword,@RequestParam String rnewPassword)
     {
         //Check password and confirm password
         if(!newPassword.equals(rnewPassword))
@@ -157,7 +157,7 @@ public class AppProfileController
 
         //Get update profile
         UserService.UpdateProfile(
-                UserService.GetUser(UserAuthCheckMiddleware.user_data.getId()),
+                UserService.GetUser(UserAuthCheckMiddleware.getAuthenticatedUser(request).getId()),
                 name,family,phone,newPassword
         );
 
@@ -181,11 +181,11 @@ public class AppProfileController
     @RequestMapping("/Profile/Active2F/QRCODE")
     public void GetActive2FQR(HttpServletRequest request, HttpServletResponse response) throws Exception
     {
-        SetAuthToken(response,request, UserAuthCheckMiddleware.user_data.getUsername(),UserAuthCheckMiddleware.user_data.getPassword());
-        final GoogleAuthenticatorKey key = gAuth.createCredentials(UserAuthCheckMiddleware.user_data.getUsername());
-        UserService.Google2F(UserAuthCheckMiddleware.user_data,"Active",key.getKey());
+        SetAuthToken(response,request, UserAuthCheckMiddleware.getAuthenticatedUser(request).getUsername(),UserAuthCheckMiddleware.getAuthenticatedUser(request).getPassword());
+        final GoogleAuthenticatorKey key = gAuth.createCredentials(UserAuthCheckMiddleware.getAuthenticatedUser(request).getUsername());
+        UserService.Google2F(UserAuthCheckMiddleware.getAuthenticatedUser(request),"Active",key.getKey());
         QRCodeWriter qrCodeWriter = new QRCodeWriter();
-        String otpAuthURL = GoogleAuthenticatorQRGenerator.getOtpAuthTotpURL("jowncms", UserAuthCheckMiddleware.user_data.getUsername(), key);
+        String otpAuthURL = GoogleAuthenticatorQRGenerator.getOtpAuthTotpURL("jowncms", UserAuthCheckMiddleware.getAuthenticatedUser(request).getUsername(), key);
         BitMatrix bitMatrix = qrCodeWriter.encode(otpAuthURL, BarcodeFormat.QR_CODE, 200, 200);
         ServletOutputStream outputStream = response.getOutputStream();
         MatrixToImageWriter.writeToStream(bitMatrix, "PNG", outputStream);
@@ -196,8 +196,8 @@ public class AppProfileController
     @GetMapping("/Profile/Deactive2AF")
     public String Deactive2AF(HttpServletRequest request,HttpServletResponse response) throws Exception
     {
-        UserService.Google2F(UserAuthCheckMiddleware.user_data,"Diactive","");
-        SetAuthToken(response,request,UserAuthCheckMiddleware.user_data.getUsername(),UserAuthCheckMiddleware.user_data.getPassword());
+        UserService.Google2F(UserAuthCheckMiddleware.getAuthenticatedUser(request),"Diactive","");
+        SetAuthToken(response,request,UserAuthCheckMiddleware.getAuthenticatedUser(request).getUsername(),UserAuthCheckMiddleware.getAuthenticatedUser(request).getPassword());
         return "redirect:/User/Panel/Profile?message=Your 2AF Successfully Deactived";
     }
 
