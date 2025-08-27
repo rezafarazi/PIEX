@@ -17,6 +17,8 @@ public interface IExchangeAccount
 
     public List<exchange_account_tbl> GetUserAccounts(int user_id);
 
+    public List<exchange_account_tbl> GetSearchAccountFromAdmin(String Search);
+
     public exchange_account_tbl GetUpdateExchangeAccount(exchange_account_tbl NExchangeAccount);
 
 }

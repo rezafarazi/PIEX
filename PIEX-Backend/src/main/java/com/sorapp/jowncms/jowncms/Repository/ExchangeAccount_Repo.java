@@ -63,6 +63,15 @@ public class ExchangeAccount_Repo implements IExchangeAccount
     }
 
     @Override
+    public List<exchange_account_tbl> GetSearchAccountFromAdmin(String Search)
+    {
+        try(Session session=sessionFactory.openSession())
+        {
+            return session.createQuery("FROM exchange_account_tbl Account WHERE Account.account_title LIKE :Search OR Account.account_clear_code LIKE :Search OR Account.account_number LIKE :Search OR Account.account_user_name LIKE :Search").setParameter("Search","%"+Search+"%").list();
+        }
+    }
+
+    @Override
     public exchange_account_tbl GetUpdateExchangeAccount(exchange_account_tbl NExchangeAccount) {
         try(Session session=sessionFactory.openSession())
         {

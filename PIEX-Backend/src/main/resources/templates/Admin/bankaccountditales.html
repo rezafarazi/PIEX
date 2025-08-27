@@ -1,0 +1,119 @@
+<hdr class="insert" th:insert="@{/Admin/Components/empty_header}" />
+
+<!-- partial -->
+<div class="content-wrapper">
+  <div class="page-header">
+    <h3 class="page-title">
+                <span class="page-title-icon bg-gradient-primary text-white mr-2">
+                    <i class="mdi mdi-bank"></i>
+                </span><span th:text="#{label.bankaccount}"/>
+    </h3>
+  </div>
+
+  <div class="row">
+
+    <!--Right Side Of Content Start-->
+    <div class="col-md-12 grid-margin stretch-card">
+      <div class="card">
+        <div class="card-body">
+
+          <message class="insert" th:insert="@{/Application/Components/message}"/>
+
+          <div class="row">
+            <!-- Account Title -->
+            <div class="col-md-6">
+              <div class="form-group">
+                <label>Account Title : </label>
+                <label th:text="${bankditales.getAccount_title()}"/>
+              </div>
+            </div>
+
+            <!-- Account Number -->
+            <div class="col-md-6">
+              <div class="form-group">
+                <label>Account Number : </label>
+                <label th:text="${bankditales.getAccount_number()}"/>
+              </div>
+            </div>
+          </div>
+
+          <div class="row">
+            <!-- Account Clear Code -->
+            <div class="col-md-6">
+              <div class="form-group">
+                <label>Account Clear Code : </label>
+                <label th:text="${bankditales.getAccount_clear_code()}"/>
+              </div>
+            </div>
+
+            <!-- Account Location -->
+            <div class="col-md-6">
+              <div class="form-group">
+                <label>Account Location : </label>
+                <label th:text="${bankditales.getAccount_location()}"/>
+              </div>
+            </div>
+          </div>
+
+          <div class="row">
+            <!-- Account User Name -->
+            <div class="col-md-6">
+              <div class="form-group">
+                <label>Account User Name : </label>
+                <label th:text="${bankditales.getAccount_user_name()}"/>
+              </div>
+            </div>
+
+            <!-- Account Status -->
+            <div class="col-md-6">
+              <div class="form-group">
+                <label>Account Status : </label>
+                <label th:text="${bankditales.getAccount_status()}"/>
+              </div>
+            </div>
+          </div>
+
+          <div class="row">
+            <!-- Account Currency Type -->
+            <div class="col-md-6">
+              <div class="form-group">
+                <label>Currency Type : </label>
+                <label th:text="${bankditales.getAccount_currency_type()}"/>
+              </div>
+            </div>
+
+            <!-- Account Balance -->
+            <div class="col-md-6">
+              <div class="form-group">
+                <label>Account Balance : </label>
+                <label th:text="${bankditales.getAccount_balance()}"/>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="row">
+            <a th:href="@{/Admin/Panel/BankAccount/Active/}+${bankditales.getId()}" class="col-md-4" style="border-radius: 10px;display: flex;justify-content: center;align-items: center;margin: 0px;padding: 14px;">
+              Active
+            </a>
+            <a th:href="@{/Admin/Panel/BankAccount/InActive/}+${bankditales.getId()}" class="col-md-4" style="border-radius: 10px;display: flex;justify-content: center;align-items: center;margin: 0px;padding: 14px;">
+              Inactive
+            </a>
+            <a th:href="@{/Admin/Panel/BankAccount/InActiveFromAdmin/}+${bankditales.getId()}" class="col-md-4" style="border-radius: 10px;display: flex;justify-content: center;align-items: center;margin: 0px;padding: 14px;">
+              Inactive From Admin
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </div>
+    <!--Right Side Of Content End-->
+  </div>
+
+</div>
+<!-- content-wrapper ends -->
+
+
+
+
+<ftr class="insert" th:insert="@{/Admin/Components/empty_footer}" />

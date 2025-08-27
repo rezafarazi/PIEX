@@ -114,7 +114,7 @@ async function GetAddNewBankAccountHandle(e)
         if (response.status === '200') {
             // Redirect with success message
             const currentUrl = window.location.href.split('?')[0]; // Remove existing query params
-            const newUrl = `${currentUrl}?message=operation is Successful.`;
+            const newUrl = `${currentUrl}?message=Operation is Successful.`;
             window.location.href = newUrl;
         } else {
             throw new Error(response.status_message || 'Failed to save account information');

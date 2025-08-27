@@ -93,6 +93,30 @@ public class ExchangeAccount_Service
 
 
 
+    public boolean GetChangeStatus(long id,String Status)
+    {
+        try {
+            //Get create instance
+            exchange_account_tbl NAccount = ExchangeAccount.GetExchangeAccountById(id);
+            NAccount.setAccount_status(Status);
+            NAccount.setAccount_last_edit_datetime(DateTime.GetCurrentDateTime());
+
+            //get add new done
+            ExchangeAccount.GetUpdateExchangeAccount(NAccount);
+
+            return true;
+
+        }
+        catch (Exception e)
+        {
+
+        }
+
+        return false;
+    }
+
+
+
     public boolean GetChangeAccountStatus(HttpServletRequest request,String BankAccountId)
     {
         try {
@@ -154,9 +178,24 @@ public class ExchangeAccount_Service
 
 
 
+    public exchange_account_tbl GetAccountDataFromAdmin(String AccountId)
+    {
+        exchange_account_tbl AccountData = ExchangeAccount.GetExchangeAccountById(Long.parseLong(AccountId));
+        return AccountData;
+    }
+
+
+
     public List<exchange_account_tbl> GetUserBankAccounts(HttpServletRequest request)
     {
         return ExchangeAccount.GetUserAccounts(UserAuthCheckMiddleware.getAuthenticatedUser(request).getId());
+    }
+
+
+
+    public List<exchange_account_tbl> GetSearchAccountFromAdmin(String Search)
+    {
+        return ExchangeAccount.GetSearchAccountFromAdmin(Search);
     }
 
 
