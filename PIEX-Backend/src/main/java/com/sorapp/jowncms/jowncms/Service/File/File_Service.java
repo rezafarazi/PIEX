@@ -1,14 +1,14 @@
 package com.sorapp.jowncms.jowncms.Service.File;
 
 import com.sorapp.jowncms.jowncms.Models.file_tbl;
-import com.sorapp.jowncms.jowncms.Repository.File_Repo;
+import com.sorapp.jowncms.jowncms.Concepts.IFile;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 @Component
-public class File_Service implements File_Repo
+public class File_Service implements IFile
 {
 
     //Global variables

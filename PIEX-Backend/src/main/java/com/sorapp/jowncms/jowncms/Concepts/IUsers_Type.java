@@ -1,11 +1,10 @@
-package com.sorapp.jowncms.jowncms.Repository;
+package com.sorapp.jowncms.jowncms.Concepts;
 
 import com.sorapp.jowncms.jowncms.Models.userstype_tbl;
 
-import java.util.ArrayList;
 import java.util.List;
 
-public interface Users_Type_Repo
+public interface IUsers_Type
 {
 
     //Get All User Type

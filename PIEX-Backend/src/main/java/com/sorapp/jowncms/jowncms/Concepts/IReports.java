@@ -1,14 +1,13 @@
-package com.sorapp.jowncms.jowncms.Repository;
+package com.sorapp.jowncms.jowncms.Concepts;
 
 import com.sorapp.jowncms.jowncms.Models.reports_tbl;
 import com.sorapp.jowncms.jowncms.Models.report_tbl;
 import com.sorapp.jowncms.jowncms.Models.posts_tbl;
 import com.sorapp.jowncms.jowncms.Models.users_tbl;
 
-import java.util.ArrayList;
 import java.util.List;
 
-public interface Reports_Repo
+public interface IReports
 {
 
     //Get All Unseen Reports

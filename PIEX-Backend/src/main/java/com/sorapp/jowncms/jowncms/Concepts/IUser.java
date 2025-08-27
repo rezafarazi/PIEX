@@ -1,15 +1,13 @@
-package com.sorapp.jowncms.jowncms.Repository;
+package com.sorapp.jowncms.jowncms.Concepts;
 
 import com.sorapp.jowncms.jowncms.Models.city_tbl;
 import com.sorapp.jowncms.jowncms.Models.file_tbl;
 import com.sorapp.jowncms.jowncms.Models.users_tbl;
 import com.sorapp.jowncms.jowncms.Models.userstype_tbl;
-import org.springframework.web.bind.annotation.RequestParam;
 
-import java.util.ArrayList;
 import java.util.List;
 
-public interface User_Repo
+public interface IUser
 {
 
     //Get All Users

@@ -1,4 +1,4 @@
-package com.sorapp.jowncms.jowncms.Repository;
+package com.sorapp.jowncms.jowncms.Concepts;
 
 import com.warrenstrange.googleauth.ICredentialRepository;
 import lombok.AllArgsConstructor;
@@ -11,7 +11,7 @@ import java.util.List;
 import java.util.Map;
 
 @Component
-public class CredentialRepo implements ICredentialRepository
+public class ICredential implements ICredentialRepository
 {
 
 

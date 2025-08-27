@@ -2,19 +2,17 @@ package com.sorapp.jowncms.jowncms.Service.UserVerify;
 
 import com.sorapp.jowncms.jowncms.Models.user_verify_tbl;
 import com.sorapp.jowncms.jowncms.Models.users_tbl;
-import com.sorapp.jowncms.jowncms.Models.userstype_tbl;
-import com.sorapp.jowncms.jowncms.Repository.User_Verify_Repo;
+import com.sorapp.jowncms.jowncms.Concepts.IUser_Verify;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
-import java.util.List;
 import java.util.Random;
 
 @Component
-public class UserVerify_Service implements User_Verify_Repo
+public class UserVerify_Service implements IUser_Verify
 {
 
     //Global variables

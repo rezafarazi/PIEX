@@ -1,7 +1,7 @@
 package com.sorapp.jowncms.jowncms.Service.Report;
 
 import com.sorapp.jowncms.jowncms.Models.report_tbl;
-import com.sorapp.jowncms.jowncms.Repository.Report_Repo;
+import com.sorapp.jowncms.jowncms.Concepts.IReport;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -10,7 +10,7 @@ import org.springframework.stereotype.Component;
 import java.util.List;
 
 @Component
-public class Report_Service implements Report_Repo
+public class Report_Service implements IReport
 {
 
     //Global variables

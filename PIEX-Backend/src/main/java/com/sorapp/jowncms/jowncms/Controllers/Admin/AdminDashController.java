@@ -1,25 +1,12 @@
 package com.sorapp.jowncms.jowncms.Controllers.Admin;
 
-import com.sorapp.jowncms.jowncms.Function.Encript.EncriptService;
 import com.sorapp.jowncms.jowncms.Middleware.AdminAuthCheckMiddleware;
 import com.sorapp.jowncms.jowncms.Models.settings_tbl;
-import com.sorapp.jowncms.jowncms.Models.users_tbl;
-import com.sorapp.jowncms.jowncms.Repository.FileUpload_Repo;
-import com.sorapp.jowncms.jowncms.Service.Category.Category_Service;
-import com.sorapp.jowncms.jowncms.Service.City.City_Service;
-import com.sorapp.jowncms.jowncms.Service.Notification.Notification_Service;
-import com.sorapp.jowncms.jowncms.Service.Post.Post_Service;
-import com.sorapp.jowncms.jowncms.Service.Report.Report_Service;
-import com.sorapp.jowncms.jowncms.Service.Reports.Reports_Service;
 import com.sorapp.jowncms.jowncms.Service.Setting.Setting_Service;
-import com.sorapp.jowncms.jowncms.Service.Transation.Transation_Service;
-import com.sorapp.jowncms.jowncms.Service.UserType.UserType_Service;
-import com.sorapp.jowncms.jowncms.Service.Users.Users_Service;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.json.JSONObject;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;

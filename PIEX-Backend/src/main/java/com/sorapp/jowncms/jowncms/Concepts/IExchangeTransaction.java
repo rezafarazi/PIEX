@@ -1,10 +1,10 @@
-package com.sorapp.jowncms.jowncms.Repository;
+package com.sorapp.jowncms.jowncms.Concepts;
 
 import com.sorapp.jowncms.jowncms.Models.exchange_transactions_tbl;
 
 import java.util.List;
 
-public interface ExchangeTransaction_Repo
+public interface IExchangeTransaction
 {
 
     public void AddNewTransaction(exchange_transactions_tbl transaction);

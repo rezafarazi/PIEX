@@ -4,7 +4,7 @@ import com.sorapp.jowncms.jowncms.Models.orders_tbl;
 import com.sorapp.jowncms.jowncms.Models.store_tbl;
 import com.sorapp.jowncms.jowncms.Models.transcation_tbl;
 import com.sorapp.jowncms.jowncms.Models.users_tbl;
-import com.sorapp.jowncms.jowncms.Repository.Orders_Repo;
+import com.sorapp.jowncms.jowncms.Concepts.IOrders;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -14,7 +14,7 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 @Component
-public class Order_service implements Orders_Repo
+public class Order_service implements IOrders
 {
 
     //Global variables

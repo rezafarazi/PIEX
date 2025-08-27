@@ -1,4 +1,4 @@
-package com.sorapp.jowncms.jowncms.Repository;
+package com.sorapp.jowncms.jowncms.Concepts;
 
 import com.sorapp.jowncms.jowncms.Function.Hash.HashService;
 import com.sorapp.jowncms.jowncms.Models.file_tbl;
@@ -15,7 +15,7 @@ import java.nio.file.StandardCopyOption;
 import java.time.LocalDateTime;
 
 @Component
-public class FileUpload_Repo
+public class IFileUpload
 {
 
     @Value("${FileManager}")

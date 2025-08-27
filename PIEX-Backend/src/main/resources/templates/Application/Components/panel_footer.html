@@ -58,47 +58,119 @@
     </div>
     <!--ajax form end-->
 
-    <script>
 
-        function open_ajax_form_dialog(e,text,browser=false)
-        {
-            var dialog_background_size=window.document.getElementById("dialog_background_size");
-            dialog_background_size.style.display="flex";
+    <!--form add new bank account start-->
+    <div id="aj_dialog_new_edit_bank_account" style="display: none;">
+        <div class="col-md-12 grid-margin stretch-card">
+            <div class="card" style="border: none;outline: none;">
+                <div class="card-body" style="background: var(--white-color);border: none;outline: none;">
 
-            var aj_dialog_content=window.document.getElementById("aj_dialog_content");
-            aj_dialog_content.style.display="block";
+                    <h5>Add/Edit Bank Account</h5>
+                    <br>
 
-            if(browser)
-            {
-                aj_dialog_content.innerHTML="<iframe src='"+text+"' style='width: 100%;height: 100%;'></iframe>";
-            }
-            else
-            {
-                aj_dialog_content.innerHTML=text;
-            }
-        }
+                    <div class="container">
+                        <div class="row">
+                            <!-- Account Title -->
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="account_title">Account Title</label>
+                                    <input type="text" class="form-control dialog_input" id="account_title"
+                                           placeholder="Personal Current Account" required>
+                                </div>
+                            </div>
 
-        function GetOpenNewOrderDialog(e)
-        {
-            var dialog_background_size=window.document.getElementById("dialog_background_size");
-            dialog_background_size.style.display="flex";
+                            <!-- Account Number -->
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="account_number">Account Number</label>
+                                    <input type="text" class="form-control dialog_input" id="account_number"
+                                           placeholder="1234567890123456" required>
+                                </div>
+                            </div>
+                        </div>
 
-            var aj_dialog_new_order=window.document.getElementById("aj_dialog_new_order");
-            aj_dialog_new_order.style.display="block";
-        }
+                        <div class="row">
+                            <!-- Account Clear Code -->
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="account_clear_code">Account Clear Code</label>
+                                    <input type="text" class="form-control dialog_input" id="account_clear_code"
+                                           placeholder="CLR001234">
+                                </div>
+                            </div>
 
-        function close_dialog(e)
-        {
-            var dialog_background_size=window.document.getElementById("dialog_background_size");
-            var aj_dialog_content=window.document.getElementById("aj_dialog_content");
-            var aj_dialog_new_order=window.document.getElementById("aj_dialog_new_order");
+                            <!-- Account Location -->
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="account_location">Account Location</label>
+                                    <select class="form-control dialog_input" id="account_location" required>
+                                        <option value="">Select Location...</option>
+                                        <option value="Iran">Iran</option>
+                                        <option value="Canada">Canada</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
 
-            dialog_background_size.style.display="none";
-            aj_dialog_content.style.display="none";
-            aj_dialog_new_order.style.display="none";
-        }
+                        <div class="row">
+                            <!-- Account User Name -->
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="account_user_name">Account User Name</label>
+                                    <input type="text" class="form-control dialog_input" id="account_user_name"
+                                           placeholder="john_doe_123" required>
+                                </div>
+                            </div>
 
-    </script>
+                            <!-- Account Status -->
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="account_status">Account Status</label>
+                                    <select class="form-control dialog_input" id="account_status" required>
+                                        <option value="">Select Status...</option>
+                                        <option value="Active">Active</option>
+                                        <option value="Inactive">Inactive</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <!-- Account Currency Type -->
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="account_currency_type">Currency Type</label>
+                                    <select class="form-control dialog_input" id="account_currency_type" required>
+                                        <option value="">Select Currency...</option>
+                                        <option value="IRR">Iranian Rial (IRR)</option>
+                                        <option value="USD">US Dollar (USD)</option>
+                                        <option value="EUR">Euro (EUR)</option>
+                                        <option value="CAD">Canadian Dollar (CAD)</option>
+                                        <option value="GBP">British Pound (GBP)</option>
+                                        <option value="AED">UAE Dirham (AED)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Account Balance -->
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="account_balance">Account Balance</label>
+                                    <input type="number" step="0.01" class="form-control dialog_input" id="account_balance"
+                                           placeholder="1000000" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button id="exchange_bank_account_save_button" onclick="GetAddNewBankAccountHandle(this)" type="button" class="btn btn-primary me-2">Save Bank Account</button>
+
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--form add new bank account end-->
 
 </div>
 
@@ -125,6 +197,7 @@
 <!-- Custom js for this page -->
 <script th:src="@{/Assets/Application/js/dashboard.js}"></script>
 <script th:src="@{/Assets/Admin/js/main.js}"></script>
+<script th:src="@{/Assets/Application/apioprations/opration.js}"></script>
 <!-- End custom js for this page -->
 </body>
 </html>

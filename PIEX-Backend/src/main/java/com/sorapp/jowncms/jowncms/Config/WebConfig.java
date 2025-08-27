@@ -41,6 +41,7 @@ public class WebConfig implements WebMvcConfigurer
         //Get check auth in admin
         registry.addInterceptor(AdminAuthCheck).addPathPatterns("/Admin/Panel/**");
         registry.addInterceptor(UserAuthCheck).addPathPatterns("/User/Panel/**");
+        registry.addInterceptor(UserAuthCheck).addPathPatterns("/api/v1/**");
 
     }
     //Admin Auth Check End

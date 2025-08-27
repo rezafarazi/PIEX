@@ -3,7 +3,7 @@ package com.sorapp.jowncms.jowncms.Service.Post;
 import com.sorapp.jowncms.jowncms.Models.categories_tbl;
 import com.sorapp.jowncms.jowncms.Models.posts_tbl;
 import com.sorapp.jowncms.jowncms.Models.users_tbl;
-import com.sorapp.jowncms.jowncms.Repository.Posts_Repo;
+import com.sorapp.jowncms.jowncms.Concepts.IPosts;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -12,7 +12,7 @@ import org.springframework.stereotype.Component;
 import java.util.List;
 
 @Component
-public class Post_Service implements Posts_Repo
+public class Post_Service implements IPosts
 {
 
     //Global variables

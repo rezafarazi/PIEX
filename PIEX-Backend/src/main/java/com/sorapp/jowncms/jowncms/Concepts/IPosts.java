@@ -1,13 +1,12 @@
-package com.sorapp.jowncms.jowncms.Repository;
+package com.sorapp.jowncms.jowncms.Concepts;
 
 import com.sorapp.jowncms.jowncms.Models.categories_tbl;
 import com.sorapp.jowncms.jowncms.Models.posts_tbl;
 import com.sorapp.jowncms.jowncms.Models.users_tbl;
 
-import java.util.ArrayList;
 import java.util.List;
 
-public interface Posts_Repo
+public interface IPosts
 {
 
     //Get All Posts

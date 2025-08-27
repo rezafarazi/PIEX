@@ -1,8 +1,8 @@
-package com.sorapp.jowncms.jowncms.Concept;
+package com.sorapp.jowncms.jowncms.Concepts;
 
 import org.json.JSONObject;
 
-public class Currencies_Concept {
+public class ICurrencies {
 
     float USD;
     float AFN;
@@ -163,7 +163,7 @@ public class Currencies_Concept {
     float ZMW;
     float ZWL;
 
-    public Currencies_Concept(JSONObject DATA)
+    public ICurrencies(JSONObject DATA)
     {
         this.USD = Float.parseFloat(DATA.get("USD").toString());
         this.AFN = Float.parseFloat(DATA.get("AFN").toString());
@@ -326,7 +326,7 @@ public class Currencies_Concept {
 
 
 
-    public Currencies_Concept(String DataString)
+    public ICurrencies(String DataString)
     {
         JSONObject DATA = new JSONObject(DataString);
 
@@ -489,7 +489,7 @@ public class Currencies_Concept {
         this.ZWL = Float.parseFloat(DATA.get("ZWL").toString());
     }
 
-    public Currencies_Concept(float USD,float AED,float AFN, float ALL, float AMD, float ANG, float AOA, float ARS, float AUD, float AWG, float AZN, float BAM, float BBD, float BGN, float BHD, float BIF, float BMD, float BOB, float BRL, float BSD, float BWP, float BYN, float BZD, float CDF, float CHF, float CLP, float CNY, float COP, float CRC, float CUP, float CZK, float DJF, float DKK, float DOP, float DZD, float EGP, float ERN, float ETB, float EUR, float FJD, float FKP, float FOK, float GBP, float GEL, float GGP, float GHS, float GIP, float GMD, float GNF, float GTQ, float GYD, float HKD, float HNL, float HRK, float HTG, float HUF, float IDR, float ILS, float IMP, float INR, float IQD, float IRR, float ISK, float JEP, float JMD, float JOD, float JPY, float KES, float KGS, float KHR, float KID, float KMF, float KRW, float KWD, float KYD, float KZT, float LAK, float LBP, float LKR, float LRD, float LSL, float LYD, float MAD, float MDL, float MGA, float MKD, float MMK, float MNT, float MOP, float MRU, float MUR, float MVR, float MWK, float MXN, float MYR, float MZN, float NAD, float NGN, float NIO, float NOK, float NPR, float NZD, float OMR, float PAB, float PGK, float PHP, float PKR, float PLN, float PYG, float QAR, float RON, float RSD, float RUB, float RWF, float SAR, float SBD, float SCR, float SDG, float SEK, float SGD, float SHP, float SLE, float SLL, float SOS, float SRD, float SSP, float STN, float SYP, float SZL, float THB, float TJS, float TMT, float TND, float TOP, float TRY, float TTD, float TVD, float TWD, float TZS, float UAH, float UGX, float UYU, float UZS, float VES, float VND, float VUV, float WST, float XAF, float XCD, float XCG, float XDR, float XOF, float XPF, float YER, float ZAR, float ZMW, float ZWL) {
+    public ICurrencies(float USD, float AED, float AFN, float ALL, float AMD, float ANG, float AOA, float ARS, float AUD, float AWG, float AZN, float BAM, float BBD, float BGN, float BHD, float BIF, float BMD, float BOB, float BRL, float BSD, float BWP, float BYN, float BZD, float CDF, float CHF, float CLP, float CNY, float COP, float CRC, float CUP, float CZK, float DJF, float DKK, float DOP, float DZD, float EGP, float ERN, float ETB, float EUR, float FJD, float FKP, float FOK, float GBP, float GEL, float GGP, float GHS, float GIP, float GMD, float GNF, float GTQ, float GYD, float HKD, float HNL, float HRK, float HTG, float HUF, float IDR, float ILS, float IMP, float INR, float IQD, float IRR, float ISK, float JEP, float JMD, float JOD, float JPY, float KES, float KGS, float KHR, float KID, float KMF, float KRW, float KWD, float KYD, float KZT, float LAK, float LBP, float LKR, float LRD, float LSL, float LYD, float MAD, float MDL, float MGA, float MKD, float MMK, float MNT, float MOP, float MRU, float MUR, float MVR, float MWK, float MXN, float MYR, float MZN, float NAD, float NGN, float NIO, float NOK, float NPR, float NZD, float OMR, float PAB, float PGK, float PHP, float PKR, float PLN, float PYG, float QAR, float RON, float RSD, float RUB, float RWF, float SAR, float SBD, float SCR, float SDG, float SEK, float SGD, float SHP, float SLE, float SLL, float SOS, float SRD, float SSP, float STN, float SYP, float SZL, float THB, float TJS, float TMT, float TND, float TOP, float TRY, float TTD, float TVD, float TWD, float TZS, float UAH, float UGX, float UYU, float UZS, float VES, float VND, float VUV, float WST, float XAF, float XCD, float XCG, float XDR, float XOF, float XPF, float YER, float ZAR, float ZMW, float ZWL) {
         this.USD = USD;
         this.AED = AED;
         this.AFN = AFN;

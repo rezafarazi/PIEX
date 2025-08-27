@@ -2,7 +2,7 @@ package com.sorapp.jowncms.jowncms.Controllers.Admin.Store;
 
 import com.sorapp.jowncms.jowncms.Middleware.AdminAuthCheckMiddleware;
 import com.sorapp.jowncms.jowncms.Models.*;
-import com.sorapp.jowncms.jowncms.Repository.FileUpload_Repo;
+import com.sorapp.jowncms.jowncms.Concepts.IFileUpload;
 import com.sorapp.jowncms.jowncms.Service.Discount.Discount_Service;
 import com.sorapp.jowncms.jowncms.Service.File.File_Service;
 import com.sorapp.jowncms.jowncms.Service.Order.Order_service;
@@ -40,7 +40,7 @@ public class StorePostsController
     Store_Service Store_Services;
 
     @Autowired
-    FileUpload_Repo FileUploadRepo;
+    IFileUpload FileUploadRepo;
 
     @Autowired
     Order_service Order_services;

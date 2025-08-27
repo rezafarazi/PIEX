@@ -1,7 +1,7 @@
 package com.sorapp.jowncms.jowncms.Service.UserType;
 
 import com.sorapp.jowncms.jowncms.Models.userstype_tbl;
-import com.sorapp.jowncms.jowncms.Repository.Users_Type_Repo;
+import com.sorapp.jowncms.jowncms.Concepts.IUsers_Type;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -10,7 +10,7 @@ import org.springframework.stereotype.Component;
 import java.util.List;
 
 @Component
-public class UserType_Service implements Users_Type_Repo
+public class UserType_Service implements IUsers_Type
 {
 
     //Global variables

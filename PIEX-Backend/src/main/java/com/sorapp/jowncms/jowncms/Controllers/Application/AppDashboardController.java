@@ -1,13 +1,12 @@
 package com.sorapp.jowncms.jowncms.Controllers.Application;
 
-import com.sorapp.jowncms.jowncms.Concept.Currencies_Concept;
+import com.sorapp.jowncms.jowncms.Concepts.ICurrencies;
 import com.sorapp.jowncms.jowncms.Middleware.UserAuthCheckMiddleware;
 import com.sorapp.jowncms.jowncms.Service.ExchangeCurrencyHistory.ExchangeCurrencyHistory_Service;
 import com.sorapp.jowncms.jowncms.Service.KYC.KYC_Service;
 import com.sorapp.jowncms.jowncms.Service.Notification.Notification_Service;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.json.JSONObject;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -46,7 +45,7 @@ public class AppDashboardController
         }
 
         //Get Currency to CurrencyConcept
-        Currencies_Concept CurrencyData=new Currencies_Concept(ExchangeCurrencyHistoryService.GetLatestCurrencyData().getCurrency().toString());
+        ICurrencies CurrencyData=new ICurrencies(ExchangeCurrencyHistoryService.GetLatestCurrencyData().getCurrency().toString());
         result.addObject("CurrencyExchangeSell", CurrencyData);
 
         //Get KYC Data

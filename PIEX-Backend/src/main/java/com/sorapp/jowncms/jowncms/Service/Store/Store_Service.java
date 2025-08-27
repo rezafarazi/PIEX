@@ -4,7 +4,7 @@ import com.sorapp.jowncms.jowncms.Models.file_tbl;
 import com.sorapp.jowncms.jowncms.Models.store_categories_tbl;
 import com.sorapp.jowncms.jowncms.Models.store_tbl;
 import com.sorapp.jowncms.jowncms.Models.users_tbl;
-import com.sorapp.jowncms.jowncms.Repository.Store_Repo;
+import com.sorapp.jowncms.jowncms.Concepts.IStore;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -13,7 +13,7 @@ import org.springframework.stereotype.Component;
 import java.util.List;
 
 @Component
-public class Store_Service implements Store_Repo
+public class Store_Service implements IStore
 {
 
     //Global variables

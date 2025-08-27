@@ -1,7 +1,7 @@
 package com.sorapp.jowncms.jowncms.Service.City;
 
 import com.sorapp.jowncms.jowncms.Models.city_tbl;
-import com.sorapp.jowncms.jowncms.Repository.City_Repo;
+import com.sorapp.jowncms.jowncms.Concepts.ICity;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -10,7 +10,7 @@ import org.springframework.stereotype.Component;
 import java.util.List;
 
 @Component
-public class City_Service implements City_Repo
+public class City_Service implements ICity
 {
 
     //Global variables

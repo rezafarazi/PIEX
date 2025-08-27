@@ -1,4 +1,4 @@
-package com.sorapp.jowncms.jowncms.Repository;
+package com.sorapp.jowncms.jowncms.Concepts;
 
 import com.sorapp.jowncms.jowncms.Models.file_tbl;
 import com.sorapp.jowncms.jowncms.Models.store_images_tbl;
@@ -6,7 +6,7 @@ import com.sorapp.jowncms.jowncms.Models.store_tbl;
 
 import java.util.List;
 
-public interface Store_Images_Repo
+public interface IStore_Images
 {
 
     //Get All store images

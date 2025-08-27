@@ -1,11 +1,10 @@
-package com.sorapp.jowncms.jowncms.Repository;
+package com.sorapp.jowncms.jowncms.Concepts;
 
 import com.sorapp.jowncms.jowncms.Models.categories_tbl;
 
-import java.util.ArrayList;
 import java.util.List;
 
-public interface Category_Repo
+public interface ICategory
 {
 
     //Get Category

@@ -1,11 +1,10 @@
-package com.sorapp.jowncms.jowncms.Repository;
+package com.sorapp.jowncms.jowncms.Concepts;
 
 import com.sorapp.jowncms.jowncms.Models.discount_code_tbl;
 
-import java.util.ArrayList;
 import java.util.List;
 
-public interface Discount_Repo
+public interface IDiscount
 {
 
     //Get All Discount

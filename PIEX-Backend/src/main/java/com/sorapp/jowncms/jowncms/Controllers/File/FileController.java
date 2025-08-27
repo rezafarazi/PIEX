@@ -1,25 +1,12 @@
 package com.sorapp.jowncms.jowncms.Controllers.File;
 
-import com.sorapp.jowncms.jowncms.Function.Hash.HashService;
-import com.sorapp.jowncms.jowncms.Middleware.AdminAuthCheckMiddleware;
 import com.sorapp.jowncms.jowncms.Models.file_tbl;
-import com.sorapp.jowncms.jowncms.Models.users_tbl;
-import com.sorapp.jowncms.jowncms.Repository.FileUpload_Repo;
-import com.sorapp.jowncms.jowncms.Service.File.File_Service;
-import com.sorapp.jowncms.jowncms.Service.Users.Users_Service;
-import org.apache.commons.io.FilenameUtils;
+import com.sorapp.jowncms.jowncms.Concepts.IFileUpload;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
 import javax.servlet.http.HttpServletRequest;
-import java.io.File;
-import java.io.IOException;
-import java.io.InputStream;
-import java.nio.file.Files;
-import java.nio.file.StandardCopyOption;
-import java.time.LocalDateTime;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -31,7 +18,7 @@ public class FileController
 
 
     @Autowired
-    FileUpload_Repo FileUploadRepo;
+    IFileUpload FileUploadRepo;
 
 
     //Upload file start

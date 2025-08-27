@@ -3,7 +3,7 @@ package com.sorapp.jowncms.jowncms.Service.Transation;
 import com.sorapp.jowncms.jowncms.Models.orders_tbl;
 import com.sorapp.jowncms.jowncms.Models.transcation_tbl;
 import com.sorapp.jowncms.jowncms.Models.users_tbl;
-import com.sorapp.jowncms.jowncms.Repository.Transcation_Repo;
+import com.sorapp.jowncms.jowncms.Concepts.ITranscation;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -12,7 +12,7 @@ import org.springframework.stereotype.Component;
 import java.util.List;
 
 @Component
-public class Transation_Service implements Transcation_Repo
+public class Transation_Service implements ITranscation
 {
 
     //Global variables

@@ -1,8 +1,8 @@
-package com.sorapp.jowncms.jowncms.Repository;
+package com.sorapp.jowncms.jowncms.Concepts;
 
 import com.sorapp.jowncms.jowncms.Models.users_tbl;
 
-public interface User_Verify_Repo
+public interface IUser_Verify
 {
 
     //Get Check Verify Code

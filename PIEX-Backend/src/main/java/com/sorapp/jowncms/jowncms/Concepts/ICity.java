@@ -1,10 +1,10 @@
-package com.sorapp.jowncms.jowncms.Repository;
+package com.sorapp.jowncms.jowncms.Concepts;
 
 import com.sorapp.jowncms.jowncms.Models.city_tbl;
 
 import java.util.List;
 
-public abstract interface City_Repo
+public abstract interface ICity
 {
 
     //Get City

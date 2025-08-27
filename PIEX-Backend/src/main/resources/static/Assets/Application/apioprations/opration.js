@@ -1,0 +1,336 @@
+
+function open_ajax_form_dialog(e,text,browser=false)
+{
+    var dialog_background_size=window.document.getElementById("dialog_background_size");
+    dialog_background_size.style.display="flex";
+
+    var aj_dialog_content=window.document.getElementById("aj_dialog_content");
+    aj_dialog_content.style.display="block";
+
+    if(browser)
+    {
+        aj_dialog_content.innerHTML="<iframe src='"+text+"' style='width: 100%;height: 100%;'></iframe>";
+    }
+    else
+    {
+        aj_dialog_content.innerHTML=text;
+    }
+}
+
+function GetOpenNewOrderDialog(e)
+{
+    var dialog_background_size=window.document.getElementById("dialog_background_size");
+    dialog_background_size.style.display="flex";
+
+    var aj_dialog_new_order=window.document.getElementById("aj_dialog_new_order");
+    aj_dialog_new_order.style.display="block";
+}
+
+function close_dialog(e)
+{
+    InUpdateMode=false;
+
+    var dialog_background_size=window.document.getElementById("dialog_background_size");
+    var aj_dialog_content=window.document.getElementById("aj_dialog_content");
+    var aj_dialog_new_order=window.document.getElementById("aj_dialog_new_order");
+    var aj_dialog_new_edit_bank_account = window.document.getElementById("aj_dialog_new_edit_bank_account");
+
+    dialog_background_size.style.display="none";
+    aj_dialog_content.style.display="none";
+    aj_dialog_new_order.style.display="none";
+    aj_dialog_new_edit_bank_account.style.display="none";
+}
+
+function getAuthCookie(name) {
+    const cookies = document.cookie.split(';');
+    for (let cookie of cookies) {
+        cookie = cookie.trim();
+        if (cookie.startsWith(name + '=')) {
+            return decodeURIComponent(cookie.substring(name.length + 1));
+        }
+    }
+    return null;
+}
+
+// Usage
+const authToken = getAuthCookie('authToken');
+console.log('Auth Token:', authToken);
+
+
+
+/******************************Bank account start***************************/
+var InUpdateMode=false;
+var UpdateItemId=0;
+
+function GetAddNewBankAccount(e)
+{
+    var dialog_background_size=window.document.getElementById("dialog_background_size");
+    dialog_background_size.style.display="flex";
+
+    var aj_dialog_new_edit_bank_account=window.document.getElementById("aj_dialog_new_edit_bank_account");
+    aj_dialog_new_edit_bank_account.style.display="block";
+}
+
+
+async function GetAddNewBankAccountHandle(e)
+{
+
+    try {
+        // Collect data from form
+        const formData = new FormData();
+
+        if(InUpdateMode)
+        {
+            formData.append('id', UpdateItemId);
+        }
+
+        formData.append('account_title', document.getElementById('account_title').value.trim());
+        formData.append('account_number', document.getElementById('account_number').value.trim());
+        formData.append('account_clear_code', document.getElementById('account_clear_code').value.trim());
+        formData.append('account_location', document.getElementById('account_location').value);
+        formData.append('aacount_user_name', document.getElementById('account_user_name').value.trim());
+        formData.append('account_status', document.getElementById('account_status').value);
+        formData.append('account_currency_type', document.getElementById('account_currency_type').value);
+        formData.append('account_balace', document.getElementById('account_balance').value);
+
+        // Validate form
+        if (!validateForm(formData)) {
+            return;
+        }
+
+        // Show loading state
+        // const originalText = saveButton.textContent;
+        // saveButton = window.document.getElementById("exchange_bank_account_save_button");
+        // saveButton.textContent = 'Saving...';
+        // saveButton.disabled = true;
+
+        // Send to API
+        const response = await sendBankAccountDataToAPI(formData);
+
+        // Restore button state
+        // saveButton.textContent = originalText;
+        // saveButton.disabled = false;
+
+        if (response.status === '200') {
+            // Redirect with success message
+            const currentUrl = window.location.href.split('?')[0]; // Remove existing query params
+            const newUrl = `${currentUrl}?message=operation is Successful.`;
+            window.location.href = newUrl;
+        } else {
+            throw new Error(response.status_message || 'Failed to save account information');
+        }
+
+    } catch (error) {
+        console.error('Error:', error);
+        alert('Error: ' + (error.message || 'An error occurred while saving data'));
+
+        // Restore button state on error
+        saveButton.textContent = 'Save Bank Account';
+        saveButton.disabled = false;
+    }
+
+}
+
+
+async function GetBankAccountDitalesDialog(e,id)
+{
+    try {
+        var dialog_background_size = window.document.getElementById("dialog_background_size");
+        dialog_background_size.style.display = "flex";
+
+        // FIXED: Remove JSON.parse() since response.json() already parses the data
+        const response = await ReadBankAccountDataToAPI(id);
+
+        // Check if response has data property or is the data itself
+        const accountData = response.data || response;
+
+        // Fill the form with the data
+        fillEditForm(JSON.parse(response.data));
+
+        var aj_dialog_new_edit_bank_account = window.document.getElementById("aj_dialog_new_edit_bank_account");
+        aj_dialog_new_edit_bank_account.style.display = "block";
+
+    } catch (error) {
+        console.error('Error loading account details:', error);
+        alert('Error loading account details: ' + error.message);
+        close_dialog();
+    }
+}
+
+// Function to fill edit form with data
+function fillEditForm(accountData) {
+
+    window.document.getElementById("account_title").value=accountData.account_title;
+    window.document.getElementById("account_number").value=accountData.account_number;
+    window.document.getElementById("account_clear_code").value=accountData.account_clear_code;
+    window.document.getElementById("account_location").value=accountData.account_location;
+    window.document.getElementById("account_user_name").value=accountData.account_user_name;
+    window.document.getElementById("account_status").value=accountData.account_status;
+    window.document.getElementById("account_currency_type").value=accountData.account_currency_type;
+    window.document.getElementById("account_balance").value=accountData.account_balance;
+
+    UpdateItemId=accountData.id;
+    InUpdateMode=true;
+}
+
+// Validation function
+function validateForm(data) {
+    const requiredFields = [
+        { field: data.title, name: 'Account Title' },
+        { field: data.number, name: 'Account Number' },
+        { field: data.location, name: 'Account Location' },
+        { field: data.userName, name: 'Account User Name' },
+        { field: data.status, name: 'Account Status' },
+        { field: data.currencyType, name: 'Currency Type' },
+        { field: data.balance, name: 'Account Balance' }
+    ];
+
+    // Check required fields
+    for (const field of requiredFields) {
+        if (!field.field) {
+            alert(`Please fill in the "${field.name}" field.`);
+            return false;
+        }
+    }
+
+    // Validate account number (16 digits)
+    if (data.number && !/^\d{16}$/.test(data.number)) {
+        alert('Account number must be 16 digits.');
+        return false;
+    }
+
+    // Validate balance (must be positive)
+    if (data.balance && parseFloat(data.balance) < 0) {
+        alert('Account balance cannot be negative.');
+        return false;
+    }
+
+    return true;
+}
+
+// Optional: Form clearing function
+function clearForm() {
+    const inputs = document.querySelectorAll('.dialog_input');
+    inputs.forEach(input => {
+        if (input.tagName === 'SELECT') {
+            input.selectedIndex = 0;
+        } else {
+            input.value = '';
+        }
+    });
+}
+
+// Function to send data to API
+async function sendBankAccountDataToAPI(formData) {
+
+    if(InUpdateMode==true) {
+        const API_URL = '/api/v1/GetUpdateBankAccount';
+
+        const response = await fetch(API_URL, {
+            headers: {
+                "auth": getAuthCookie('auth')
+            },
+            method: 'POST',
+            body: formData
+        });
+
+        if (!response.ok) {
+            const errorData = await response.json().catch(() => ({}));
+            throw new Error(errorData.status_message || `HTTP error! status: ${response.status}`);
+        }
+
+        return await response.json();
+    }
+    else
+    {
+        const API_URL = '/api/v1/GetAddNewBankAccount';
+
+        const response = await fetch(API_URL, {
+            headers: {
+                "auth": getAuthCookie('auth')
+            },
+            method: 'POST',
+            body: formData
+        });
+
+        if (!response.ok) {
+            const errorData = await response.json().catch(() => ({}));
+            throw new Error(errorData.status_message || `HTTP error! status: ${response.status}`);
+        }
+
+        return await response.json();
+    }
+
+}
+
+async function ReadBankAccountDataToAPI(id)
+{
+    const API_URL = '/api/v1/GetBankAccountData/' + id;
+
+    const response = await fetch(API_URL, {
+        headers: {
+            "auth": getAuthCookie('auth')
+        },
+        method: 'GET'
+    });
+
+    if (!response.ok) {
+        const errorText = await response.text();
+        throw new Error(`HTTP error! status: ${response.status}, response: ${errorText}`);
+    }
+
+    return await response.json();
+}
+
+
+// Validation function
+function validateForm(formData) {
+    const requiredFields = [
+        { field: formData.get('account_title'), name: 'Account Title' },
+        { field: formData.get('account_number'), name: 'Account Number' },
+        { field: formData.get('account_location'), name: 'Account Location' },
+        { field: formData.get('aacount_user_name'), name: 'Account User Name' },
+        { field: formData.get('account_status'), name: 'Account Status' },
+        { field: formData.get('account_currency_type'), name: 'Currency Type' },
+        { field: formData.get('account_balace'), name: 'Account Balance' }
+    ];
+
+    // Check required fields
+    for (const field of requiredFields) {
+        if (!field.field) {
+            alert(`Please fill in the "${field.name}" field.`);
+            return false;
+        }
+    }
+
+    // Validate account number (16 digits)
+    const accountNumber = formData.get('account_number');
+    if (accountNumber && !/^\d{16}$/.test(accountNumber)) {
+        alert('Account number must be 16 digits.');
+        return false;
+    }
+
+    // Validate balance (must be positive)
+    const balance = parseFloat(formData.get('account_balace'));
+    if (isNaN(balance) || balance < 0) {
+        alert('Account balance must be a positive number.');
+        return false;
+    }
+
+    return true;
+}
+
+// Optional: Check for success message on page load
+function checkForSuccessMessage() {
+    const urlParams = new URLSearchParams(window.location.search);
+    const message = urlParams.get('message');
+
+    if (message === 'operation is done') {
+        alert('Operation completed successfully!');
+        // Remove the message parameter from URL without reloading
+        const cleanUrl = window.location.href.split('?')[0];
+        window.history.replaceState({}, document.title, cleanUrl);
+    }
+}
+
+/******************************Bank account end***************************/

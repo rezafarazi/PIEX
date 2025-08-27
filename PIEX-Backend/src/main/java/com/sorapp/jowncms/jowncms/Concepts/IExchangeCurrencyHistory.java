@@ -1,8 +1,8 @@
-package com.sorapp.jowncms.jowncms.Repository;
+package com.sorapp.jowncms.jowncms.Concepts;
 
 import com.sorapp.jowncms.jowncms.Models.exchange_currency_history_tbl;
 
-public interface ExchangeCurrencyHistory_Repo
+public interface IExchangeCurrencyHistory
 {
 
     public void GetAddNewHistory(String Data);

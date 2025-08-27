@@ -1,14 +1,14 @@
 package com.sorapp.jowncms.jowncms.Service.Setting;
 
 import com.sorapp.jowncms.jowncms.Models.settings_tbl;
-import com.sorapp.jowncms.jowncms.Repository.Setting_Repo;
+import com.sorapp.jowncms.jowncms.Concepts.ISetting;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 @Component
-public class Setting_Service implements Setting_Repo
+public class Setting_Service implements ISetting
 {
 
     //Global variables

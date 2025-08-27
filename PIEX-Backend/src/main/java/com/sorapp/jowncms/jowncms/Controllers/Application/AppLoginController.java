@@ -4,25 +4,12 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.ObjectWriter;
 import com.google.common.hash.Hashing;
 import com.sorapp.jowncms.jowncms.Function.Encript.EncriptService;
-import com.sorapp.jowncms.jowncms.Middleware.UserAuthCheckMiddleware;
 import com.sorapp.jowncms.jowncms.Models.users_tbl;
-import com.sorapp.jowncms.jowncms.Repository.FileUpload_Repo;
-import com.sorapp.jowncms.jowncms.Service.Category.Category_Service;
-import com.sorapp.jowncms.jowncms.Service.City.City_Service;
-import com.sorapp.jowncms.jowncms.Service.Notification.Notification_Service;
-import com.sorapp.jowncms.jowncms.Service.Post.Post_Service;
-import com.sorapp.jowncms.jowncms.Service.Report.Report_Service;
-import com.sorapp.jowncms.jowncms.Service.Reports.Reports_Service;
-import com.sorapp.jowncms.jowncms.Service.Setting.Setting_Service;
-import com.sorapp.jowncms.jowncms.Service.Transation.Transation_Service;
-import com.sorapp.jowncms.jowncms.Service.UserType.UserType_Service;
 import com.sorapp.jowncms.jowncms.Service.Users.Users_Service;
 import com.warrenstrange.googleauth.GoogleAuthenticator;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Value;
-import org.springframework.http.server.ServletServerHttpRequest;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -34,7 +21,6 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
 import java.nio.charset.StandardCharsets;
-import java.util.Optional;
 
 @Slf4j
 @RequiredArgsConstructor

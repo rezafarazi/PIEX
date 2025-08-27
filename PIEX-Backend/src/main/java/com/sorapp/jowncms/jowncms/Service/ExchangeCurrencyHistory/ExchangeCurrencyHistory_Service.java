@@ -1,16 +1,14 @@
 package com.sorapp.jowncms.jowncms.Service.ExchangeCurrencyHistory;
 
 import com.sorapp.jowncms.jowncms.Models.exchange_currency_history_tbl;
-import com.sorapp.jowncms.jowncms.Repository.ExchangeCurrencyHistory_Repo;
-import com.sorapp.jowncms.jowncms.Service.DateTime.DateTime;
+import com.sorapp.jowncms.jowncms.Concepts.IExchangeCurrencyHistory;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
-import org.json.JSONObject;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 @Component
-public class ExchangeCurrencyHistory_Service implements ExchangeCurrencyHistory_Repo
+public class ExchangeCurrencyHistory_Service implements IExchangeCurrencyHistory
 {
 
     public static exchange_currency_history_tbl CurrencyList;

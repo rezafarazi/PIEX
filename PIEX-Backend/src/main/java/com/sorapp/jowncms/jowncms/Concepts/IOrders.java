@@ -1,13 +1,12 @@
-package com.sorapp.jowncms.jowncms.Repository;
+package com.sorapp.jowncms.jowncms.Concepts;
 
 import com.sorapp.jowncms.jowncms.Models.orders_tbl;
 import com.sorapp.jowncms.jowncms.Models.store_tbl;
 import com.sorapp.jowncms.jowncms.Models.users_tbl;
 
-import java.util.ArrayList;
 import java.util.List;
 
-public interface Orders_Repo
+public interface IOrders
 {
 
     //Get Seach Order result

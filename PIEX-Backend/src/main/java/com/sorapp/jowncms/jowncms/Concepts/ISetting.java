@@ -1,8 +1,8 @@
-package com.sorapp.jowncms.jowncms.Repository;
+package com.sorapp.jowncms.jowncms.Concepts;
 
 import com.sorapp.jowncms.jowncms.Models.settings_tbl;
 
-public interface Setting_Repo
+public interface ISetting
 {
 
     //Get Last setting

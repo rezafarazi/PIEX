@@ -1,11 +1,10 @@
-package com.sorapp.jowncms.jowncms.Repository;
+package com.sorapp.jowncms.jowncms.Concepts;
 
 import com.sorapp.jowncms.jowncms.Models.report_tbl;
 
-import java.util.ArrayList;
 import java.util.List;
 
-public interface Report_Repo
+public interface IReport
 {
 
     //Get All Reports

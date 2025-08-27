@@ -2,8 +2,7 @@ package com.sorapp.jowncms.jowncms.Service.Users;
 
 import com.sorapp.jowncms.jowncms.Function.Hash.HashService;
 import com.sorapp.jowncms.jowncms.Models.*;
-import com.sorapp.jowncms.jowncms.Repository.KYC_Repo;
-import com.sorapp.jowncms.jowncms.Repository.User_Repo;
+import com.sorapp.jowncms.jowncms.Concepts.IUser;
 import com.sorapp.jowncms.jowncms.Service.City.City_Service;
 import com.sorapp.jowncms.jowncms.Service.DateTime.DateTime;
 import com.sorapp.jowncms.jowncms.Service.File.File_Service;
@@ -18,11 +17,10 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
-import java.util.Optional;
 import java.util.Random;
 
 @Component
-public class Users_Service implements User_Repo
+public class Users_Service implements IUser
 {
 
     //Global variables

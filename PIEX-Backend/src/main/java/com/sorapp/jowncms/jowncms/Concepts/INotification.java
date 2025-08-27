@@ -1,12 +1,11 @@
-package com.sorapp.jowncms.jowncms.Repository;
+package com.sorapp.jowncms.jowncms.Concepts;
 
 import com.sorapp.jowncms.jowncms.Models.notifications_tbl;
 import com.sorapp.jowncms.jowncms.Models.users_tbl;
 
-import java.util.ArrayList;
 import java.util.List;
 
-public interface Notification_Repo
+public interface INotification
 {
 
     //Get All Notifications

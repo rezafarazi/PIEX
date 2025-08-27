@@ -2,7 +2,7 @@ package com.sorapp.jowncms.jowncms.Service.Notification;
 
 import com.sorapp.jowncms.jowncms.Models.notifications_tbl;
 import com.sorapp.jowncms.jowncms.Models.users_tbl;
-import com.sorapp.jowncms.jowncms.Repository.Notification_Repo;
+import com.sorapp.jowncms.jowncms.Concepts.INotification;
 import com.sorapp.jowncms.jowncms.Service.DateTime.DateTime;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -13,7 +13,7 @@ import org.springframework.stereotype.Component;
 import java.util.List;
 
 @Component
-public class Notification_Service implements Notification_Repo
+public class Notification_Service implements INotification
 {
 
 

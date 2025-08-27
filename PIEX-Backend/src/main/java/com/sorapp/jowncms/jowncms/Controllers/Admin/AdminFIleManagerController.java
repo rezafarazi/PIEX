@@ -2,8 +2,7 @@ package com.sorapp.jowncms.jowncms.Controllers.Admin;
 
 import com.sorapp.jowncms.jowncms.Function.Encript.EncriptService;
 import com.sorapp.jowncms.jowncms.Middleware.AdminAuthCheckMiddleware;
-import com.sorapp.jowncms.jowncms.Models.users_tbl;
-import com.sorapp.jowncms.jowncms.Repository.FileUpload_Repo;
+import com.sorapp.jowncms.jowncms.Concepts.IFileUpload;
 import com.sorapp.jowncms.jowncms.Service.Category.Category_Service;
 import com.sorapp.jowncms.jowncms.Service.City.City_Service;
 import com.sorapp.jowncms.jowncms.Service.Notification.Notification_Service;
@@ -51,7 +50,7 @@ public class AdminFIleManagerController
     City_Service City_Services;
 
     @Autowired
-    FileUpload_Repo FileUploadRepo;
+    IFileUpload FileUploadRepo;
 
     @Autowired
     Setting_Service Setting_Services;

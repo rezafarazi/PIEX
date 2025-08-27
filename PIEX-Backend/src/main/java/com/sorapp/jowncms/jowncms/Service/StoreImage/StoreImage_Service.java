@@ -3,7 +3,7 @@ package com.sorapp.jowncms.jowncms.Service.StoreImage;
 import com.sorapp.jowncms.jowncms.Models.file_tbl;
 import com.sorapp.jowncms.jowncms.Models.store_images_tbl;
 import com.sorapp.jowncms.jowncms.Models.store_tbl;
-import com.sorapp.jowncms.jowncms.Repository.Store_Images_Repo;
+import com.sorapp.jowncms.jowncms.Concepts.IStore_Images;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -12,7 +12,7 @@ import org.springframework.stereotype.Component;
 import java.util.List;
 
 @Component
-public class StoreImage_Service implements Store_Images_Repo
+public class StoreImage_Service implements IStore_Images
 {
 
     //Global variables

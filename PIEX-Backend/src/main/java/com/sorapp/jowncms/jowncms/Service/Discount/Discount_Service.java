@@ -1,7 +1,7 @@
 package com.sorapp.jowncms.jowncms.Service.Discount;
 
 import com.sorapp.jowncms.jowncms.Models.discount_code_tbl;
-import com.sorapp.jowncms.jowncms.Repository.Discount_Repo;
+import com.sorapp.jowncms.jowncms.Concepts.IDiscount;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -10,7 +10,7 @@ import org.springframework.stereotype.Component;
 import java.util.List;
 
 @Component
-public class Discount_Service implements Discount_Repo
+public class Discount_Service implements IDiscount
 {
 
     //Global variables
