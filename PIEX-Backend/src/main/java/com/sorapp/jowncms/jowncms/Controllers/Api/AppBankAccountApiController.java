@@ -1,6 +1,7 @@
 package com.sorapp.jowncms.jowncms.Controllers.Api;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.sorapp.jowncms.jowncms.DTO.ExchnageBankAccountDTO;
 import com.sorapp.jowncms.jowncms.Function.Encript.EncriptService;
 import com.sorapp.jowncms.jowncms.Models.exchange_account_tbl;
 import com.sorapp.jowncms.jowncms.Service.ExchangeAccount.ExchangeAccount_Service;
@@ -84,10 +85,14 @@ public class AppBankAccountApiController
     @GetMapping("/GetBankAccountData/{account_id}")
     public ResponseEntity<?> GetBankAccountData(HttpServletRequest request ,@PathVariable String account_id) throws Exception
     {
-        exchange_account_tbl result = ExchangeAccountService.GetAccountData(request,account_id);
+        exchange_account_tbl GetData = ExchangeAccountService.GetAccountData(request,account_id);
 
-        if(result!=null)
+        if(GetData!=null)
         {
+            ExchnageBankAccountDTO result =new ExchnageBankAccountDTO(
+                    GetData.getId(),GetData.getAccount_title(),GetData.getAccount_number(),GetData.getAccount_clear_code(),GetData.getAccount_location(),GetData.getAccount_user_name(),GetData.getAccount_status(),GetData.getAccount_submit_datetime(),GetData.getAccount_currency_type(),GetData.getAccount_last_edit_datetime(),GetData.getAccount_balance()
+            );
+
             ObjectMapper objectMapper = new ObjectMapper();
             String BankAccountData = objectMapper.writeValueAsString(result);
 

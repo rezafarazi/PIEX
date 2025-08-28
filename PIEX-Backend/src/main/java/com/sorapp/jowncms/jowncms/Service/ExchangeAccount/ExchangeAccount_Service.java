@@ -64,23 +64,26 @@ public class ExchangeAccount_Service
 
             if(UserData!=null)
             {
-                //Get create instance
-                exchange_account_tbl NAccount = ExchangeAccount.GetExchangeAccountById(id);
-                NAccount.setAccount_title(account_title);
-                NAccount.setAccount_number(account_number);
-                NAccount.setAccount_clear_code(account_clear_code);
-                NAccount.setAccount_location(account_location);
-                NAccount.setAccount_user_name(aacount_user_name);
-                NAccount.setAccount_status(account_status);
-                NAccount.setAccount_status(account_status);
-                NAccount.setAccount_currency_type(account_currency_type);
-                NAccount.setAccount_balance(account_balace);
-                NAccount.setAccount_last_edit_datetime(DateTime.GetCurrentDateTime());
+                if(!UserData.getStatus().equals("InactiveFromAdmin"))
+                {
+                    //Get create instance
+                    exchange_account_tbl NAccount = ExchangeAccount.GetExchangeAccountById(id);
+                    NAccount.setAccount_title(account_title);
+                    NAccount.setAccount_number(account_number);
+                    NAccount.setAccount_clear_code(account_clear_code);
+                    NAccount.setAccount_location(account_location);
+                    NAccount.setAccount_user_name(aacount_user_name);
+                    NAccount.setAccount_status(account_status);
+                    NAccount.setAccount_status(account_status);
+                    NAccount.setAccount_currency_type(account_currency_type);
+                    NAccount.setAccount_balance(account_balace);
+                    NAccount.setAccount_last_edit_datetime(DateTime.GetCurrentDateTime());
 
-                //get add new done
-                ExchangeAccount.GetUpdateExchangeAccount(NAccount);
+                    //get add new done
+                    ExchangeAccount.GetUpdateExchangeAccount(NAccount);
 
-                return true;
+                    return true;
+                }
             }
         }
         catch (Exception e)
