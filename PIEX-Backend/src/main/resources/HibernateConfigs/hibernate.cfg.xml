@@ -51,6 +51,7 @@
         <mapping class="com.sorapp.jowncms.jowncms.Models.exchange_currency_history_tbl"/>
         <mapping class="com.sorapp.jowncms.jowncms.Models.exchange_account_tbl"/>
         <mapping class="com.sorapp.jowncms.jowncms.Models.exchange_orders_tbl"/>
+        <mapping class="com.sorapp.jowncms.jowncms.Models.exchange_orders_backups_tbl"/>
 
     </session-factory>
 

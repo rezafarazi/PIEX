@@ -63,7 +63,6 @@
     </div>
     <!--ajax form end-->
 
-
     <!--form add new bank account start-->
     <div id="aj_dialog_new_edit_bank_account" style="display: none;">
         <div class="col-md-12 grid-margin stretch-card">
@@ -176,6 +175,31 @@
         </div>
     </div>
     <!--form add new bank account end-->
+
+    <!--Take currency form start-->
+    <div id="aj_dialog_take" style="display: none;">
+        <div class="col-md-12 grid-margin stretch-card">
+            <div class="card" style="border: none;outline: none;">
+                <div class="card-body" style="background: var(--white-color);border: none;outline: none;">
+
+                    <h5>Take Currency</h5>
+                    <br>
+
+                    <div class="form-group">
+                        <label for="currency_value">How much currency do you want to buy?</label>
+                        <input type="number" class="form-control dialog_input" id="currency_p_value" placeholder="1000">
+                    </div>
+                    <div class="form-group">
+                        <label for="account_currency_type">Bank Account</label>
+                        <select class="form-control dialog_input" id="currency_p_bank" required>
+                        </select>
+                    </div>
+                    <button type="button" onclick="GetOnClickTakeCurrencyValue(this)" class="btn btn-primary me-2">Get Take</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--Take currency form end-->
 
 </div>
 

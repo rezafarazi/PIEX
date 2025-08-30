@@ -2,7 +2,6 @@ package com.sorapp.jowncms.jowncms.Controllers.Api;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.sorapp.jowncms.jowncms.DTO.ExchnageBankAccountDTO;
-import com.sorapp.jowncms.jowncms.Function.Encript.EncriptService;
 import com.sorapp.jowncms.jowncms.Models.exchange_account_tbl;
 import com.sorapp.jowncms.jowncms.Service.ExchangeAccount.ExchangeAccount_Service;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -47,7 +46,7 @@ public class AppBankAccountApiController
         {
             Map<String,String> Result=new HashMap<>();
             Result.put("status","500");
-            Result.put("status_message","We can not insert new account.");
+            Result.put("status_message","We can not insert new account. Please Check KYC Status");
             return ResponseEntity.status(HttpStatus.OK).body(Result);
         }
 
@@ -76,7 +75,7 @@ public class AppBankAccountApiController
         {
             Map<String,String> Result=new HashMap<>();
             Result.put("status","500");
-            Result.put("status_message","We can not insert new account.");
+            Result.put("status_message","We can not insert new account. Check KYC Status");
             return ResponseEntity.status(HttpStatus.OK).body(Result);
         }
 
@@ -107,7 +106,7 @@ public class AppBankAccountApiController
         {
             Map<String,String> Result=new HashMap<>();
             Result.put("status","500");
-            Result.put("status_message","We can not insert new account.");
+            Result.put("status_message","We can not insert new account. Check KYC Status");
             return ResponseEntity.status(HttpStatus.OK).body(Result);
         }
     }
@@ -135,7 +134,7 @@ public class AppBankAccountApiController
         {
             Map<String,String> Result=new HashMap<>();
             Result.put("status","500");
-            Result.put("status_message","We can not insert new account.");
+            Result.put("status_message","We can not insert new account. Check KYC Status");
             return ResponseEntity.status(HttpStatus.OK).body(Result);
         }
     }

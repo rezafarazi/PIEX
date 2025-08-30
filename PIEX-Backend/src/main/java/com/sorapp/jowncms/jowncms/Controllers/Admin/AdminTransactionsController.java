@@ -1,6 +1,6 @@
 package com.sorapp.jowncms.jowncms.Controllers.Admin;
 
-import com.sorapp.jowncms.jowncms.Function.Encript.EncriptService;
+import com.sorapp.jowncms.jowncms.Service.Encript.EncriptService;
 import com.sorapp.jowncms.jowncms.Middleware.AdminAuthCheckMiddleware;
 import com.sorapp.jowncms.jowncms.Concepts.IFileUpload;
 import com.sorapp.jowncms.jowncms.Service.Category.Category_Service;

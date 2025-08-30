@@ -1,21 +1,25 @@
 package com.sorapp.jowncms.jowncms.Service.ExchangeOrders;
 
+import com.sorapp.jowncms.jowncms.Middleware.AdminAuthCheckMiddleware;
 import com.sorapp.jowncms.jowncms.Middleware.UserAuthApiCheckMiddleware;
 import com.sorapp.jowncms.jowncms.Middleware.UserAuthCheckMiddleware;
-import com.sorapp.jowncms.jowncms.Models.exchange_account_tbl;
-import com.sorapp.jowncms.jowncms.Models.exchange_orders_tbl;
-import com.sorapp.jowncms.jowncms.Models.users_tbl;
+import com.sorapp.jowncms.jowncms.Models.*;
 import com.sorapp.jowncms.jowncms.Repository.ExchangeAccount_Repo;
 import com.sorapp.jowncms.jowncms.Repository.ExchangeOrders_Repo;
 import com.sorapp.jowncms.jowncms.Service.DateTime.DateTime;
 import com.sorapp.jowncms.jowncms.Service.ExchangeCurrencyHistory.ExchangeCurrencyHistory_Service;
+import com.sorapp.jowncms.jowncms.Service.ExchangeTransaction.ExchangeTransaction_Service;
+import com.sorapp.jowncms.jowncms.Service.KYC.KYC_Service;
+import org.apache.catalina.User;
 import org.aspectj.weaver.ast.Or;
 import org.json.JSONObject;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 import org.springframework.stereotype.Service;
 
+import javax.annotation.Nullable;
 import javax.servlet.http.HttpServletRequest;
+import java.util.List;
 
 @Component
 public class ExchangeOrders_Service
@@ -30,6 +34,12 @@ public class ExchangeOrders_Service
     @Autowired
     ExchangeCurrencyHistory_Service History;
 
+    @Autowired
+    KYC_Service KYC;
+
+    @Autowired
+    ExchangeTransaction_Service TransactionService;
+
 
     public boolean AddNewOrder(HttpServletRequest request, String currency_value, String currency_type, String currency_account_name)
     {
@@ -37,6 +47,14 @@ public class ExchangeOrders_Service
         {
             //Get User Data
             users_tbl UserData = UserAuthApiCheckMiddleware.UserAuth(request);
+
+            //Get KYC
+            kyc_tbl KYCDATA = KYC.GetKYCByUserId(UserData.getId());
+
+            if(!KYCDATA.getStatus().equals("1"))
+            {
+                return false;
+            }
 
             //Get account
             exchange_account_tbl account = ExchangeAccountRepo.GetExchangeAccountById(Long.parseLong(currency_account_name));
@@ -62,8 +80,15 @@ public class ExchangeOrders_Service
             exchange_orders_tbl NOrder = new exchange_orders_tbl("Sell", currency_type, Float.parseFloat(currency_value),
                     "Pending", DateTime.GetCurrentDateTime(), DateTime.GetCurrentDateTime(), UserData,account,ValueWhenSell,false);
 
+            exchange_orders_backups_tbl BackupOrder = new exchange_orders_backups_tbl("Sell", currency_type, Float.parseFloat(currency_value),
+                    "Pending", DateTime.GetCurrentDateTime(), DateTime.GetCurrentDateTime(), UserData,account,ValueWhenSell,false);
 
+
+            //Get Add new Order
             ExchangeOrderRepo.AddNewOrder(NOrder);
+
+            //Get backup
+            ExchangeOrderRepo.AddNewOrder(BackupOrder);
 
             return true;
         }
@@ -101,5 +126,190 @@ public class ExchangeOrders_Service
         }
         return false;
     }
+
+
+
+    public boolean GetCancelOrderFromAdmin(HttpServletRequest request,String OrderId)
+    {
+        try
+        {
+            //Get User Data
+            users_tbl UserData = AdminAuthCheckMiddleware.user_data;
+
+            //Get order
+            exchange_orders_tbl Order = ExchangeOrderRepo.GetOrder(Long.parseLong(OrderId));
+
+            if(UserData.getUser_type().equals("ADMIN"))
+            {
+                Order.setPayment_status("CancelFromAdmin");
+
+                //Get submit
+                ExchangeOrderRepo.UpdateOrder(Order);
+
+                return true;
+            }
+        }
+        catch (Exception e)
+        {
+            System.out.println("Error When Cancel Order : "+e.getMessage());
+        }
+        return false;
+    }
+
+
+
+    public boolean GetCancelOrderOverFromAdmin(HttpServletRequest request,String OrderId)
+    {
+        try
+        {
+            //Get User Data
+            users_tbl UserData = AdminAuthCheckMiddleware.user_data;
+
+            //Get order
+            exchange_orders_tbl Order = ExchangeOrderRepo.GetOrder(Long.parseLong(OrderId));
+
+            if(UserData.getUser_type().equals("ADMIN"))
+            {
+                Order.setPayment_status("Over");
+
+                //Get submit
+                ExchangeOrderRepo.UpdateOrder(Order);
+
+                //Get add new transaction
+                exchange_transactions_tbl NTransation=new exchange_transactions_tbl(
+                        DateTime.GetCurrentDateTime(),
+                        DateTime.GetCurrentDateTime(),
+                        Order.getCurrency_type(),
+                        Order.getComission(),
+                        Order.getTotal_value(),
+                        "Done",
+                        "OFFLINE",
+                        Order.getUser_id(),
+                        Order,
+                        UserData
+                );
+                TransactionService.AddNewTransaction(NTransation);
+
+                return true;
+            }
+        }
+        catch (Exception e)
+        {
+            System.out.println("Error When Cancel Order : "+e.getMessage());
+        }
+        return false;
+    }
+
+
+
+    public boolean GetTackOrder(HttpServletRequest request,long OrderId,long BankAccountId,String Value)
+    {
+        //Get Order
+        exchange_orders_tbl Order=ExchangeOrderRepo.GetOrder(OrderId);
+
+        //Get User
+        users_tbl UserData = UserAuthApiCheckMiddleware.UserAuth(request);
+
+        //Get KYC
+        kyc_tbl KYCData = KYC.GetKYCByUserId(UserData.getId());
+
+//        System.out.println("1");
+
+        //Get check user
+        if(!UserData.getStatus().equals("1") && !KYCData.getStatus().equals("1"))
+        {
+//            System.out.println("2");
+            return false;
+        }
+
+        //Get Check value
+        System.out.println("Have value : "+Float.parseFloat(Order.getTotal_value()+""));
+        System.out.println("Send value : "+Float.parseFloat(Value));
+        if(Float.parseFloat(Order.getTotal_value()+"") < Float.parseFloat(Value))
+        {
+//            System.out.println("3");
+            return false;
+        }
+
+//        System.out.println("4");
+        /******************************************************************/
+        //Get calculate new value
+        float NewTotalValue = Order.getTotal_value() - Float.parseFloat(Value);
+
+//        System.out.println("5");
+        //Get Update Current Order
+        Order.setTotal_value(Float.parseFloat(Value));
+
+//        System.out.println("6");
+        //Get value when sell
+        String ValueWhenSell="";
+        if(!Order.getCurrency_type().equals("IRR"))
+        {
+            JSONObject ValueWhenSellData = new JSONObject(History.GetLatestCurrencyData().getCurrency());
+            float ValueCurrencyWhenSell=Float.parseFloat(ValueWhenSellData.get("IRR").toString());
+            float ValueUserHave=Float.parseFloat(Value);
+            ValueWhenSell = (ValueCurrencyWhenSell * ValueUserHave)+"";
+        }
+        else
+        {
+            JSONObject ValueWhenSellData = new JSONObject(History.GetLatestCurrencyData().getCurrency());
+            float ValueCurrencyWhenSell=Float.parseFloat(ValueWhenSellData.get(Order.getCurrency_type()).toString());
+            float ValueUserHave=Float.parseFloat(Value);
+            ValueWhenSell = (ValueCurrencyWhenSell * ValueUserHave)+"";
+
+        }
+//        System.out.println("7");
+        Order.setValue_when_sell(ValueWhenSell);
+        Order.setSeller_user_id(UserData);
+        Order.setPayment_status("Matched");
+        Order.setEdit_datetime(DateTime.GetCurrentDateTime());
+        Order.setSeller_account_id(ExchangeAccountRepo.GetExchangeAccountById(BankAccountId));
+        ExchangeOrderRepo.UpdateOrder(Order);
+//        System.out.println("8");
+        /******************************************************************/
+
+
+
+
+        /******************************************************************/
+        if(NewTotalValue != 0) {
+            Order.setTotal_value(NewTotalValue);
+//        System.out.println("9");
+            //Get value when sell
+            if (!Order.getCurrency_type().equals("IRR")) {
+//            System.out.println("10");
+                JSONObject ValueWhenSellData = new JSONObject(History.GetLatestCurrencyData().getCurrency());
+                float ValueCurrencyWhenSell = Float.parseFloat(ValueWhenSellData.get("IRR").toString());
+                float ValueUserHave = NewTotalValue;
+                ValueWhenSell = (ValueCurrencyWhenSell * ValueUserHave) + "";
+            } else {
+//            System.out.println("11");
+                JSONObject ValueWhenSellData = new JSONObject(History.GetLatestCurrencyData().getCurrency());
+                float ValueCurrencyWhenSell = Float.parseFloat(ValueWhenSellData.get(Order.getCurrency_type()).toString());
+                float ValueUserHave = NewTotalValue;
+                ValueWhenSell = (ValueCurrencyWhenSell * ValueUserHave) + "";
+
+            }
+//        System.out.println("12");
+            Order.setValue_when_sell(ValueWhenSell);
+            Order.setSeller_user_id(null);
+            Order.setPayment_status("Pending");
+            Order.setSubmit_datetime(DateTime.GetCurrentDateTime());
+            Order.setEdit_datetime(DateTime.GetCurrentDateTime());
+            ExchangeOrderRepo.AddNewOrder(Order);
+//        System.out.println("13");
+        }
+        /******************************************************************/
+
+        return true;
+
+    }
+
+
+    public List<exchange_orders_tbl> GetSearch(String order_id)
+    {
+        return ExchangeOrderRepo.GetSearch(order_id);
+    }
+
 
 }

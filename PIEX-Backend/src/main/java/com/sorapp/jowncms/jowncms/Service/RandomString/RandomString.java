@@ -1,4 +1,4 @@
-package com.sorapp.jowncms.jowncms.Function.RandomString;
+package com.sorapp.jowncms.jowncms.Service.RandomString;
 
 import java.security.SecureRandom;
 import java.util.Locale;

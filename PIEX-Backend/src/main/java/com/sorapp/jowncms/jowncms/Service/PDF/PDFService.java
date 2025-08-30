@@ -19,7 +19,7 @@ public class PDFService {
 
     public byte[] generatePdfFromHtmlTemplate(String templateName, Map<String, Object> variables) {
         try {
-            System.out.println("Step 1: Starting PDF generation for template: " + templateName);
+//            System.out.println("Step 1: Starting PDF generation for template: " + templateName);
 
             // Render HTML from template
             Context context = new Context();

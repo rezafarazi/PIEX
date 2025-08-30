@@ -1,6 +1,6 @@
 package com.sorapp.jowncms.jowncms.Middleware;
 
-import com.sorapp.jowncms.jowncms.Function.Encript.EncriptService;
+import com.sorapp.jowncms.jowncms.Service.Encript.EncriptService;
 import com.sorapp.jowncms.jowncms.Models.users_tbl;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;

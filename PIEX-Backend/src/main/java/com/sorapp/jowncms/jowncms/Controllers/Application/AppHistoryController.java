@@ -98,7 +98,19 @@ public class AppHistoryController
             variables.put("status", Order.getPayment_status());
             variables.put("generatedDate", LocalDate.now().toString());
 
-            byte[] pdfBytes = pdfService.generatePdfFromHtmlTemplate("PDF/order", variables);
+            byte[] pdfBytes = null;
+
+            if(Order.getSeller_user_id()!=null)
+            {
+                variables.put("sell_name", Order.getSeller_user_id().getName());
+                variables.put("sell_family",Order.getSeller_user_id().getFamily());
+                pdfBytes = pdfService.generatePdfFromHtmlTemplate("PDF/orderd", variables);
+            }
+            else
+            {
+                pdfBytes = pdfService.generatePdfFromHtmlTemplate("PDF/order", variables);
+            }
+
 
             if (pdfBytes == null || pdfBytes.length == 0) {
                 return ResponseEntity.notFound().build();

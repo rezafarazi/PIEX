@@ -166,3 +166,8 @@ body
 {
     display: none;
 }
+
+a,i
+{
+    color: #FF613C;
+}

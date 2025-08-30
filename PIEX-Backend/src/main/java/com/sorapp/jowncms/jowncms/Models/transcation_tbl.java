@@ -17,12 +17,12 @@ public class transcation_tbl
     users_tbl user_id;
     @ManyToOne
     @JoinColumn(name = "order_id")
-    orders_tbl order_id;
+    exchange_orders_tbl order_id;
 
     public transcation_tbl() {
     }
 
-    public transcation_tbl(String value, String date, users_tbl user_id, orders_tbl order_id) {
+    public transcation_tbl(String value, String date, users_tbl user_id, exchange_orders_tbl order_id) {
         this.value = value;
         this.date = date;
         this.user_id = user_id;
@@ -61,11 +61,11 @@ public class transcation_tbl
         this.user_id = user_id;
     }
 
-    public orders_tbl getOrder_id() {
+    public exchange_orders_tbl getOrder_id() {
         return order_id;
     }
 
-    public void setOrder_id(orders_tbl order_id) {
+    public void setOrder_id(exchange_orders_tbl order_id) {
         this.order_id = order_id;
     }
 }

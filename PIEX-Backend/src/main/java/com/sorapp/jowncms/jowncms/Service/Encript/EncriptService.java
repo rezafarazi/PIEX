@@ -1,4 +1,4 @@
-package com.sorapp.jowncms.jowncms.Function.Encript;
+package com.sorapp.jowncms.jowncms.Service.Encript;
 
 import org.springframework.stereotype.Component;
 

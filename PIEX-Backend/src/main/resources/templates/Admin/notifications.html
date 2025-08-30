@@ -21,7 +21,7 @@
             <tr th:each="notification : ${notifications}">
               <td th:text="${notification.getTitle()}"/>
               <td th:text="${notification.getContent()}"/>
-              <td><a target="_blank" th:href="${notification.getLink()}"><i class="mdi mdi-link" style="font-size: 20px;color:#007bff;cursor: pointer;"></i></a></td>
+              <td><a target="_blank" th:href="${notification.getLink()}"><i class="mdi mdi-link" style="font-size: 20px;cursor: pointer;"></i></a></td>
             </tr>
             </tbody>
           </table>

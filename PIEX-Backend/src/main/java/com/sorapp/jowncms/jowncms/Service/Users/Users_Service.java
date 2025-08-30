@@ -1,6 +1,6 @@
 package com.sorapp.jowncms.jowncms.Service.Users;
 
-import com.sorapp.jowncms.jowncms.Function.Hash.HashService;
+import com.sorapp.jowncms.jowncms.Service.Hash.HashService;
 import com.sorapp.jowncms.jowncms.Models.*;
 import com.sorapp.jowncms.jowncms.Concepts.IUser;
 import com.sorapp.jowncms.jowncms.Service.City.City_Service;

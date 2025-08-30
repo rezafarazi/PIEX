@@ -49,8 +49,8 @@
                                                 <i class="mdi mdi-dots-vertical"></i>
                                             </button>
                                             <div class="dropdown-menu" style="">
-                                                <a class="dropdown-item" target="_blank" href="/Messages/PDFReport/7">
-                                                    <i class="mdi mdi-hand-saw action-menu-item-icon"></i>Get Propose
+                                                <a class="dropdown-item" target="_blank" th:attr="data-dialog-text=${Order.getId()},data-dialog-value=${Order.getTotal_value()}" onclick="OpenTakeCurrencyDialog(this,this.getAttribute('data-dialog-text'),this.getAttribute('data-dialog-value'))">
+                                                    <i class="mdi mdi-hand-peace action-menu-item-icon"></i>Get Take
                                                 </a>
                                             </div>
                                         </div>

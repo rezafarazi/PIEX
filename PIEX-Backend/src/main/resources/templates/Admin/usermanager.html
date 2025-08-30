@@ -55,10 +55,10 @@
                                 <th scope="row" th:text="${user.getName()}+${user.getFamily()}"/>
                                 <th scope="row" th:text="${user.getUser_type_id().getTitle()}"/>
                                 <th scope="row" th:text="${user.getUsername()}"/>
-                                <td><i th:onclick="Open_Link_Dialog(this, window.location.protocol + '//' + window.location.host + '/Admin/Panel/UserManager/User/SendNotification/[[${user.getId()}]]')"><i class="mdi mdi-comment" style="font-size: 20px;color:#007bff;cursor: pointer;"></i></i></td>
-                                <td><i th:onclick="Open_Link_Dialog(this, window.location.protocol + '//' + window.location.host + '/Admin/Panel/UserManager/User/GetNotifications/[[${user.getId()}]]')"><i class="mdi mdi-comment-account" style="font-size: 20px;color:#007bff;cursor: pointer;"></i></td>
-                                <td><i th:onclick="Open_Link_Dialog(this, window.location.protocol + '//' + window.location.host + '/Admin/Panel/UserManager/User/KYC/[[${user.getId()}]]')"><i class="mdi mdi-file-document-box-check" style="font-size: 20px;color:#007bff;cursor: pointer;"></i></i></td>
-                                <td><i th:onclick="Open_Link_Dialog(this, window.location.protocol + '//' + window.location.host + '/Admin/Panel/UserManager/User/[[${user.getId()}]]')"><i class="mdi mdi-table-edit" style="font-size: 20px;color:#007bff;cursor: pointer;"></i></i></td>
+                                <td><i th:onclick="Open_Link_Dialog(this, window.location.protocol + '//' + window.location.host + '/Admin/Panel/UserManager/User/SendNotification/[[${user.getId()}]]')"><i class="mdi mdi-comment" style="font-size: 20px;cursor: pointer;"></i></i></td>
+                                <td><i th:onclick="Open_Link_Dialog(this, window.location.protocol + '//' + window.location.host + '/Admin/Panel/UserManager/User/GetNotifications/[[${user.getId()}]]')"><i class="mdi mdi-comment-account" style="font-size: 20px;cursor: pointer;"></i></td>
+                                <td><i th:onclick="Open_Link_Dialog(this, window.location.protocol + '//' + window.location.host + '/Admin/Panel/UserManager/User/KYC/[[${user.getId()}]]')"><i class="mdi mdi-file-document-box-check" style="font-size: 20px;cursor: pointer;"></i></i></td>
+                                <td><i th:onclick="Open_Link_Dialog(this, window.location.protocol + '//' + window.location.host + '/Admin/Panel/UserManager/User/[[${user.getId()}]]')"><i class="mdi mdi-table-edit" style="font-size: 20px;cursor: pointer;"></i></i></td>
                             </tr>
 
                             </tbody>

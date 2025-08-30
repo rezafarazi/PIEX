@@ -1,6 +1,6 @@
 package com.sorapp.jowncms.jowncms.Concepts;
 
-import com.sorapp.jowncms.jowncms.Function.Hash.HashService;
+import com.sorapp.jowncms.jowncms.Service.Hash.HashService;
 import com.sorapp.jowncms.jowncms.Models.file_tbl;
 import com.sorapp.jowncms.jowncms.Service.File.File_Service;
 import org.apache.commons.io.FilenameUtils;

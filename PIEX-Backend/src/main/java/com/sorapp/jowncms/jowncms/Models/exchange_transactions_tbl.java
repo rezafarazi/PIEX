@@ -33,7 +33,7 @@ public class exchange_transactions_tbl
 
     @ManyToOne
     @JoinColumn(name = "order_id")
-    orders_tbl order_id;
+    exchange_orders_tbl order_id;
 
     @ManyToOne
     @JoinColumn(name = "admin_id")
@@ -67,7 +67,7 @@ public class exchange_transactions_tbl
     }
 
 
-    public exchange_transactions_tbl(String datetime, @Nullable String submit_datetime, String currency, float exchange_rate, float total_value, String status, String payment_method, users_tbl user_id, orders_tbl order_id, @Nullable users_tbl admin_id) {
+    public exchange_transactions_tbl(String datetime, @Nullable String submit_datetime, String currency, float exchange_rate, float total_value, String status, String payment_method, users_tbl user_id, exchange_orders_tbl order_id, @Nullable users_tbl admin_id) {
         this.datetime = datetime;
         this.submit_datetime = submit_datetime;
         this.currency = currency;
@@ -79,6 +79,8 @@ public class exchange_transactions_tbl
         this.order_id = order_id;
         this.admin_id = admin_id;
     }
+
+
 
     public exchange_transactions_tbl() {
     }

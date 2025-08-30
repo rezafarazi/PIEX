@@ -1,0 +1,80 @@
+package com.sorapp.jowncms.jowncms.Models;
+
+import lombok.Getter;
+import lombok.Setter;
+
+import javax.annotation.Nullable;
+import javax.persistence.*;
+
+@Entity
+@Table(name = "exchange_orders_backups_tbls")
+@Getter
+@Setter
+public class exchange_orders_backups_tbl
+{
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    long id;
+
+    String opration;
+
+    String currency_type;
+
+    float total_value;
+
+    String payment_status;
+
+    String submit_datetime;
+
+    String edit_datetime;
+
+    @Nullable
+    float comission;
+
+    String value_when_sell;
+
+    boolean transaction_status;
+
+    @ManyToOne
+    @JoinColumn(name = "user_id")
+    users_tbl user_id;
+
+    @ManyToOne
+    @Nullable
+    @JoinColumn(name = "seller_user_id")
+    users_tbl seller_user_id;
+
+    @ManyToOne
+    @JoinColumn(name = "account_id")
+    exchange_account_tbl account_id;
+
+    public exchange_orders_backups_tbl(long id, String opration, String currency_type, float total_value, String payment_status, String submit_datetime, String edit_datetime, users_tbl user_id, exchange_account_tbl account_id) {
+        this.id = id;
+        this.opration = opration;
+        this.currency_type = currency_type;
+        this.total_value = total_value;
+        this.payment_status = payment_status;
+        this.submit_datetime = submit_datetime;
+        this.edit_datetime = edit_datetime;
+        this.user_id = user_id;
+        this.account_id = account_id;
+    }
+
+    public exchange_orders_backups_tbl(String opration, String currency_type, float total_value, String payment_status, String submit_datetime, String edit_datetime, users_tbl user_id, exchange_account_tbl account_id, String value_when_sell, boolean transaction_status) {
+        this.opration = opration;
+        this.currency_type = currency_type;
+        this.total_value = total_value;
+        this.payment_status = payment_status;
+        this.submit_datetime = submit_datetime;
+        this.edit_datetime = edit_datetime;
+        this.user_id = user_id;
+        this.account_id = account_id;
+        this.value_when_sell=value_when_sell;
+        this.transaction_status=transaction_status;
+    }
+
+    public exchange_orders_backups_tbl(){
+
+    }
+}

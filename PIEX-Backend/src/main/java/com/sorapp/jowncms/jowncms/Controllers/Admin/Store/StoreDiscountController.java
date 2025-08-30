@@ -1,6 +1,6 @@
 package com.sorapp.jowncms.jowncms.Controllers.Admin.Store;
 
-import com.sorapp.jowncms.jowncms.Function.RandomString.RandomString;
+import com.sorapp.jowncms.jowncms.Service.RandomString.RandomString;
 import com.sorapp.jowncms.jowncms.Middleware.AdminAuthCheckMiddleware;
 import com.sorapp.jowncms.jowncms.Models.settings_tbl;
 import com.sorapp.jowncms.jowncms.Concepts.IFileUpload;

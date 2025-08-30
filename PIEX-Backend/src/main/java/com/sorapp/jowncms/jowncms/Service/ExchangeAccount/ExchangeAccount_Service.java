@@ -6,9 +6,11 @@ import com.sorapp.jowncms.jowncms.Middleware.UserAuthApiCheckMiddleware;
 import com.sorapp.jowncms.jowncms.Middleware.UserAuthCheckMiddleware;
 import com.sorapp.jowncms.jowncms.Models.exchange_account_tbl;
 import com.sorapp.jowncms.jowncms.Concepts.IExchangeAccount;
+import com.sorapp.jowncms.jowncms.Models.kyc_tbl;
 import com.sorapp.jowncms.jowncms.Models.users_tbl;
 import com.sorapp.jowncms.jowncms.Repository.ExchangeAccount_Repo;
 import com.sorapp.jowncms.jowncms.Service.DateTime.DateTime;
+import com.sorapp.jowncms.jowncms.Service.KYC.KYC_Service;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -26,27 +28,41 @@ public class ExchangeAccount_Service
     @Autowired
     ExchangeAccount_Repo ExchangeAccount;
 
+    @Autowired
+    KYC_Service KYC;
+
 
     public boolean AddNewExchangeAccount(HttpServletRequest request,String account_title, String account_number,String account_clear_code, String account_location,String aacount_user_name, String account_status,String account_currency_type, String account_balace)
     {
         try {
 
+            //Get user data
             users_tbl UserData = UserAuthApiCheckMiddleware.UserAuth(request);
 
             if(UserData!=null)
             {
-                //Get create instance
-                exchange_account_tbl NAccount = new exchange_account_tbl(
-                        account_title, account_number, account_clear_code,
-                        account_location, aacount_user_name, account_status,
-                        DateTime.GetCurrentDateTime(),account_currency_type, DateTime.GetCurrentDateTime(),
-                        account_balace, UserData
-                );
+                //Get KYC
+                kyc_tbl KYCData = KYC.GetKYCByUserId(UserData.getId());
 
-                //get add new done
-                ExchangeAccount.AddNewExchangeAccount(NAccount);
+                if(KYCData.getStatus().equals("1"))
+                {
+                    //Get create instance
+                    exchange_account_tbl NAccount = new exchange_account_tbl(
+                            account_title, account_number, account_clear_code,
+                            account_location, aacount_user_name, account_status,
+                            DateTime.GetCurrentDateTime(), account_currency_type, DateTime.GetCurrentDateTime(),
+                            account_balace, UserData
+                    );
 
-                return true;
+                    //get add new done
+                    ExchangeAccount.AddNewExchangeAccount(NAccount);
+
+                    return true;
+                }
+                else
+                {
+                    return false;
+                }
             }
         }
         catch (Exception e)

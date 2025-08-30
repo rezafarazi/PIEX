@@ -1,0 +1,185 @@
+<hdr class="insert" th:insert="@{/Admin/Components/empty_header}" />
+
+<!-- partial -->
+<div class="content-wrapper">
+  <div class="page-header">
+    <h3 class="page-title">
+                <span class="page-title-icon bg-gradient-primary text-white mr-2">
+                    <i class="mdi mdi-delta"></i>
+                </span><span th:text="#{label.exchangeorders}"/>
+    </h3>
+  </div>
+
+  <div class="row">
+
+    <!--Right Side Of Content Start-->
+    <div class="col-md-12 grid-margin stretch-card">
+      <div class="card">
+        <div class="card-body">
+
+          <message class="insert" th:insert="@{/Application/Components/message}"/>
+
+          <div class="row">
+            <!-- Account Title -->
+            <div class="col-md-6">
+              <div class="form-group">
+                <label>Order Id : </label>
+                <label th:text="${order.getId()}"/>
+              </div>
+            </div>
+
+            <!-- Account Number -->
+            <div class="col-md-6">
+              <div class="form-group">
+                <label>Datetime : </label>
+                <label th:text="${order.getEdit_datetime()}"/>
+              </div>
+            </div>
+          </div>
+
+          <div class="row">
+            <!-- Account Clear Code -->
+            <div class="col-md-6">
+              <div class="form-group">
+                <label>Currency Type : </label>
+                <label th:text="${order.getCurrency_type()}"/>
+              </div>
+            </div>
+
+            <!-- Account Location -->
+            <div class="col-md-6">
+              <div class="form-group">
+                <label>Value : </label>
+                <label th:text="${order.getTotal_value()}"/>
+              </div>
+            </div>
+          </div>
+
+          <div class="row">
+            <!-- Account User Name -->
+            <div class="col-md-6">
+              <div class="form-group">
+                <label>Status : </label>
+                <label th:text="${order.getPayment_status()}"/>
+              </div>
+            </div>
+            <!-- Account Status -->
+            <div class="col-md-6">
+              <div class="form-group">
+                <label>Commission : </label>
+                <label th:text="${order.getComission()}"/>
+              </div>
+            </div>
+          </div>
+
+          <hr>
+          <br>
+
+          <div class="row">
+            
+            <div class="col-md-6">
+              <div class="form-group">
+                <label>Seller name : </label>
+                <label th:text="${order.getUser_id().getName()}+' '+${order.getUser_id().getFamily()}"/>
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <div class="form-group">
+                <label>Buyer name : </label>
+                <label th:text="${order.getSeller_user_id().getName()}+' '+${order.getSeller_user_id().getFamily()}"/>
+              </div>
+            </div>
+          </div>
+
+
+          <div class="row">
+            
+            <div class="col-md-6">
+              <div class="form-group">
+                <label>Seller Account Number : </label>
+                <label th:text="${order.getAccount_id().getAccount_number()}"/>
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <div class="form-group">
+                <label>Buyer Account Number : </label>
+                <label th:text="${order.getSeller_account_id().getAccount_number()}"/>
+              </div>
+            </div>
+          </div>
+
+          <div class="row">
+            
+            <div class="col-md-6">
+              <div class="form-group">
+                <label>Seller Phone Number : </label>
+                <label th:text="${order.getUser_id().getPhone()}"/>
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <div class="form-group">
+                <label>Buyer Phone Number : </label>
+                <label th:text="${order.getSeller_user_id().getPhone()}"/>
+              </div>
+            </div>
+          </div>
+
+          <div class="row">
+            
+            <div class="col-md-6">
+              <div class="form-group">
+                <label>Seller Account Clear Code : </label>
+                <label th:text="${order.getAccount_id().getAccount_clear_code()}"/>
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <div class="form-group">
+                <label>Buyer Account Clear Code : </label>
+                <label th:text="${order.getSeller_account_id().getAccount_clear_code()}"/>
+              </div>
+            </div>
+          </div>
+
+          <div class="row">
+            
+            <div class="col-md-6">
+              <div class="form-group">
+                <label>Seller Account Location : </label>
+                <label th:text="${order.getAccount_id().getAccount_location()}"/>
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <div class="form-group">
+                <label>Buyer Account Location : </label>
+                <label th:text="${order.getSeller_account_id().getAccount_location()}"/>
+              </div>
+            </div>
+          </div>
+
+          <div class="row" style="justify-content: center;">
+            <a th:href="@{/Admin/Panel/ExchangeOrders/CancelByAdmin/}+${order.getId()}" class="col-md-4 btn-danger" style="border-radius: 10px;display: flex;justify-content: center;align-items: center;margin: 0px;padding: 14px;margin: 0px 10px;">
+              Cancel From Admin
+            </a>
+            <a th:href="@{/Admin/Panel/ExchangeOrders/Over/}+${order.getId()}" class="col-md-4 btn-success" style="border-radius: 10px;display: flex;justify-content: center;align-items: center;margin: 0px;padding: 14px;margin: 0px 10px;">
+              Over
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </div>
+    <!--Right Side Of Content End-->
+  </div>
+
+</div>
+<!-- content-wrapper ends -->
+
+
+
+
+<ftr class="insert" th:insert="@{/Admin/Components/empty_footer}" />

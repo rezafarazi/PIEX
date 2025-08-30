@@ -6,11 +6,13 @@ function close_dialog(e)
     var aj_dialog_content=window.document.getElementById("aj_dialog_content");
     var aj_dialog_new_order=window.document.getElementById("aj_dialog_new_order");
     var aj_dialog_new_edit_bank_account = window.document.getElementById("aj_dialog_new_edit_bank_account");
+    var aj_dialog_take=window.document.getElementById("aj_dialog_take");
 
     dialog_background_size.style.display="none";
     aj_dialog_content.style.display="none";
     aj_dialog_new_order.style.display="none";
     aj_dialog_new_edit_bank_account.style.display="none";
+    aj_dialog_take.style.display="none";
 }
 
 function open_ajax_form_dialog(e,text,browser=false)
@@ -91,7 +93,7 @@ async function GetOnClickOnSubmitNewOrder(e)
             window.location.href = newUrl;
         } else {
             console.log("sss");
-            throw new Error(response.status_message || 'Failed to save account information');
+            throw new Error(response.status_message || 'Failed to save account information. Check KYC');
         }
 
     }
@@ -202,7 +204,7 @@ async function GetAddNewBankAccountHandle(e)
             const newUrl = `${currentUrl}?message=Operation is Successful.`;
             window.location.href = newUrl;
         } else {
-            throw new Error(response.status_message || 'Failed to save account information');
+            throw new Error(response.status_message || 'Failed to save account information,Check KYC');
         }
 
     } catch (error) {
@@ -367,7 +369,6 @@ async function ReadBankAccountDataToAPI(id)
     return await response.json();
 }
 
-
 // Validation function
 function validateForm(formData) {
     const requiredFields = [
@@ -419,3 +420,96 @@ function checkForSuccessMessage() {
 }
 
 /******************************Bank account end***************************/
+
+
+
+/******************************Take currency start***************************/
+var OrderHaveId="";
+var OrderHaveValue="";
+async function OpenTakeCurrencyDialog(e,order_id,value)
+{
+    var dialog_background_size=window.document.getElementById("dialog_background_size");
+    dialog_background_size.style.display="flex";
+
+    //Get read bank accounts
+    var BankAccounts = await GetReadAllBankAccounts(this);
+    var BankAccountsData = JSON.parse(BankAccounts.data);
+    var currency_p_bank = window.document.getElementById("currency_p_bank");
+
+    for(var i=0;i<BankAccountsData.length;i++)
+    {
+        currency_p_bank.innerHTML+="<option value='"+BankAccountsData[i].id+"'>"+BankAccountsData[i].account_title+"</option>";
+    }
+
+    var aj_dialog_take=window.document.getElementById("aj_dialog_take");
+    aj_dialog_take.style.display="block";
+
+    OrderHaveId=order_id;
+    OrderHaveValue=value;
+}
+
+async function GetOnClickTakeCurrencyValue(e)
+{
+    var aj_dialog_take=window.document.getElementById("aj_dialog_take");
+    aj_dialog_take.style.display="none";
+
+    var currency_p_value = parseInt(window.document.getElementById("currency_p_value").value);
+    var currency_p_bank = parseInt(window.document.getElementById("currency_p_bank").value);
+
+    if(OrderHaveId == 0)
+    {
+        window.top.location.href="/User/Panel/Logout";
+    }
+
+    if(currency_p_bank==0)
+    {
+        window.top.location.href="/User/Panel/ExchangeOrders?message=The ID number is not valid.";
+    }
+
+    if(currency_p_value > parseInt(OrderHaveValue))
+    {
+        window.top.location.href="/User/Panel/ExchangeOrders?message=The input value is greater than the allowed limit.";
+    }
+
+    const formData = new FormData();
+    formData.append('order_id', OrderHaveId+"");
+    formData.append('take_value', currency_p_value+"");
+    formData.append('account_id', currency_p_bank+"");
+
+    const response = await SendTakeDitalesApi(formData);
+
+    if (response.status === '200') {
+        // Redirect with success message
+        const currentUrl = window.location.href.split('?')[0]; // Remove existing query params
+        const newUrl = `${currentUrl}?message=Operation is Successful.`;
+        window.location.href = newUrl;
+    }
+    else
+    {
+        window.location.href = "/User/Panel/ExchangeOrders?message=Please Try Again a Few Moment later";
+        throw new Error(response.status_message || 'Failed to save account information,Check KYC');
+    }
+
+}
+
+async function SendTakeDitalesApi(formData) {
+
+    const API_URL = '/api/v1/GetTakeOrder';
+
+    const response = await fetch(API_URL, {
+        headers: {
+            "auth": getAuthCookie('auth')
+        },
+        method: 'POST',
+        body: formData
+    });
+
+    if (!response.ok) {
+        const errorData = await response.json().catch(() => ({}));
+        throw new Error(errorData.status_message || `HTTP error! status: ${response.status}`);
+    }
+
+    return await response.json();
+
+}
+/******************************Take currency end***************************/

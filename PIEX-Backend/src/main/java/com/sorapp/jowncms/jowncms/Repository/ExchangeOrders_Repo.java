@@ -1,6 +1,7 @@
 package com.sorapp.jowncms.jowncms.Repository;
 
 import com.sorapp.jowncms.jowncms.Concepts.IExchangeOrder;
+import com.sorapp.jowncms.jowncms.Models.exchange_orders_backups_tbl;
 import com.sorapp.jowncms.jowncms.Models.exchange_orders_tbl;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -18,6 +19,18 @@ public class ExchangeOrders_Repo implements IExchangeOrder
     @Override
     public exchange_orders_tbl AddNewOrder(exchange_orders_tbl NOrder)
     {
+        try(Session session=sessionFactory.openSession())
+        {
+            session.beginTransaction();
+            session.save(NOrder);
+            session.getTransaction().commit();
+
+            return NOrder;
+        }
+    }
+
+    @Override
+    public exchange_orders_backups_tbl AddNewOrder(exchange_orders_backups_tbl NOrder) {
         try(Session session=sessionFactory.openSession())
         {
             session.beginTransaction();
@@ -53,7 +66,15 @@ public class ExchangeOrders_Repo implements IExchangeOrder
     public List<exchange_orders_tbl> GetUserOrders(int user_id) {
         try(Session session=sessionFactory.openSession())
         {
-            return session.createQuery("FROM exchange_orders_tbl Order WHERE Order.user_id.id=:user_id").setParameter("user_id",user_id).list();
+            return session.createQuery("FROM exchange_orders_tbl Order WHERE Order.user_id.id=:user_id OR Order.seller_user_id.id=:user_id").setParameter("user_id",user_id).list();
+        }
+    }
+
+    @Override
+    public List<exchange_orders_tbl> GetSearch(String search) {
+        try(Session session=sessionFactory.openSession())
+        {
+            return session.createQuery("FROM exchange_orders_tbl Order WHERE Order.user_id.username LIKE :order_id").setParameter("order_id","%"+search+"%").list();
         }
     }
 

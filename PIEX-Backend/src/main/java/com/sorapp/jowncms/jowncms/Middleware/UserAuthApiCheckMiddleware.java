@@ -1,6 +1,6 @@
 package com.sorapp.jowncms.jowncms.Middleware;
 
-import com.sorapp.jowncms.jowncms.Function.Encript.EncriptService;
+import com.sorapp.jowncms.jowncms.Service.Encript.EncriptService;
 import com.sorapp.jowncms.jowncms.Models.users_tbl;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -12,10 +12,7 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.util.Arrays;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
-import java.util.Optional;
 
 @Component
 public class UserAuthApiCheckMiddleware implements HandlerInterceptor {

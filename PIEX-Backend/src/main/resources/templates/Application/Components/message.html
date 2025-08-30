@@ -7,7 +7,7 @@
             </ol>
 
             <!-- Error case -->
-            <ol th:case="${message.contains('Reject') || message.contains('Unable') || message.contains('Error')}" class="breadcrumb bg-danger">
+            <ol th:case="${message.contains('Reject') || message.contains('Unable') || message.contains('limit') || message.contains('Error')}" class="breadcrumb bg-danger">
                 <li style="color: #FFF;" class="breadcrumb-item active" aria-current="page" th:text="${message}"/>
             </ol>
 

@@ -89,26 +89,26 @@ public class Order_service implements IOrders
     public void PaySetStatus(int Order_id,users_tbl user_id)
     {
 
-        try(Session session=sessionFactory.openSession())
-        {
-            LocalDateTime datetime = LocalDateTime.now();
-            String time=datetime.getYear()+"/"+datetime.getMonthValue()+"/"+datetime.getDayOfMonth()+" "+datetime.getHour()+":"+datetime.getMinute()+":"+datetime.getSecond();
-
-            orders_tbl order=GetOrder(Order_id);
-
-            transcation_tbl t=new transcation_tbl();
-            t.setOrder_id(order);
-            t.setValue(order.getPrice());
-            t.setUser_id(user_id);
-            t.setDate(time);
-
-            order.setOrder_status("1");
-
-            session.beginTransaction();
-            session.save(t);
-            session.update(order);
-            session.getTransaction().commit();
-        }
+//        try(Session session=sessionFactory.openSession())
+//        {
+//            LocalDateTime datetime = LocalDateTime.now();
+//            String time=datetime.getYear()+"/"+datetime.getMonthValue()+"/"+datetime.getDayOfMonth()+" "+datetime.getHour()+":"+datetime.getMinute()+":"+datetime.getSecond();
+//
+//            orders_tbl order=GetOrder(Order_id);
+//
+//            transcation_tbl t=new transcation_tbl();
+//            t.setOrder_id(order);
+//            t.setValue(order.getPrice());
+//            t.setUser_id(user_id);
+//            t.setDate(time);
+//
+//            order.setOrder_status("1");
+//
+//            session.beginTransaction();
+//            session.save(t);
+//            session.update(order);
+//            session.getTransaction().commit();
+//        }
 
     }
 

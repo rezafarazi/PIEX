@@ -1,4 +1,4 @@
-package com.sorapp.jowncms.jowncms.Function.Hash;
+package com.sorapp.jowncms.jowncms.Service.Hash;
 
 import com.google.common.hash.Hashing;
 import org.yaml.snakeyaml.external.biz.base64Coder.Base64Coder;
