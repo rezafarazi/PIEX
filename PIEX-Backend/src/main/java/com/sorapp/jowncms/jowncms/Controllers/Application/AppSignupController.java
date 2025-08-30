@@ -5,6 +5,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.ObjectWriter;
 import com.sorapp.jowncms.jowncms.Function.Encript.EncriptService;
 import com.sorapp.jowncms.jowncms.Middleware.UserAuthCheckMiddleware;
+import com.sorapp.jowncms.jowncms.Models.users_tbl;
 import com.sorapp.jowncms.jowncms.Service.UserVerify.UserVerify_Service;
 import com.sorapp.jowncms.jowncms.Service.Users.Users_Service;
 import lombok.RequiredArgsConstructor;
@@ -115,15 +116,31 @@ public class AppSignupController
 
         if(UserService.SignupUserThredStep(contoken,verify_code))
         {
+            users_tbl user_data=UserService.LoginByToken(contoken);
             ObjectWriter ow = new ObjectMapper().writer().withDefaultPrettyPrinter();
-            String json = ow.writeValueAsString(UserService.LoginByToken(contoken));
+            String json = ow.writeValueAsString(user_data);
 
             //Most Change This
 //            String Berar_Token = Base64.getEncoder().encodeToString(json.getBytes());
 
             String Berar_Token = Encription.ENC(json);
 
-            response.addCookie(new Cookie("auth", Berar_Token));
+//            response.addCookie(new Cookie("auth", Berar_Token));
+            Cookie authcookie = new Cookie("auth", Berar_Token);
+            authcookie.setPath("/");
+            authcookie.setMaxAge(7 * 24 * 60 * 60);
+            authcookie.setHttpOnly(true);
+            authcookie.setSecure(true);
+            response.addCookie(authcookie);
+
+//            response.addCookie(new Cookie("profile_image", user_data.getProfile_image_id().getFile_hash()));
+            Cookie prpfilecookie = new Cookie("profile_image", user_data.getProfile_image_id().getFile_hash());
+            prpfilecookie.setPath("/");
+            prpfilecookie.setMaxAge(7 * 24 * 60 * 60);
+            prpfilecookie.setHttpOnly(true);
+            prpfilecookie.setSecure(true);
+            response.addCookie(prpfilecookie);
+
             return "redirect:/User/Panel/Dashboard";
         }
         else

@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.*;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 @RestController
@@ -100,6 +101,34 @@ public class AppBankAccountApiController
             Result.put("status","200");
             Result.put("status_message","OK");
             Result.put("data",BankAccountData);
+            return ResponseEntity.status(HttpStatus.OK).body(Result);
+        }
+        else
+        {
+            Map<String,String> Result=new HashMap<>();
+            Result.put("status","500");
+            Result.put("status_message","We can not insert new account.");
+            return ResponseEntity.status(HttpStatus.OK).body(Result);
+        }
+    }
+
+
+
+    @GetMapping("/GetMyBankAccountData")
+    public ResponseEntity<?> GetBankAccountData(HttpServletRequest request) throws Exception
+    {
+        List<ExchnageBankAccountDTO> result = ExchangeAccountService.GetMyAccountData(request);
+
+        if(result!=null)
+        {
+            ObjectMapper objectMapper = new ObjectMapper();
+            String BankAccountData = objectMapper.writeValueAsString(result);
+
+            Map<String,String> Result=new HashMap<>();
+            Result.put("status","200");
+            Result.put("status_message","OK");
+            Result.put("data",BankAccountData);
+//            System.out.println(BankAccountData);
             return ResponseEntity.status(HttpStatus.OK).body(Result);
         }
         else

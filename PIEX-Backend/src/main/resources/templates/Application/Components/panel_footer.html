@@ -42,7 +42,7 @@
                 <div class="card-body" style="background: var(--white-color);border: none;outline: none;">
                     <div class="form-group">
                         <label for="currency_value">How much currency do you want to sell?</label>
-                        <input type="text" class="form-control dialog_input" id="currency_value" placeholder="1000">
+                        <input type="number" class="form-control dialog_input" id="currency_value" placeholder="1000">
                     </div>
                     <div class="form-group">
                         <label for="currency_type">Currency</label>
@@ -51,7 +51,12 @@
                             <option value="CAD">CAD</option>
                         </select>
                     </div>
-                    <button type="submit" class="btn btn-primary me-2">Add To Orders</button>
+                    <div class="form-group">
+                        <label for="account_currency_type">Bank Account</label>
+                        <select class="form-control dialog_input" id="currency_account_name" required>
+                        </select>
+                    </div>
+                    <button type="button" onclick="GetOnClickOnSubmitNewOrder(this)" class="btn btn-primary me-2">Add To Orders</button>
                 </div>
             </div>
         </div>

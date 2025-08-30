@@ -9,6 +9,7 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ModelAttribute;
 
+import javax.servlet.http.Cookie;
 import javax.servlet.http.HttpServletRequest;
 import java.util.List;
 
@@ -40,6 +41,17 @@ public class AppAdviceUserData
                     }
                 }
 
+                String profile_image="";
+                Cookie []Cookies = request.getCookies();
+                for(int i=0;i<Cookies.length;i++)
+                {
+                    if(Cookies[i].getName().equals("profile_image"))
+                    {
+                        profile_image=Cookies[i].getValue();
+                    }
+                }
+
+                model.addAttribute("profile_image", profile_image);
                 model.addAttribute("user_notifications", notifications);
                 model.addAttribute("user_have_notification", have_notif);
             }

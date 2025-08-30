@@ -38,6 +38,7 @@ public interface IUser
 
     //Update
     public users_tbl UpdateProfile(users_tbl new_user_data,String name,String family, String phone,String newPassword);
+    public users_tbl UpdateProfile(users_tbl new_user_data,String name,String family, String phone,String newPassword,file_tbl profile_image_id);
     public users_tbl UpdateUser(users_tbl new_user_data);
     public users_tbl UpdateUser(int id,String name, String family, String username, String password, String phone, String email, String bio, String date_time, String user_type, String status, String website, String address, file_tbl profile_image_file_id, city_tbl city_id);
 

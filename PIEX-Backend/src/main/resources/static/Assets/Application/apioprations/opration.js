@@ -1,3 +1,17 @@
+function close_dialog(e)
+{
+    InUpdateMode=false;
+
+    var dialog_background_size=window.document.getElementById("dialog_background_size");
+    var aj_dialog_content=window.document.getElementById("aj_dialog_content");
+    var aj_dialog_new_order=window.document.getElementById("aj_dialog_new_order");
+    var aj_dialog_new_edit_bank_account = window.document.getElementById("aj_dialog_new_edit_bank_account");
+
+    dialog_background_size.style.display="none";
+    aj_dialog_content.style.display="none";
+    aj_dialog_new_order.style.display="none";
+    aj_dialog_new_edit_bank_account.style.display="none";
+}
 
 function open_ajax_form_dialog(e,text,browser=false)
 {
@@ -17,30 +31,6 @@ function open_ajax_form_dialog(e,text,browser=false)
     }
 }
 
-function GetOpenNewOrderDialog(e)
-{
-    var dialog_background_size=window.document.getElementById("dialog_background_size");
-    dialog_background_size.style.display="flex";
-
-    var aj_dialog_new_order=window.document.getElementById("aj_dialog_new_order");
-    aj_dialog_new_order.style.display="block";
-}
-
-function close_dialog(e)
-{
-    InUpdateMode=false;
-
-    var dialog_background_size=window.document.getElementById("dialog_background_size");
-    var aj_dialog_content=window.document.getElementById("aj_dialog_content");
-    var aj_dialog_new_order=window.document.getElementById("aj_dialog_new_order");
-    var aj_dialog_new_edit_bank_account = window.document.getElementById("aj_dialog_new_edit_bank_account");
-
-    dialog_background_size.style.display="none";
-    aj_dialog_content.style.display="none";
-    aj_dialog_new_order.style.display="none";
-    aj_dialog_new_edit_bank_account.style.display="none";
-}
-
 function getAuthCookie(name) {
     const cookies = document.cookie.split(';');
     for (let cookie of cookies) {
@@ -52,11 +42,106 @@ function getAuthCookie(name) {
     return null;
 }
 
-// Usage
-const authToken = getAuthCookie('authToken');
-console.log('Auth Token:', authToken);
+/******************************Order start***************************/
+
+async function GetOpenNewOrderDialog(e)
+{
+    var dialog_background_size=window.document.getElementById("dialog_background_size");
+    dialog_background_size.style.display="flex";
+
+    //Get read bank accounts
+    var BankAccounts = await GetReadAllBankAccounts(this);
+    var BankAccountsData = JSON.parse(BankAccounts.data);
+    var currency_account_name = window.document.getElementById("currency_account_name");
+
+    for(var i=0;i<BankAccountsData.length;i++)
+    {
+        currency_account_name.innerHTML+="<option value='"+BankAccountsData[i].id+"'>"+BankAccountsData[i].account_title+"</option>";
+    }
+
+    var aj_dialog_new_order=window.document.getElementById("aj_dialog_new_order");
+    aj_dialog_new_order.style.display="block";
+}
+
+async function GetOnClickOnSubmitNewOrder(e)
+{
+    try {
+        var currency_value = window.document.getElementById("currency_value");
+        var currency_type = window.document.getElementById("currency_type");
+        var currency_account_name = window.document.getElementById("currency_account_name");
+
+        if(currency_value.value == "" || currency_type.value == "" || currency_account_name == "")
+        {
+            alert("Please Fill All Inputs")
+            return;
+        }
+
+        const formData = new FormData();
+        formData.append('currency_value', document.getElementById('currency_value').value.trim());
+        formData.append('currency_type', document.getElementById('currency_type').value.trim());
+        formData.append('currency_account_name', document.getElementById('currency_account_name').value.trim());
+
+        // Send to API
+        const response = await GetSendNewOrderToServer(formData);
+
+        if (response.status === '200') {
+            // Redirect with success message
+            const currentUrl = window.location.href.split('?')[0]; // Remove existing query params
+            const newUrl = `${currentUrl}?message=Your order has been successfully placed.`;
+            window.location.href = newUrl;
+        } else {
+            console.log("sss");
+            throw new Error(response.status_message || 'Failed to save account information');
+        }
+
+    }
+    catch (e)
+    {
+
+    }
+}
+
+async function GetReadAllBankAccounts(e)
+{
+    const API_URL = '/api/v1/GetMyBankAccountData';
+
+    const response = await fetch(API_URL, {
+        headers: {
+            "auth": getAuthCookie('auth')
+        },
+        method: 'GET'
+    });
+
+    if (!response.ok) {
+        const errorText = await response.text();
+        throw new Error(`HTTP error! status: ${response.status}, response: ${errorText}`);
+    }
+
+    return await response.json();
+}
 
 
+async function GetSendNewOrderToServer(formData) {
+
+    const API_URL = '/api/v1/GetAddNewOrEditBankAccount';
+
+    const response = await fetch(API_URL, {
+        headers: {
+            "auth": getAuthCookie('auth')
+        },
+        method: 'POST',
+        body: formData
+    });
+
+    if (!response.ok) {
+        const errorData = await response.json().catch(() => ({}));
+        throw new Error(errorData.status_message || `HTTP error! status: ${response.status}`);
+    }
+
+    return await response.json();
+}
+
+/******************************Order end***************************/
 
 /******************************Bank account start***************************/
 var InUpdateMode=false;

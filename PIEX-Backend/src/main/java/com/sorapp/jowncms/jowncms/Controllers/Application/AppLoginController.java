@@ -95,7 +95,24 @@ public class AppLoginController
                         {
                             String Berar_Token = Encription.ENC(json);
 //                            System.out.println("FOUND OK");
-                            responsee.addCookie(new Cookie("auth", Berar_Token));
+//                            responsee.addCookie(new Cookie("auth", Berar_Token));
+//                            responsee.addCookie(new Cookie("profile_image", user_data.getProfile_image_id().getFile_hash()));
+                            //            response.addCookie(new Cookie("auth", Berar_Token));
+                            Cookie authcookie = new Cookie("auth", Berar_Token);
+                            authcookie.setPath("/");
+                            authcookie.setMaxAge(7 * 24 * 60 * 60);
+                            authcookie.setHttpOnly(true);
+                            authcookie.setSecure(true);
+                            responsee.addCookie(authcookie);
+
+//            response.addCookie(new Cookie("profile_image", user_data.getProfile_image_id().getFile_hash()));
+                            Cookie prpfilecookie = new Cookie("profile_image", user_data.getProfile_image_id().getFile_hash());
+                            prpfilecookie.setPath("/");
+                            prpfilecookie.setMaxAge(7 * 24 * 60 * 60);
+                            prpfilecookie.setHttpOnly(true);
+                            prpfilecookie.setSecure(true);
+                            responsee.addCookie(prpfilecookie);
+
 
                             response.setViewName("redirect:/User/Panel/Dashboard");
                             return response;
@@ -183,7 +200,25 @@ public class AppLoginController
 
             String Berar_Token = Encription.ENC(json);
 
-            response.addCookie(new Cookie("auth", Berar_Token));
+//            response.addCookie(new Cookie("auth", Berar_Token));
+//            response.addCookie(new Cookie("profile_image", user_data.getProfile_image_id().getFile_hash()));
+            //            response.addCookie(new Cookie("auth", Berar_Token));
+            Cookie authcookie = new Cookie("auth", Berar_Token);
+            authcookie.setPath("/");
+            authcookie.setMaxAge(7 * 24 * 60 * 60);
+            authcookie.setHttpOnly(true);
+            authcookie.setSecure(true);
+            response.addCookie(authcookie);
+
+//            response.addCookie(new Cookie("profile_image", user_data.getProfile_image_id().getFile_hash()));
+            Cookie prpfilecookie = new Cookie("profile_image", user_data.getProfile_image_id().getFile_hash());
+            prpfilecookie.setPath("/");
+            prpfilecookie.setMaxAge(7 * 24 * 60 * 60);
+            prpfilecookie.setHttpOnly(true);
+            prpfilecookie.setSecure(true);
+            response.addCookie(prpfilecookie);
+
+
             request.getSession().setAttribute("lgt",null);
             return "redirect:/User/Panel/Dashboard";
         }

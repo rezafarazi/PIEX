@@ -384,6 +384,28 @@ public class Users_Service implements IUser
         return new_user_data;
     }
 
+
+    public users_tbl UpdateProfile(users_tbl new_user_data,String name, String family, String phone, String newPassword,file_tbl profile_image_id)
+    {
+        new_user_data.setName(name);
+        new_user_data.setFamily(family);
+        new_user_data.setPhone(phone);
+
+        if(!newPassword.equals(""))
+        {
+            new_user_data.setPassword(HashService.HashText(newPassword));
+        }
+
+        if(profile_image_id != null)
+        {
+            new_user_data.setProfile_image_id(profile_image_id);
+        }
+
+        UpdateUser(new_user_data);
+
+        return new_user_data;
+    }
+
     @Override
     public users_tbl UpdateUser(users_tbl new_user_data)
     {

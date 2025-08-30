@@ -1063,7 +1063,12 @@ marquee
     border-radius: 5px;
 }
 
-.dropdown-menu.show
+/*.dropdown-menu.show*/
+/*{*/
+/*    top: -100px !important;*/
+/*}*/
+
+.img-xs,.table th img, .jsgrid .jsgrid-table th img, .table td img, .jsgrid .jsgrid-table td img
 {
-    top: -100px !important;
+    object-fit: cover;
 }

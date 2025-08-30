@@ -36,7 +36,7 @@
                 <div class="profile-desc">
                     <div class="profile-pic">
                         <div class="count-indicator">
-                            <img class="img-xs rounded-circle " th:src="@{/Assets/Application/images/faces/face28.jpg}" alt="">
+                            <img class="img-xs rounded-circle " th:src="@{/Files/}+${profile_image}" alt="">
                             <span class="count bg-success"></span>
                         </div>
                         <div class="profile-name">
@@ -58,7 +58,7 @@
                 </a>
             </li>
             <li class="nav-item menu-items">
-                <a class="nav-link" href="Exchange.html">
+                <a class="nav-link" href="/User/Panel/ExchangeOrders">
               <span class="menu-icon">
                 <i class="mdi mdi-cash-multiple"></i>
               </span>
@@ -66,7 +66,7 @@
                 </a>
             </li>
             <li class="nav-item menu-items">
-                <a class="nav-link" href="orders.html">
+                <a class="nav-link" href="/User/Panel/History">
               <span class="menu-icon">
                 <i class="mdi mdi-bank-transfer"></i>
               </span>
@@ -135,7 +135,7 @@
                 </ul>
                 <ul class="navbar-nav navbar-nav-right">
                     <li class="nav-item dropdown d-none d-lg-block">
-                        <a onclick="GetOpenNewOrderDialog(this)" class="nav-link btn btn-success create-new-button" aria-expanded="false" href="#">+ Create New Order</a>
+                        <a onclick="GetOpenNewOrderDialog(this)" class="nav-link btn btn-success create-new-button" aria-expanded="false">+ Create New Order</a>
                     </li>
                     <li class="nav-item dropdown border-left">
                         <a class="nav-link count-indicator dropdown-toggle" id="notificationDropdown" href="#" data-bs-toggle="dropdown">
@@ -170,7 +170,7 @@
                     <li class="nav-item dropdown">
                         <a class="nav-link" id="profileDropdown" href="#" data-bs-toggle="dropdown">
                             <div class="navbar-profile">
-                                <img class="img-xs rounded-circle" th:src="@{/Assets/Application/images/faces/face28.jpg}" alt="">
+                                <img class="img-xs rounded-circle" th:src="@{/Files/}+${profile_image}" alt="">
                                 <p th:text="${user_data.getName()+' '+user_data.getFamily()}" class="mb-0 d-none d-sm-block navbar-profile-name"/>
                                 <i class="mdi mdi-menu-down d-none d-sm-block"></i>
                             </div>

@@ -1,6 +1,7 @@
 package com.sorapp.jowncms.jowncms.Service.ExchangeAccount;
 
 import com.sorapp.jowncms.jowncms.Concepts.IExchangeTransaction;
+import com.sorapp.jowncms.jowncms.DTO.ExchnageBankAccountDTO;
 import com.sorapp.jowncms.jowncms.Middleware.UserAuthApiCheckMiddleware;
 import com.sorapp.jowncms.jowncms.Middleware.UserAuthCheckMiddleware;
 import com.sorapp.jowncms.jowncms.Models.exchange_account_tbl;
@@ -15,6 +16,7 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.bind.annotation.RequestParam;
 
 import javax.servlet.http.HttpServletRequest;
+import java.util.ArrayList;
 import java.util.List;
 
 @Component
@@ -175,6 +177,31 @@ public class ExchangeAccount_Service
             {
                 return AccountData;
             }
+        }
+        return null;
+    }
+
+
+
+    public List<ExchnageBankAccountDTO> GetMyAccountData(HttpServletRequest request)
+    {
+        users_tbl UserData = UserAuthApiCheckMiddleware.UserAuth(request);
+        if(UserData!=null)
+        {
+            List<exchange_account_tbl> AccountsData = ExchangeAccount.GetUserAccounts(UserData.getId());
+            List<ExchnageBankAccountDTO> accountDTOs = new ArrayList<>();
+
+            for (exchange_account_tbl account : AccountsData) {
+                ExchnageBankAccountDTO dto = new ExchnageBankAccountDTO(
+                        account.getId(),account.getAccount_title(),account.getAccount_number(),account.getAccount_clear_code(),account.getAccount_location(),
+                        account.getAccount_user_name(),account.getAccount_status(),account.getAccount_submit_datetime(),account.getAccount_currency_type(),
+                        account.getAccount_last_edit_datetime(),account.getAccount_balance()
+                );
+
+                accountDTOs.add(dto);
+            }
+
+            return accountDTOs;
         }
         return null;
     }

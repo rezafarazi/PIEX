@@ -8,9 +8,11 @@ import com.google.zxing.common.BitMatrix;
 import com.google.zxing.qrcode.QRCodeWriter;
 import com.sorapp.jowncms.jowncms.Function.Encript.EncriptService;
 import com.sorapp.jowncms.jowncms.Middleware.UserAuthCheckMiddleware;
+import com.sorapp.jowncms.jowncms.Models.file_tbl;
 import com.sorapp.jowncms.jowncms.Models.kyc_tbl;
 import com.sorapp.jowncms.jowncms.Models.users_tbl;
 import com.sorapp.jowncms.jowncms.Concepts.IFileUpload;
+import com.sorapp.jowncms.jowncms.Service.ImageProccess.ImageProccess_Service;
 import com.sorapp.jowncms.jowncms.Service.KYC.KYC_Service;
 import com.sorapp.jowncms.jowncms.Service.Users.Users_Service;
 import com.warrenstrange.googleauth.GoogleAuthenticator;
@@ -19,6 +21,8 @@ import com.warrenstrange.googleauth.GoogleAuthenticatorQRGenerator;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Component;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -49,6 +53,16 @@ public class AppProfileController
 
     @Autowired
     KYC_Service KYCService;
+
+    @Autowired
+    ImageProccess_Service ImageProccess;
+
+    @Value("${FileManager}")
+    String UploadPath;
+
+    @Value("${FileManagerTemp}")
+    String TempPath;
+
 
     private final GoogleAuthenticator gAuth;
 
@@ -145,7 +159,7 @@ public class AppProfileController
 
 
     @PostMapping("/Profile")
-    public String ProfileChange(HttpServletRequest request,@RequestParam String name,@RequestParam String family,@RequestParam String phone,@RequestParam String newPassword,@RequestParam String rnewPassword)
+    public String ProfileChange(HttpServletRequest request,HttpServletResponse response,MultipartFile profileImage,@RequestParam String name,@RequestParam String family,@RequestParam String phone,@RequestParam String newPassword,@RequestParam String rnewPassword) throws Exception
     {
         //Check password and confirm password
         if(!newPassword.equals(rnewPassword))
@@ -153,11 +167,41 @@ public class AppProfileController
             return "redirect:/User/Panel/Profile?message=Your New Password and Confirm Password is not Equals.";
         }
 
-        //Get update profile
-        UserService.UpdateProfile(
-                UserService.GetUser(UserAuthCheckMiddleware.getAuthenticatedUser(request).getId()),
-                name,family,phone,newPassword
-        );
+        if(profileImage!=null)
+        {
+            file_tbl profile_image=FileUploadRepo.UploadFile_Repo(profileImage);
+
+            //Get resize profile image
+            file_tbl resizedFileProfileImage = ImageProccess.resizeImageAndGetFileTbl(
+                    profile_image.getFile_address(),
+                    UploadPath,
+                    250,
+                    250
+            );
+
+//            response.addCookie(new Cookie("profile_image", profile_image.getFile_hash()));
+            Cookie cookie = new Cookie("profile_image", resizedFileProfileImage.getFile_hash());
+            cookie.setPath("/");
+            cookie.setMaxAge(7 * 24 * 60 * 60);
+            cookie.setHttpOnly(true);
+            cookie.setSecure(true);
+
+            response.addCookie(cookie);
+
+            //Get update profile
+            UserService.UpdateProfile(
+                    UserService.GetUser(UserAuthCheckMiddleware.getAuthenticatedUser(request).getId()),
+                    name, family, phone, newPassword,profile_image
+            );
+        }
+        else
+        {
+            //Get update profile
+            UserService.UpdateProfile(
+                    UserService.GetUser(UserAuthCheckMiddleware.getAuthenticatedUser(request).getId()),
+                    name, family, phone, newPassword
+            );
+        }
 
         return "redirect:/User/Panel/Profile?message=User Profile is updated now.";
     }
