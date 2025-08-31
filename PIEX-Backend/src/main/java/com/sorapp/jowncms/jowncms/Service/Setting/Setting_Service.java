@@ -4,8 +4,10 @@ import com.sorapp.jowncms.jowncms.Models.settings_tbl;
 import com.sorapp.jowncms.jowncms.Concepts.ISetting;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.json.JSONObject;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
+import org.springframework.web.servlet.ModelAndView;
 
 @Component
 public class Setting_Service implements ISetting
@@ -15,14 +17,25 @@ public class Setting_Service implements ISetting
     @Autowired
     private SessionFactory sessionFactory;
 
+    private static settings_tbl Settings;
+
+    public static float Commission_CAD=0;
+    public static float Commission_IRR=0;
 
     @Override
     public settings_tbl GetSetting()
     {
+        if(Settings!=null)
+        {
+            FillComissions();
+            return Settings;
+        }
         try(Session session=sessionFactory.openSession())
         {
-            return (settings_tbl) session.createQuery("FROM settings_tbl").list().get(0);
-//            return session.get(hub_tbl.class, id);
+            settings_tbl result = (settings_tbl) session.createQuery("FROM settings_tbl ORDER BY id desc").list().get(0);
+            Settings=result;
+            FillComissions();
+            return result;
         }
     }
 
@@ -37,11 +50,35 @@ public class Setting_Service implements ISetting
         try(Session session=sessionFactory.openSession())
         {
             session.beginTransaction();
-            session.update(settings_tbl);
+            session.save(settings_tbl);
             session.getTransaction().commit();
         }
 
+        Settings = settings_tbl;
+        FillComissions();
+
         return settings_tbl;
+    }
+
+
+    private void FillComissions()
+    {
+        JSONObject jsonObject=new JSONObject(Settings.getParametrs());
+
+        float commission_cad = 0;
+        float commission_irr = 0;
+        try
+        {
+            commission_cad = Float.parseFloat(jsonObject.get("commission_cad").toString());
+            commission_irr = Float.parseFloat(jsonObject.get("commission_irr").toString());
+        }
+        catch (Exception e)
+        {
+            System.out.println("E : "+e.getMessage());
+        }
+
+        Commission_CAD=commission_cad;
+        Commission_IRR=commission_irr;
     }
 
 }

@@ -10,6 +10,7 @@ import com.sorapp.jowncms.jowncms.Service.DateTime.DateTime;
 import com.sorapp.jowncms.jowncms.Service.ExchangeCurrencyHistory.ExchangeCurrencyHistory_Service;
 import com.sorapp.jowncms.jowncms.Service.ExchangeTransaction.ExchangeTransaction_Service;
 import com.sorapp.jowncms.jowncms.Service.KYC.KYC_Service;
+import com.sorapp.jowncms.jowncms.Service.Setting.Setting_Service;
 import org.apache.catalina.User;
 import org.aspectj.weaver.ast.Or;
 import org.json.JSONObject;
@@ -40,11 +41,19 @@ public class ExchangeOrders_Service
     @Autowired
     ExchangeTransaction_Service TransactionService;
 
+    @Autowired
+    Setting_Service Setting;
+    public static float Commission_CAD=0;
+    public static float Commission_IRR=0;
+
 
     public boolean AddNewOrder(HttpServletRequest request, String currency_value, String currency_type, String currency_account_name)
     {
         try
         {
+            //Get Setting Commission Values
+            FillComissions();
+
             //Get User Data
             users_tbl UserData = UserAuthApiCheckMiddleware.UserAuth(request);
 
@@ -61,12 +70,20 @@ public class ExchangeOrders_Service
 
             //Get value when sell
             String ValueWhenSell="";
+            float commission_value;
+            float currency_value_before_commission;
             if(!currency_type.equals("IRR"))
             {
                 JSONObject ValueWhenSellData = new JSONObject(History.GetLatestCurrencyData().getCurrency());
                 float ValueCurrencyWhenSell=Float.parseFloat(ValueWhenSellData.get("IRR").toString());
                 float ValueUserHave=Float.parseFloat(currency_value);
                 ValueWhenSell = (ValueCurrencyWhenSell * ValueUserHave)+"";
+
+
+                currency_value_before_commission = Float.parseFloat(currency_value);
+                currency_value = (calculateFinalAssetValue(Float.parseFloat(currency_value),Commission_CAD))+"";
+
+                commission_value = currency_value_before_commission - Float.parseFloat(currency_value);
             }
             else
             {
@@ -75,13 +92,18 @@ public class ExchangeOrders_Service
                 float ValueUserHave=Float.parseFloat(currency_value);
                 ValueWhenSell = (ValueCurrencyWhenSell * ValueUserHave)+"";
 
+
+                currency_value_before_commission = Float.parseFloat(currency_value);
+                currency_value = (calculateFinalAssetValue(Float.parseFloat(currency_value),Commission_IRR))+"";
+
+                commission_value = currency_value_before_commission - Float.parseFloat(currency_value);
             }
 
             exchange_orders_tbl NOrder = new exchange_orders_tbl("Sell", currency_type, Float.parseFloat(currency_value),
-                    "Pending", DateTime.GetCurrentDateTime(), DateTime.GetCurrentDateTime(), UserData,account,ValueWhenSell,false);
+                    "Pending", DateTime.GetCurrentDateTime(), DateTime.GetCurrentDateTime(), UserData,account,ValueWhenSell,false,commission_value);
 
             exchange_orders_backups_tbl BackupOrder = new exchange_orders_backups_tbl("Sell", currency_type, Float.parseFloat(currency_value),
-                    "Pending", DateTime.GetCurrentDateTime(), DateTime.GetCurrentDateTime(), UserData,account,ValueWhenSell,false);
+                    "Pending", DateTime.GetCurrentDateTime(), DateTime.GetCurrentDateTime(), UserData,account,ValueWhenSell,false,commission_value);
 
 
             //Get Add new Order
@@ -128,7 +150,6 @@ public class ExchangeOrders_Service
     }
 
 
-
     public boolean GetCancelOrderFromAdmin(HttpServletRequest request,String OrderId)
     {
         try
@@ -157,7 +178,6 @@ public class ExchangeOrders_Service
     }
 
 
-
     public boolean GetCancelOrderOverFromAdmin(HttpServletRequest request,String OrderId)
     {
         try
@@ -184,7 +204,7 @@ public class ExchangeOrders_Service
                         Order.getTotal_value(),
                         "Done",
                         "OFFLINE",
-                        Order.getUser_id(),
+                        Order.getSeller_user_id(),
                         Order,
                         UserData
                 );
@@ -199,7 +219,6 @@ public class ExchangeOrders_Service
         }
         return false;
     }
-
 
 
     public boolean GetTackOrder(HttpServletRequest request,long OrderId,long BankAccountId,String Value)
@@ -223,8 +242,8 @@ public class ExchangeOrders_Service
         }
 
         //Get Check value
-        System.out.println("Have value : "+Float.parseFloat(Order.getTotal_value()+""));
-        System.out.println("Send value : "+Float.parseFloat(Value));
+//        System.out.println("Have value : "+Float.parseFloat(Order.getTotal_value()+""));
+//        System.out.println("Send value : "+Float.parseFloat(Value));
         if(Float.parseFloat(Order.getTotal_value()+"") < Float.parseFloat(Value))
         {
 //            System.out.println("3");
@@ -260,10 +279,10 @@ public class ExchangeOrders_Service
         }
 //        System.out.println("7");
         Order.setValue_when_sell(ValueWhenSell);
-        Order.setSeller_user_id(UserData);
+        Order.setUser_id(UserData);
         Order.setPayment_status("Matched");
         Order.setEdit_datetime(DateTime.GetCurrentDateTime());
-        Order.setSeller_account_id(ExchangeAccountRepo.GetExchangeAccountById(BankAccountId));
+        Order.setAccount_id(ExchangeAccountRepo.GetExchangeAccountById(BankAccountId));
         ExchangeOrderRepo.UpdateOrder(Order);
 //        System.out.println("8");
         /******************************************************************/
@@ -292,10 +311,12 @@ public class ExchangeOrders_Service
             }
 //        System.out.println("12");
             Order.setValue_when_sell(ValueWhenSell);
-            Order.setSeller_user_id(null);
+            Order.setUser_id(null);
             Order.setPayment_status("Pending");
             Order.setSubmit_datetime(DateTime.GetCurrentDateTime());
             Order.setEdit_datetime(DateTime.GetCurrentDateTime());
+            Order.setSeller_account_id(null);
+            Order.setComission(0);
             ExchangeOrderRepo.AddNewOrder(Order);
 //        System.out.println("13");
         }
@@ -309,6 +330,67 @@ public class ExchangeOrders_Service
     public List<exchange_orders_tbl> GetSearch(String order_id)
     {
         return ExchangeOrderRepo.GetSearch(order_id);
+    }
+
+
+    public boolean ChangeCommissionValue(HttpServletRequest request,long OrderId,float NCommision)
+    {
+        //Get Order
+        exchange_orders_tbl Order=ExchangeOrderRepo.GetOrder(OrderId);
+
+        //Get User
+        users_tbl ChangerUserId = AdminAuthCheckMiddleware.user_data;
+
+        //Get set last user changer
+        Order.setLast_user_changer(ChangerUserId);
+
+        //Get calculate ncommision
+        float sell = Order.getTotal_value();
+        float old_commision_value = Order.getComission();
+        NCommision = (sell+old_commision_value)-NCommision;
+        Order.setComission(NCommision);
+
+        ExchangeOrderRepo.UpdateOrder(Order);
+
+        return true;
+    }
+
+
+    private void FillComissions()
+    {
+        JSONObject jsonObject=new JSONObject(Setting.GetSetting().getParametrs());
+
+        float commission_cad = 0;
+        float commission_irr = 0;
+        try
+        {
+            commission_cad = Float.parseFloat(jsonObject.get("commission_cad").toString());
+            commission_irr = Float.parseFloat(jsonObject.get("commission_irr").toString());
+        }
+        catch (Exception e)
+        {
+            System.out.println("E : "+e.getMessage());
+        }
+
+        Commission_CAD=commission_cad;
+        Commission_IRR=commission_irr;
+    }
+
+
+
+    public static float calculateFinalAssetValue(float assetValue, float commission)
+    {
+        float finalValue;
+
+        if (commission > 100) {
+            // If commission is greater than 100, subtract it as a fixed amount
+            finalValue = assetValue - commission;
+        } else {
+            // If commission is 100 or less, treat it as a percentage and subtract
+            finalValue = assetValue - (assetValue * commission / 100);
+        }
+
+        return finalValue;
     }
 
 

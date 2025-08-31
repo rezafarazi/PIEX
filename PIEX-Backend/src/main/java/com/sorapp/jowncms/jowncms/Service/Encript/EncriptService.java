@@ -1,5 +1,6 @@
 package com.sorapp.jowncms.jowncms.Service.Encript;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 import javax.crypto.Cipher;
@@ -16,6 +17,9 @@ public class EncriptService
 
     private static SecretKeySpec secretKey;
     private static byte[] key;
+
+    @Value("${KKYK}")
+    String EncKey;
 
     public static void setKey(final String myKey)
     {
@@ -38,7 +42,7 @@ public class EncriptService
     {
         try
         {
-            setKey("8085");
+            setKey(EncKey);
             Cipher cipher = Cipher.getInstance("AES/ECB/PKCS5Padding");
             cipher.init(Cipher.ENCRYPT_MODE, secretKey);
             return Base64.getEncoder()
@@ -57,7 +61,7 @@ public class EncriptService
     {
         try
         {
-            setKey("8085");
+            setKey(EncKey);
             Cipher cipher = Cipher.getInstance("AES/ECB/PKCS5PADDING");
             cipher.init(Cipher.DECRYPT_MODE, secretKey);
             return new String(cipher.doFinal(Base64.getDecoder()

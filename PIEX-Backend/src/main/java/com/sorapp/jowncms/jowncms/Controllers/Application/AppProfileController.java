@@ -179,7 +179,8 @@ public class AppProfileController
             );
 
 //            response.addCookie(new Cookie("profile_image", profile_image.getFile_hash()));
-            Cookie cookie = new Cookie("profile_image", resizedFileProfileImage.getFile_hash());
+            Cookie cookie = new Cookie("profile_image", profile_image.getFile_hash());
+
             cookie.setPath("/");
             cookie.setMaxAge(7 * 24 * 60 * 60);
             cookie.setHttpOnly(true);

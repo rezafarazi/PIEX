@@ -37,11 +37,11 @@ public class exchange_orders_backups_tbl
     boolean transaction_status;
 
     @ManyToOne
+    @Nullable
     @JoinColumn(name = "user_id")
     users_tbl user_id;
 
     @ManyToOne
-    @Nullable
     @JoinColumn(name = "seller_user_id")
     users_tbl seller_user_id;
 
@@ -61,7 +61,7 @@ public class exchange_orders_backups_tbl
         this.account_id = account_id;
     }
 
-    public exchange_orders_backups_tbl(String opration, String currency_type, float total_value, String payment_status, String submit_datetime, String edit_datetime, users_tbl user_id, exchange_account_tbl account_id, String value_when_sell, boolean transaction_status) {
+    public exchange_orders_backups_tbl(String opration, String currency_type, float total_value, String payment_status, String submit_datetime, String edit_datetime, users_tbl user_id, exchange_account_tbl account_id, String value_when_sell, boolean transaction_status,float comission) {
         this.opration = opration;
         this.currency_type = currency_type;
         this.total_value = total_value;
@@ -72,6 +72,7 @@ public class exchange_orders_backups_tbl
         this.account_id = account_id;
         this.value_when_sell=value_when_sell;
         this.transaction_status=transaction_status;
+        this.comission=comission;
     }
 
     public exchange_orders_backups_tbl(){

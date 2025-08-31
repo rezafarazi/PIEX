@@ -42,9 +42,6 @@ public class AdminExchangeOrdersController
     @RequestMapping(value = "/Panel/ExchangeOrders",method = RequestMethod.POST)
     public ModelAndView ExchangeOrdersResult(@RequestParam String search)
     {
-        System.out.println("salam");
-        System.out.println(search);
-
         ModelAndView result=new ModelAndView();
 
         result.setViewName("Admin/exchangeorderresult");
@@ -67,6 +64,38 @@ public class AdminExchangeOrdersController
 
         return result;
     }
+
+
+
+    @GetMapping("/Panel/ExchangeOrders/Comission/{id}")
+    public ModelAndView ExchangeOrderComission(@PathVariable String id)
+    {
+        ModelAndView result=new ModelAndView();
+
+        result.setViewName("Admin/exchangeordercomission");
+        result.addObject("user_data", AdminAuthCheckMiddleware.user_data);
+        result.addObject("order", ExchangeOrderRepo.GetOrder(Long.parseLong(id)));
+        result.addObject("order_id", id);
+
+        return result;
+    }
+
+
+    @PostMapping("/Panel/ExchangeOrders/ChangeCommision")
+    public String ComissionChnage(HttpServletRequest request,@RequestParam String order_id,@RequestParam String comission)
+    {
+        boolean result = ExchangeOrderService.ChangeCommissionValue(request,Long.parseLong(order_id),Float.parseFloat(comission));
+
+        if(result)
+        {
+            return "/Admin/Panel/ExchangeOrders/Comission/"+order_id+"?message=Commission Change is Successful.";
+        }
+        else
+        {
+            return "/Admin/Panel/ExchangeOrders/Comission/"+order_id+"?message=You can`t Order Commission.";
+        }
+    }
+
 
 
     @GetMapping("/Panel/ExchangeOrders/CancelByAdmin/{order_id}")

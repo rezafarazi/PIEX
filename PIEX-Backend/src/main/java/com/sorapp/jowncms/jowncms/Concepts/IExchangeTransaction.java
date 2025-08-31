@@ -15,6 +15,8 @@ public interface IExchangeTransaction
 
     public List<exchange_transactions_tbl> GetTransactionsFromUserSide(int user_id);
 
+    public List<exchange_transactions_tbl> GetTransactions4LatestFromUserSide(int user_id);
+
     public List<exchange_transactions_tbl> GetTransactionsFromAdminSide(int admin_id);
 
 }

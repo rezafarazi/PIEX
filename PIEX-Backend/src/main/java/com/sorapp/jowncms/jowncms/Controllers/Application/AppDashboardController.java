@@ -2,7 +2,9 @@ package com.sorapp.jowncms.jowncms.Controllers.Application;
 
 import com.sorapp.jowncms.jowncms.Concepts.ICurrencies;
 import com.sorapp.jowncms.jowncms.Middleware.UserAuthCheckMiddleware;
+import com.sorapp.jowncms.jowncms.Repository.ExchangeOrders_Repo;
 import com.sorapp.jowncms.jowncms.Service.ExchangeCurrencyHistory.ExchangeCurrencyHistory_Service;
+import com.sorapp.jowncms.jowncms.Service.ExchangeTransaction.ExchangeTransaction_Service;
 import com.sorapp.jowncms.jowncms.Service.KYC.KYC_Service;
 import com.sorapp.jowncms.jowncms.Service.Notification.Notification_Service;
 import lombok.RequiredArgsConstructor;
@@ -31,6 +33,12 @@ public class AppDashboardController
     @Autowired
     KYC_Service KYCService;
 
+    @Autowired
+    ExchangeOrders_Repo ExchangeOrderRepo;
+
+    @Autowired
+    ExchangeTransaction_Service ExchangeTransactionService;
+
 
     @GetMapping("/Dashboard")
     public ModelAndView Dashboard(HttpServletRequest request)
@@ -47,6 +55,15 @@ public class AppDashboardController
         //Get Currency to CurrencyConcept
         ICurrencies CurrencyData=new ICurrencies(ExchangeCurrencyHistoryService.GetLatestCurrencyData().getCurrency().toString());
         result.addObject("CurrencyExchangeSell", CurrencyData);
+
+
+        //Get Latest 4 Orders
+        result.addObject("Orders", ExchangeOrderRepo.Get4LatestUserOrders(UserAuthCheckMiddleware.getAuthenticatedUser(request).getId()));
+
+
+        //Get Latest 4 Transactions
+        result.addObject("Transactions", ExchangeTransactionService.GetTransactions4LatestFromUserSide(UserAuthCheckMiddleware.getAuthenticatedUser(request).getId()));
+
 
         //Get KYC Data
         String KYC_Status = KYCService.GetKYCByUserId(UserAuthCheckMiddleware.getAuthenticatedUser(request).getId()).getStatus();

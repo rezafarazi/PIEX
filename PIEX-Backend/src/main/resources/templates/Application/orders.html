@@ -40,8 +40,8 @@
                                         <div th:case='${Order.getPayment_status().equals("CancelFromAdmin")}' class="badge badge-outline-danger">Cancel From Adminside</div>
                                     </td>
                                     <td>
-                                        <img th:src="@{/Files/}+${Order.getUser_id().getProfile_image_id().getFile_hash()}" alt="image">
-                                        <span th:text="${Order.getUser_id().getName()}+' '+${Order.getUser_id().getFamily()}" class="ps-2"/>
+                                        <img th:src="@{/Files/}+${Order.getSeller_user_id().getProfile_image_id().getFile_hash()}" alt="image">
+                                        <span th:text="${Order.getSeller_user_id().getName()}+' '+${Order.getSeller_user_id().getFamily()}" class="ps-2"/>
                                     </td>
                                     <td>
                                         <div class="dropdown">

@@ -58,7 +58,7 @@ public class ExchangeOrders_Repo implements IExchangeOrder
     {
         try(Session session=sessionFactory.openSession())
         {
-            return session.createQuery("FROM exchange_orders_tbl Order WHERE Order.payment_status LIKE 'Pending' AND Order.user_id.id!=:user_id").setParameter("user_id",user_id).list();
+            return session.createQuery("FROM exchange_orders_tbl Order WHERE Order.payment_status LIKE 'Pending' AND Order.seller_user_id.id!=:user_id").setParameter("user_id",user_id).list();
         }
     }
 
@@ -71,10 +71,22 @@ public class ExchangeOrders_Repo implements IExchangeOrder
     }
 
     @Override
+    public List<exchange_orders_tbl> Get4LatestUserOrders(int user_id)
+    {
+        try(Session session=sessionFactory.openSession())
+        {
+            return session.createQuery("FROM exchange_orders_tbl Order WHERE Order.user_id.id=:user_id ORDER BY Order.id desc ")
+                    .setMaxResults(4)
+                    .setParameter("user_id",user_id)
+                    .list();
+        }
+    }
+
+    @Override
     public List<exchange_orders_tbl> GetSearch(String search) {
         try(Session session=sessionFactory.openSession())
         {
-            return session.createQuery("FROM exchange_orders_tbl Order WHERE Order.user_id.username LIKE :order_id").setParameter("order_id","%"+search+"%").list();
+            return session.createQuery("FROM exchange_orders_tbl Order WHERE Order.user_id.username LIKE :order_id OR Order.seller_user_id.username LIKE :order_id").setParameter("order_id","%"+search+"%").list();
         }
     }
 

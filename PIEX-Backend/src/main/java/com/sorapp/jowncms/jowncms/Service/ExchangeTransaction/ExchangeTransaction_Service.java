@@ -55,6 +55,17 @@ public class ExchangeTransaction_Service implements IExchangeTransaction
     }
 
     @Override
+    public List<exchange_transactions_tbl> GetTransactions4LatestFromUserSide(int user_id) {
+        try(Session session=sessionFactory.openSession())
+        {
+            return session.createQuery("FROM exchange_transactions_tbl EXCHANGE WHERE EXCHANGE.user_id.id=:id")
+                    .setMaxResults(4)
+                    .setParameter("id",user_id)
+                    .list();
+        }
+    }
+
+    @Override
     public List<exchange_transactions_tbl> GetTransactionsFromAdminSide(int admin_id) {
         try(Session session=sessionFactory.openSession())
         {

@@ -18,6 +18,8 @@ public interface IExchangeOrder
 
     public List<exchange_orders_tbl> GetUserOrders(int user_id);
 
+    public List<exchange_orders_tbl> Get4LatestUserOrders(int user_id);
+
     public List<exchange_orders_tbl> GetSearch(String order_id);
 
     public exchange_orders_tbl GetOrder(long order_id);

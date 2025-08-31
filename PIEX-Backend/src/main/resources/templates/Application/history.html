@@ -42,8 +42,8 @@
                                     </td>
                                     <td th:text="${Order.getComission()}"/>
                                     <td>
-                                        <img th:title="${Order.getUser_id().getName()}+' '+${Order.getUser_id().getFamily()}" th:src="@{/Files/}+${Order.getUser_id().getProfile_image_id().getFile_hash()}" alt="image">
                                         <img th:if="${Order.getSeller_user_id()!=null}" th:title="${Order.getSeller_user_id().getName()}+' '+${Order.getSeller_user_id().getFamily()}" th:src="@{/Files/}+${Order.getSeller_user_id().getProfile_image_id().getFile_hash()}" alt="image">
+                                        <img th:if="${Order.getUser_id()!=null}" th:title="${Order.getUser_id().getName()}+' '+${Order.getUser_id().getFamily()}" th:src="@{/Files/}+${Order.getUser_id().getProfile_image_id().getFile_hash()}" alt="image">
                                     </td>
                                     <td>
                                         <div class="dropdown">

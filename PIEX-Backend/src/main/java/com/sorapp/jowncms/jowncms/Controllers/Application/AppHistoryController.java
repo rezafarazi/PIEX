@@ -88,8 +88,8 @@ public class AppHistoryController
 
             Map<String, Object> variables = new HashMap<>();
             variables.put("orderId", order_id);
-            variables.put("name", Order.getUser_id().getName());
-            variables.put("family", Order.getUser_id().getFamily());
+            variables.put("name", Order.getSeller_user_id().getName());
+            variables.put("family", Order.getSeller_user_id().getFamily());
             variables.put("value", Order.getTotal_value());
             variables.put("currencyType", Order.getCurrency_type());
             variables.put("dateTime", Order.getEdit_datetime());
@@ -100,10 +100,10 @@ public class AppHistoryController
 
             byte[] pdfBytes = null;
 
-            if(Order.getSeller_user_id()!=null)
+            if(Order.getUser_id()!=null)
             {
-                variables.put("sell_name", Order.getSeller_user_id().getName());
-                variables.put("sell_family",Order.getSeller_user_id().getFamily());
+                variables.put("sell_name", Order.getUser_id().getName());
+                variables.put("sell_family",Order.getUser_id().getFamily());
                 pdfBytes = pdfService.generatePdfFromHtmlTemplate("PDF/orderd", variables);
             }
             else

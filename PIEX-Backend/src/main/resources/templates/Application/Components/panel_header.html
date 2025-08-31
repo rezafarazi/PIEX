@@ -146,7 +146,11 @@
                             <h6 class="p-3 mb-0">Notifications</h6>
                             <div class="dropdown-divider"></div>
 
-                            <a th:each="notification :${user_notifications}" th:href="${notification.getLink()}" target="_blank" class="dropdown-item preview-item">
+                            <a th:each="notification,stat :${user_notifications}"
+                               th:if="${stat.count <= 3}"
+                               href="/User/Panel/Notifications"
+                               target="_blank" class="dropdown-item preview-item">
+
                                 <div th:if="${notification.isSeen()}" class="preview-thumbnail">
                                     <div class="preview-icon bg-dark rounded-circle">
                                         <i class="mdi mdi-calendar text-success"></i>

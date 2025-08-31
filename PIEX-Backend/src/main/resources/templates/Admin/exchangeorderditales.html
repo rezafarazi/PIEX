@@ -80,14 +80,14 @@
             <div class="col-md-6">
               <div class="form-group">
                 <label>Seller name : </label>
-                <label th:text="${order.getUser_id().getName()}+' '+${order.getUser_id().getFamily()}"/>
+                <label th:text="${order.getSeller_user_id().getName()}+' '+${order.getSeller_user_id().getFamily()}"/>
               </div>
             </div>
 
             <div class="col-md-6">
               <div class="form-group">
                 <label>Buyer name : </label>
-                <label th:text="${order.getSeller_user_id().getName()}+' '+${order.getSeller_user_id().getFamily()}"/>
+                <label th:text="${order.getUser_id().getName()}+' '+${order.getUser_id().getFamily()}"/>
               </div>
             </div>
           </div>
@@ -98,14 +98,14 @@
             <div class="col-md-6">
               <div class="form-group">
                 <label>Seller Account Number : </label>
-                <label th:text="${order.getAccount_id().getAccount_number()}"/>
+                <label th:text="${order.getSeller_account_id().getAccount_number()}"/>
               </div>
             </div>
 
             <div class="col-md-6">
               <div class="form-group">
                 <label>Buyer Account Number : </label>
-                <label th:text="${order.getSeller_account_id().getAccount_number()}"/>
+                <label th:text="${order.getAccount_id().getAccount_number()}"/>
               </div>
             </div>
           </div>
@@ -115,14 +115,14 @@
             <div class="col-md-6">
               <div class="form-group">
                 <label>Seller Phone Number : </label>
-                <label th:text="${order.getUser_id().getPhone()}"/>
+                <label th:text="${order.getSeller_user_id().getPhone()}"/>
               </div>
             </div>
 
             <div class="col-md-6">
               <div class="form-group">
                 <label>Buyer Phone Number : </label>
-                <label th:text="${order.getSeller_user_id().getPhone()}"/>
+                <label th:text="${order.getUser_id().getPhone()}"/>
               </div>
             </div>
           </div>
@@ -132,14 +132,14 @@
             <div class="col-md-6">
               <div class="form-group">
                 <label>Seller Account Clear Code : </label>
-                <label th:text="${order.getAccount_id().getAccount_clear_code()}"/>
+                <label th:text="${order.getSeller_user_id().getAccount_clear_code()}"/>
               </div>
             </div>
 
             <div class="col-md-6">
               <div class="form-group">
                 <label>Buyer Account Clear Code : </label>
-                <label th:text="${order.getSeller_account_id().getAccount_clear_code()}"/>
+                <label th:text="${order.getUser_id().getAccount_clear_code()}"/>
               </div>
             </div>
           </div>
@@ -149,14 +149,14 @@
             <div class="col-md-6">
               <div class="form-group">
                 <label>Seller Account Location : </label>
-                <label th:text="${order.getAccount_id().getAccount_location()}"/>
+                <label th:text="${order.getSeller_account_id().getAccount_location()}"/>
               </div>
             </div>
 
             <div class="col-md-6">
               <div class="form-group">
                 <label>Buyer Account Location : </label>
-                <label th:text="${order.getSeller_account_id().getAccount_location()}"/>
+                <label th:text="${order.getAccount_id().getAccount_location()}"/>
               </div>
             </div>
           </div>

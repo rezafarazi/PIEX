@@ -86,7 +86,7 @@
                         <div class="card dash_height_order_and_crency">
                             <div class="card-body">
                                 <h4 class="card-title">My Orders</h4>
-                                <div class="table-responsive">
+                                <div th:if="${Orders.size()>0}" class="table-responsive">
                                     <table class="table">
                                         <thead>
                                         <tr>
@@ -98,56 +98,32 @@
                                         </tr>
                                         </thead>
                                         <tbody>
-                                        <tr>
-                                            <td>
-                                                <img th:src="@{/Assets/Application/images/faces/face1.jpg}" alt="image" />
-                                                <span class="ps-2">Ali Babakhani</span>
-                                            </td>
-                                            <td> 02312 </td>
-                                            <td> CAD &lt;-&gt; IRR</td>
-                                            <td> 04 Dec 2019 </td>
-                                            <td>
-                                                <div class="badge badge-outline-success">Approved</div>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td>
-                                                <img th:src="@{/Assets/Application/images/faces/face2.jpg}" alt="image" />
-                                                <span class="ps-2">Estella Bryan</span>
-                                            </td>
-                                            <td> 02312 </td>
-                                            <td> IRR &lt;-&gt; CAD </td>
-                                            <td> 04 Dec 2019 </td>
-                                            <td>
-                                                <div class="badge badge-outline-warning">Pending</div>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td>
-                                                <img th:src="@{/Assets/Application/images/faces/face2.jpg}" alt="image" />
-                                                <span class="ps-2">Estella Bryan</span>
-                                            </td>
-                                            <td> 02312 </td>
-                                            <td> IRR &lt;-&gt; CAD </td>
-                                            <td> 04 Dec 2019 </td>
-                                            <td>
-                                                <div class="badge badge-outline-warning">Pending</div>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td>
-                                                <img th:src="@{/Assets/Application/images/faces/face5.jpg}" alt="image" />
-                                                <span class="ps-2">Lucy Abbott</span>
-                                            </td>
-                                            <td> 02312 </td>
-                                            <td> CAD &lt;-&gt; IRR</td>
-                                            <td> 04 Dec 2019 </td>
-                                            <td>
-                                                <div class="badge badge-outline-danger">Rejected</div>
-                                            </td>
-                                        </tr>
+                                            <tr th:each="Order:${Orders}">
+                                                <td>
+                                                    <img th:title="${Order.getSeller_user_id().getName()}+' '+${Order.getSeller_user_id().getFamily()}" th:src="@{/File/}+${Order.getSeller_user_id().getProfile_image_id().getFile_hash()}" alt="image" />
+                                                </td>
+                                                <td th:text="${Order.getId()}"/>
+                                                <td th:text="${Order.getCurrency_type()}"/>
+                                                <td th:text="${Order.getSubmit_datetime()}"/>
+                                                <td th:switch="true">
+                                                    <div th:case='${Order.getPayment_status().equals("Pending")}' class="badge badge-outline-warning">Pending</div>
+                                                    <div th:case='${Order.getPayment_status().equals("Matched")}' class="badge badge-outline-success">Matched</div>
+                                                    <div th:case='${Order.getPayment_status().equals("Over")}' class="badge badge-outline-success">Done</div>
+                                                    <div th:case='${Order.getPayment_status().equals("Cancel")}' class="badge badge-outline-danger">Cancel</div>
+                                                    <div th:case='${Order.getPayment_status().equals("CancelFromAdmin")}' class="badge badge-outline-danger">Cancel From Adminside</div>
+                                                </td>
+                                            </tr>
                                         </tbody>
                                     </table>
+                                </div>
+                                <div th:unless="${Orders.size()>0}">
+                                    <div style="display: flex;justify-content:center;align-items: center;height: 300px;">
+                                        <div style="width: 320px;">
+                                            <img style="display: block;width: 140px;margin: 10px auto;" th:src="@{/Assets/Admin/images/icons/empty.png}"/>
+                                            <p style="margin: 0px auto;text-align: center;font-size: 15px;">Empty yet</p>
+                                            <p style="margin: 15px auto;text-align: center;font-size: 12px;">You don't have any Order at this time. When we have important information to share with you, it will appear here.</p>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -157,7 +133,7 @@
                         <div class="card dash_height_order_and_crency">
                             <div class="card-body">
                                 <h4 class="card-title">Transactions Status</h4>
-                                <div class="table-responsive">
+                                <div th:if="${Transactions.size()>0}" class="table-responsive">
                                     <table class="table">
                                         <thead>
                                         <tr>
@@ -168,40 +144,27 @@
                                         </tr>
                                         </thead>
                                         <tbody>
-                                        <tr>
-                                            <td> 02312 </td>
-                                            <td> $14,500 </td>
-                                            <td> 2025-Sep-03 </td>
-                                            <td>
-                                                <div class="badge badge-outline-success">Approved</div>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td> 02312 </td>
-                                            <td> $14,500 </td>
-                                            <td> 2025-Sep-03 </td>
-                                            <td>
-                                                <div class="badge badge-outline-success">Approved</div>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td> 02312 </td>
-                                            <td> $14,500 </td>
-                                            <td> 2025-Sep-03 </td>
-                                            <td>
-                                                <div class="badge badge-outline-success">Approved</div>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td> 02312 </td>
-                                            <td> $14,500 </td>
-                                            <td> 2025-Sep-03 </td>
-                                            <td>
-                                                <div class="badge badge-outline-success">Approved</div>
-                                            </td>
-                                        </tr>
+                                            <tr th:each="Exchange:${Transactions}">
+                                                <td th:text="${Exchange.getId()}"/>
+                                                <td th:text="${Exchange.getTotal_value()}"/>
+                                                <td th:text="${Exchange.getDatetime()}"/>
+                                                <td th:switch="true">
+                                                    <div th:case='${Exchange.getStatus().equals("1")}' class="badge badge-outline-success">Approved</div>
+                                                    <div th:case='${Exchange.getStatus().equals("0")}' class="badge badge-outline-warning">Pending</div>
+                                                    <div th:case='${Exchange.getStatus().equals("2")}' class="badge badge-outline-danger">Reject</div>
+                                                </td>
+                                            </tr>
                                         </tbody>
                                     </table>
+                                </div>
+                                <div th:unless="${Transactions.size()>0}">
+                                    <div style="display: flex;justify-content:center;align-items: center;height: 300px;">
+                                        <div style="width: 320px;">
+                                            <img style="display: block;width: 140px;margin: 10px auto;" th:src="@{/Assets/Admin/images/icons/empty.png}"/>
+                                            <p style="margin: 0px auto;text-align: center;font-size: 15px;">Empty yet</p>
+                                            <p style="margin: 15px auto;text-align: center;font-size: 12px;">You don't have any notifications at this time. When we have important information to share with you, it will appear here.</p>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                         </div>
