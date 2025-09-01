@@ -79,11 +79,10 @@ public class ExchangeOrders_Service
                 float ValueUserHave=Float.parseFloat(currency_value);
                 ValueWhenSell = (ValueCurrencyWhenSell * ValueUserHave)+"";
 
-
                 currency_value_before_commission = Float.parseFloat(currency_value);
-                currency_value = (calculateFinalAssetValue(Float.parseFloat(currency_value),Commission_CAD))+"";
-
-                commission_value = currency_value_before_commission - Float.parseFloat(currency_value);
+                currency_value = (calculateFinalAssetValue(Float.parseFloat(currency_value),Commission_CAD,true))+"";
+                commission_value = Float.parseFloat(currency_value) - currency_value_before_commission ;
+                currency_value=currency_value_before_commission+"";
             }
             else
             {
@@ -92,11 +91,10 @@ public class ExchangeOrders_Service
                 float ValueUserHave=Float.parseFloat(currency_value);
                 ValueWhenSell = (ValueCurrencyWhenSell * ValueUserHave)+"";
 
-
                 currency_value_before_commission = Float.parseFloat(currency_value);
-                currency_value = (calculateFinalAssetValue(Float.parseFloat(currency_value),Commission_IRR))+"";
-
-                commission_value = currency_value_before_commission - Float.parseFloat(currency_value);
+                currency_value = (calculateFinalAssetValue(Float.parseFloat(currency_value),Commission_IRR,true))+"";
+                commission_value = Float.parseFloat(currency_value) - currency_value_before_commission;
+                currency_value=currency_value_before_commission+"";
             }
 
             exchange_orders_tbl NOrder = new exchange_orders_tbl("Sell", currency_type, Float.parseFloat(currency_value),
@@ -387,16 +385,28 @@ public class ExchangeOrders_Service
 
 
 
-    public static float calculateFinalAssetValue(float assetValue, float commission)
+    public static float calculateFinalAssetValue(float assetValue, float commission,boolean rev)
     {
         float finalValue;
 
-        if (commission > 100) {
-            // If commission is greater than 100, subtract it as a fixed amount
-            finalValue = assetValue - commission;
-        } else {
-            // If commission is 100 or less, treat it as a percentage and subtract
-            finalValue = assetValue - (assetValue * commission / 100);
+        if(rev)
+        {
+            if (commission > 100) {
+                // If commission is greater than 100, subtract it as a fixed amount
+                finalValue = assetValue + commission;
+            } else {
+                // If commission is 100 or less, treat it as a percentage and subtract
+                finalValue = assetValue + (assetValue * commission / 100);
+            }
+        }
+        else {
+            if (commission > 100) {
+                // If commission is greater than 100, subtract it as a fixed amount
+                finalValue = assetValue - commission;
+            } else {
+                // If commission is 100 or less, treat it as a percentage and subtract
+                finalValue = assetValue - (assetValue * commission / 100);
+            }
         }
 
         return finalValue;

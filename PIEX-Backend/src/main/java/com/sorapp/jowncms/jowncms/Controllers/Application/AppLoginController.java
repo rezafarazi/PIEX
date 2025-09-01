@@ -60,7 +60,7 @@ public class AppLoginController
     }
 
     @PostMapping("/Login")
-    public ModelAndView Login(String username, String password, HttpServletResponse responsee, HttpServletRequest request)
+    public ModelAndView Login(@RequestParam(required = false) String rememberme,String username, String password, HttpServletResponse responsee, HttpServletRequest request)
     {
         ModelAndView response=new ModelAndView();
         if(CheckLogin(request))
@@ -98,12 +98,25 @@ public class AppLoginController
 //                            responsee.addCookie(new Cookie("auth", Berar_Token));
 //                            responsee.addCookie(new Cookie("profile_image", user_data.getProfile_image_id().getFile_hash()));
                             //            response.addCookie(new Cookie("auth", Berar_Token));
-                            Cookie authcookie = new Cookie("auth", Berar_Token);
-                            authcookie.setPath("/");
-                            authcookie.setMaxAge(7 * 24 * 60 * 60);
-                            authcookie.setHttpOnly(true);
-                            authcookie.setSecure(true);
-                            responsee.addCookie(authcookie);
+
+                            if(rememberme != null && rememberme.equals("on"))
+                            {
+                                Cookie authcookie = new Cookie("auth", Berar_Token);
+                                authcookie.setPath("/");
+                                authcookie.setMaxAge(7 * 24 * 60 * 60);
+                                authcookie.setHttpOnly(true);
+                                authcookie.setSecure(true);
+                                responsee.addCookie(authcookie);
+                            }
+                            else
+                            {
+                                Cookie authcookie = new Cookie("auth", Berar_Token);
+                                authcookie.setPath("/");
+                                authcookie.setMaxAge(60 * 60);
+                                authcookie.setHttpOnly(true);
+                                authcookie.setSecure(true);
+                                responsee.addCookie(authcookie);
+                            }
 
 //            response.addCookie(new Cookie("profile_image", user_data.getProfile_image_id().getFile_hash()));
                             Cookie prpfilecookie = new Cookie("profile_image", user_data.getProfile_image_id().getFile_hash());

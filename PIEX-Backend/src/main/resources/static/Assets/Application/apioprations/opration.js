@@ -72,7 +72,7 @@ async function GetOpenNewOrderDialog(e)
     var CommissionsApi=await GetReadAllCommissions(this);
     var CommissionsData = JSON.parse(CommissionsApi.data);
     var NewOrderDialogCommissionTopText = window.document.getElementById("NewOrderDialogCommissionTopText");
-    //NewOrderDialogCommissionTopText.innerText="The commission is  "+CommissionsData.commission_cad+"CAD or "+CommissionsData.commission_irr+"IRR per order.";
+
     // Format CAD commission
     if (CommissionsData.commission_cad >= 100) {
         cadCommissionText = CommissionsData.commission_cad + " CAD";
@@ -158,22 +158,26 @@ function CalculateCommission(e)
     if (currencyType === "CAD") {
         if (COMMISSION_CAD >= 100) {
             // Fixed amount commission
-            finalAmount = amount - COMMISSION_CAD;
+            //finalAmount = amount - COMMISSION_CAD;
+            finalAmount=COMMISSION_CAD;
             commission = COMMISSION_CAD;
         } else {
             // Percentage commission
             commission = (amount * COMMISSION_CAD) / 100;
-            finalAmount = amount - commission;
+            // finalAmount = amount - commission;
+            finalAmount=commission;
         }
     } else if (currencyType === "IRR") {
         if (COMMISSION_IRR >= 100) {
             // Fixed amount commission
             finalAmount = amount - COMMISSION_IRR;
             commission = COMMISSION_IRR;
+            finalAmount=COMMISSION_IRR;
         } else {
             // Percentage commission
             commission = (amount * COMMISSION_IRR) / 100;
-            finalAmount = amount - commission;
+            // finalAmount = amount - commission;
+            finalAmount=commission;
         }
     } else {
         alert("Invalid currency type selected");
@@ -191,16 +195,14 @@ function CalculateCommission(e)
     var NewOrderDialogCommissionBottomFinalText = window.document.getElementById("NewOrderDialogCommissionBottomFinalText");
     var NewOrderDialogCommissionBottomFinalTextRep=window.document.getElementById("NewOrderDialogCommissionBottomFinalTextRep");
 
-    NewOrderDialogCommissionBottomFinalText.innerText = "You Can Sell "+finalAmount + " With Commission";
-    NewOrderDialogCommissionBottomFinalTextRep.innerText = "You Can Sell "+finalAmount + " With Commission";
+    NewOrderDialogCommissionBottomFinalText.innerText = "You Your Most Pay "+finalAmount + " Commission";
+    NewOrderDialogCommissionBottomFinalTextRep.innerText = "You Your Most Pay "+finalAmount + " Commission";
 }
 
 function GetOpenCommissionAcceptDialog()
 {
     window.document.getElementById("aj_dialog_new_order").style.display="none";
     window.document.getElementById("accept_commission_dialog").style.display="block";
-
-
 }
 
 async function GetReadAllBankAccounts(e)
