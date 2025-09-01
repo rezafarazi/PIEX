@@ -21,7 +21,7 @@
 
           <form method="post" action="/Admin/Panel/ExchangeOrders/ChangeCommision">
 
-            <input type="hidden" th:value="${order_id}">
+            <input type="hidden" name="order_id" th:value="${order_id}">
 
             <div class="form-group">
               <label for="exampleInputUsername1" th:text="#{label.comission}"/>

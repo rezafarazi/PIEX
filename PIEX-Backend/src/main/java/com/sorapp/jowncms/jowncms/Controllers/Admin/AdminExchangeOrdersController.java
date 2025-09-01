@@ -88,11 +88,11 @@ public class AdminExchangeOrdersController
 
         if(result)
         {
-            return "/Admin/Panel/ExchangeOrders/Comission/"+order_id+"?message=Commission Change is Successful.";
+            return "redirect:/Admin/Panel/ExchangeOrders/Comission/"+order_id+"?message=Commission Change is Successful.";
         }
         else
         {
-            return "/Admin/Panel/ExchangeOrders/Comission/"+order_id+"?message=You can`t Order Commission.";
+            return "redirect:/Admin/Panel/ExchangeOrders/Comission/"+order_id+"?message=You can`t Order Commission.";
         }
     }
 

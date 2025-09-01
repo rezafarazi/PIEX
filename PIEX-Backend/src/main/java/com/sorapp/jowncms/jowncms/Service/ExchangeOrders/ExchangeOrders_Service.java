@@ -347,8 +347,10 @@ public class ExchangeOrders_Service
         //Get calculate ncommision
         float sell = Order.getTotal_value();
         float old_commision_value = Order.getComission();
-        NCommision = (sell+old_commision_value)-NCommision;
+        float NewTotal = (sell+old_commision_value)-NCommision;
+
         Order.setComission(NCommision);
+        Order.setTotal_value(NewTotal);
 
         ExchangeOrderRepo.UpdateOrder(Order);
 

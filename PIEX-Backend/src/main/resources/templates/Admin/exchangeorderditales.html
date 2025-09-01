@@ -132,14 +132,14 @@
             <div class="col-md-6">
               <div class="form-group">
                 <label>Seller Account Clear Code : </label>
-                <label th:text="${order.getSeller_user_id().getAccount_clear_code()}"/>
+                <label th:text="${order.getSeller_account_id().getAccount_clear_code()}"/>
               </div>
             </div>
 
             <div class="col-md-6">
               <div class="form-group">
                 <label>Buyer Account Clear Code : </label>
-                <label th:text="${order.getUser_id().getAccount_clear_code()}"/>
+                <label th:text="${order.getAccount_id().getAccount_clear_code()}"/>
               </div>
             </div>
           </div>
