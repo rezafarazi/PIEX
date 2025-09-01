@@ -83,6 +83,147 @@ public class ExchangeAccount_Repo implements IExchangeAccount
         }
     }
 
+    @Override
+    public Float GetTopBalance(int user_id) {
+        try(Session session=sessionFactory.openSession())
+        {
+            try
+            {
+                exchange_account_tbl result=(exchange_account_tbl) session.createQuery("FROM exchange_account_tbl Account WHERE Account.user_id.id=:user_id ORDER BY Account.account_balance")
+                        .setParameter("user_id", user_id)
+                        .list()
+                        .get(0);
+
+                return result.getAccount_balance();
+            }
+            catch (Exception e)
+            {
+            }
+        }
+
+        return Float.parseFloat("0.0");
+    }
+
+    @Override
+    public Float GetTotalBalanceByUser(int user_id) {
+        try(Session session = sessionFactory.openSession()) {
+            try {
+                Double result = (Double) session.createQuery(
+                                "SELECT SUM(Account.account_balance) FROM exchange_account_tbl Account WHERE Account.user_id.id = :user_id")
+                        .setParameter("user_id", user_id)
+                        .uniqueResult();
+
+                return result != null ? result.floatValue() : 0.0f;
+            }
+            catch (Exception e) {
+                return 0.0f;
+            }
+        }
+    }
+
+    @Override
+    public Float GetTotalBalanceByUserAndCurrency(int user_id, String currency_type) {
+        try(Session session = sessionFactory.openSession()) {
+            try {
+                Double result = (Double) session.createQuery(
+                                "SELECT SUM(Account.account_balance) FROM exchange_account_tbl Account " +
+                                        "WHERE Account.user_id.id = :user_id AND Account.account_currency_type = :currency_type")
+                        .setParameter("user_id", user_id)
+                        .setParameter("currency_type", currency_type)
+                        .uniqueResult();
+
+                return result != null ? result.floatValue() : 0.0f;
+            }
+            catch (Exception e) {
+                return 0.0f;
+            }
+        }
+    }
+
+    @Override
+    public Float GetTotalBalance() {
+        try(Session session = sessionFactory.openSession()) {
+            try {
+                Double result = (Double) session.createQuery(
+                                "SELECT SUM(Account.account_balance) FROM exchange_account_tbl Account")
+                        .uniqueResult();
+
+                return result != null ? result.floatValue() : 0.0f;
+            }
+            catch (Exception e) {
+                return 0.0f;
+            }
+        }
+    }
+
+    @Override
+    public Float GetTotalBalanceByCurrency(String currency_type) {
+        try(Session session = sessionFactory.openSession()) {
+            try {
+                Double result = (Double) session.createQuery(
+                                "SELECT SUM(Account.account_balance) FROM exchange_account_tbl Account " +
+                                        "WHERE Account.account_currency_type = :currency_type")
+                        .setParameter("currency_type", currency_type)
+                        .uniqueResult();
+
+                return result != null ? result.floatValue() : 0.0f;
+            }
+            catch (Exception e) {
+                return 0.0f;
+            }
+        }
+    }
+
+    @Override
+    public List<exchange_account_tbl> GetAccountsWithBalanceGreaterThan(Float min_balance) {
+        try(Session session = sessionFactory.openSession()) {
+            return session.createQuery(
+                            "FROM exchange_account_tbl Account WHERE Account.account_balance > :min_balance",
+                            exchange_account_tbl.class)
+                    .setParameter("min_balance", min_balance)
+                    .list();
+        }
+        catch (Exception e) {
+            return null;
+        }
+    }
+
+    @Override
+    public Long GetAccountCountByUser(int user_id) {
+        try(Session session = sessionFactory.openSession()) {
+            try {
+                Long count = (Long) session.createQuery(
+                                "SELECT COUNT(Account) FROM exchange_account_tbl Account WHERE Account.user_id.id = :user_id")
+                        .setParameter("user_id", user_id)
+                        .uniqueResult();
+
+                return count != null ? count : 0L;
+            }
+            catch (Exception e) {
+                return 0L;
+            }
+        }
+    }
+
+    @Override
+    public float GetTotalBalanceByUserAndCurrencyForDate(long userId, String currencyType, String Month)
+    {
+        try(Session session = sessionFactory.openSession()) {
+            try {
+                Long count = (Long) session.createQuery(
+                                "FROM exchange_account_tbl e WHERE e.user_id.id = :userId AND e.account_currency_type = :currencyType AND e.account_last_edit_datetime <= :date")
+                        .setParameter("userId", userId)
+                        .setParameter("currencyType", currencyType)
+                        .setParameter("date", Month)
+                        .uniqueResult();
+
+                return count != null ? count : 0L;
+            }
+            catch (Exception e) {
+                return 0L;
+            }
+        }
+    }
 
 
 }

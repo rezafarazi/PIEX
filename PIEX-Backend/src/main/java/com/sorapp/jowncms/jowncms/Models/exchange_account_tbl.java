@@ -44,7 +44,7 @@ public class exchange_account_tbl
     String account_last_edit_datetime;
 
     @Column(name = "account_balance")
-    String account_balance;
+    float account_balance;
 
     @ManyToOne
     @JoinColumn(name = "user_id")
@@ -53,7 +53,7 @@ public class exchange_account_tbl
     public exchange_account_tbl() {
     }
 
-    public exchange_account_tbl(long id, String account_title, String account_number, String account_clear_code, String account_location, String account_user_name, String account_status, String account_submit_datetime, String account_currency_type, String account_last_edit_datetime, String account_balance, users_tbl user_id) {
+    public exchange_account_tbl(long id, String account_title, String account_number, String account_clear_code, String account_location, String account_user_name, String account_status, String account_submit_datetime, String account_currency_type, String account_last_edit_datetime, float account_balance, users_tbl user_id) {
         this.id = id;
         this.account_title = account_title;
         this.account_number = account_number;
@@ -68,7 +68,7 @@ public class exchange_account_tbl
         this.user_id = user_id;
     }
 
-    public exchange_account_tbl(String account_title, String account_number, String account_clear_code, String account_location, String account_user_name, String account_status, String account_submit_datetime, String account_currency_type, String account_last_edit_datetime, String account_balance, users_tbl user_id) {
+    public exchange_account_tbl(String account_title, String account_number, String account_clear_code, String account_location, String account_user_name, String account_status, String account_submit_datetime, String account_currency_type, String account_last_edit_datetime, float account_balance, users_tbl user_id) {
         this.account_title = account_title;
         this.account_number = account_number;
         this.account_clear_code = account_clear_code;

@@ -30,9 +30,9 @@ public class ExchnageBankAccountDTO
 
     String account_last_edit_datetime;
 
-    String account_balance;
+    float account_balance;
 
-    public ExchnageBankAccountDTO(long id, String account_title, String account_number, String account_clear_code, String account_location, String account_user_name, String account_status, String account_submit_datetime, String account_currency_type, String account_last_edit_datetime, String account_balance) {
+    public ExchnageBankAccountDTO(long id, String account_title, String account_number, String account_clear_code, String account_location, String account_user_name, String account_status, String account_submit_datetime, String account_currency_type, String account_last_edit_datetime, float account_balance) {
         this.id = id;
         this.account_title = account_title;
         this.account_number = account_number;

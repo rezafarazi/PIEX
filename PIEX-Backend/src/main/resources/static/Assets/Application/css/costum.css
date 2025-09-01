@@ -441,6 +441,13 @@ body::-webkit-scrollbar-thumb {
         width: 75%;
     }
 
+    #accept_commission_dialog
+    {
+        width: 90%;
+        max-height: 90%;
+        overflow-x: scroll;
+    }
+
     #aj_dialog_content,#aj_dialog_new_order,#aj_dialog_new_edit_bank_account,#aj_dialog_take
     {
         width: 90%;

@@ -19,7 +19,9 @@ import org.springframework.web.bind.annotation.RequestParam;
 
 import javax.servlet.http.HttpServletRequest;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 @Component
 public class ExchangeAccount_Service
@@ -51,7 +53,7 @@ public class ExchangeAccount_Service
                             account_title, account_number, account_clear_code,
                             account_location, aacount_user_name, account_status,
                             DateTime.GetCurrentDateTime(), account_currency_type, DateTime.GetCurrentDateTime(),
-                            account_balace, UserData
+                            Float.parseFloat(account_balace), UserData
                     );
 
                     //get add new done
@@ -94,7 +96,7 @@ public class ExchangeAccount_Service
                     NAccount.setAccount_status(account_status);
                     NAccount.setAccount_status(account_status);
                     NAccount.setAccount_currency_type(account_currency_type);
-                    NAccount.setAccount_balance(account_balace);
+                    NAccount.setAccount_balance(Float.parseFloat(account_balace));
                     NAccount.setAccount_last_edit_datetime(DateTime.GetCurrentDateTime());
 
                     //get add new done
@@ -245,4 +247,124 @@ public class ExchangeAccount_Service
     }
 
 
+
+    public String GetTopBalance(HttpServletRequest request)
+    {
+        //Get user data
+        users_tbl UserData=UserAuthCheckMiddleware.getAuthenticatedUser(request);
+
+        //Get result
+        return ExchangeAccount.GetTopBalance(UserData.getId()).toString();
+    }
+
+
+    public Float GetTotalBalanceByUser(HttpServletRequest request)
+    {
+        users_tbl UserData = UserAuthCheckMiddleware.getAuthenticatedUser(request);
+        if(UserData != null) {
+            return ExchangeAccount.GetTotalBalanceByUser(UserData.getId());
+        }
+        return 0.0f;
+    }
+
+    public Float GetTotalBalanceByUserAndCurrency(HttpServletRequest request, String currency_type)
+    {
+        users_tbl UserData = UserAuthCheckMiddleware.getAuthenticatedUser(request);
+        if(UserData != null) {
+            return ExchangeAccount.GetTotalBalanceByUserAndCurrency(UserData.getId(), currency_type);
+        }
+        return 0.0f;
+    }
+
+    public Float GetTotalBalanceByUserId(int user_id)
+    {
+        return ExchangeAccount.GetTotalBalanceByUser(user_id);
+    }
+
+    public Float GetTotalBalanceByUserIdAndCurrency(int user_id, String currency_type)
+    {
+        return ExchangeAccount.GetTotalBalanceByUserAndCurrency(user_id, currency_type);
+    }
+
+    public Float GetAllAccountsBalance()
+    {
+        return ExchangeAccount.GetTotalBalance();
+    }
+
+    public Float GetTotalBalanceByCurrency(String currency_type)
+    {
+        return ExchangeAccount.GetTotalBalanceByCurrency(currency_type);
+    }
+
+    public List<exchange_account_tbl> GetAccountsWithBalanceGreaterThan(Float min_balance)
+    {
+        return ExchangeAccount.GetAccountsWithBalanceGreaterThan(min_balance);
+    }
+
+    public Long GetAccountCountByUser(HttpServletRequest request)
+    {
+        users_tbl UserData = UserAuthCheckMiddleware.getAuthenticatedUser(request);
+        if(UserData != null) {
+            return ExchangeAccount.GetAccountCountByUser(UserData.getId());
+        }
+        return 0L;
+    }
+
+    public Float GetAverageBalanceByUser(HttpServletRequest request)
+    {
+        users_tbl UserData = UserAuthCheckMiddleware.getAuthenticatedUser(request);
+        if(UserData != null) {
+            Float totalBalance = ExchangeAccount.GetTotalBalanceByUser(UserData.getId());
+            Long accountCount = ExchangeAccount.GetAccountCountByUser(UserData.getId());
+
+            if(accountCount > 0) {
+                return totalBalance / accountCount;
+            }
+        }
+        return 0.0f;
+    }
+
+
+    public Float calculateCreditInUse(int userId) {
+        try {
+            // Fetch active or pending transactions for the user
+            List<exchange_account_tbl> transactions = ExchangeAccount.GetUserAccounts(userId);
+            Float creditInUse = 0.0f;
+            for (exchange_account_tbl transaction : transactions) {
+                if (transaction.getAccount_currency_type().equals("CAD")) { // Filter for CAD
+                    creditInUse += transaction.getAccount_balance(); // Assuming getAmount() returns the transaction amount
+                }
+            }
+            return creditInUse;
+        } catch (Exception e) {
+            return 0.0f; // Handle errors gracefully
+        }
+    }
+
+    public Map<String, String> calculateBalanceChange(HttpServletRequest request, String currencyType) {
+        try {
+            users_tbl user = UserAuthCheckMiddleware.getAuthenticatedUser(request);
+            int userId = user.getId();
+
+            Float currentBalance = ExchangeAccount.GetTotalBalanceByUserAndCurrency(userId, currencyType);
+            Float lastMonthBalance = ExchangeAccount.GetTotalBalanceByUserAndCurrencyForDate(userId, currencyType, DateTime.getLastMonthDate());
+
+            Float changePercent = 0.0f;
+            Float sinceLastMonthPercent = 0.0f;
+            if (lastMonthBalance != null && lastMonthBalance != 0) {
+                changePercent = ((currentBalance - lastMonthBalance) / lastMonthBalance) * 100;
+                sinceLastMonthPercent = changePercent; // Adjust logic as needed
+            }
+
+            Map<String, String> result = new HashMap<>();
+            result.put("changePercent", String.format("%.2f", changePercent));
+            result.put("sinceLastMonthPercent", String.format("%.2f", sinceLastMonthPercent));
+            return result;
+        } catch (Exception e) {
+            Map<String, String> result = new HashMap<>();
+            result.put("changePercent", "0.00");
+            result.put("sinceLastMonthPercent", "0.00");
+            return result;
+        }
+    }
 }
