@@ -30,11 +30,11 @@ public class AppBankAccountApiController
                                             @RequestParam String account_title,@RequestParam String account_number,
                                             @RequestParam String account_clear_code,@RequestParam String account_location,
                                             @RequestParam String aacount_user_name,@RequestParam String account_status,
-                                            @RequestParam String account_currency_type,@RequestParam String account_balace)
+                                            @RequestParam String account_currency_type)
     {
 
         //Get add new user
-        boolean result = ExchangeAccountService.AddNewExchangeAccount(request,account_title,account_number,account_clear_code,account_location,aacount_user_name,account_status,account_currency_type,account_balace);
+        boolean result = ExchangeAccountService.AddNewExchangeAccount(request,account_title,account_number,account_clear_code,account_location,aacount_user_name,account_status,account_currency_type,"0");
 
         if(result)
         {

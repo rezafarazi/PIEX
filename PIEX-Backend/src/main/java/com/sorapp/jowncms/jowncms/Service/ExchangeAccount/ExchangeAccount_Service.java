@@ -139,6 +139,28 @@ public class ExchangeAccount_Service
     }
 
 
+    public boolean GetChangeBalance(long id,float balance)
+    {
+        try {
+            //Get create instance
+            exchange_account_tbl NAccount = ExchangeAccount.GetExchangeAccountById(id);
+            NAccount.setAccount_balance(balance);
+            NAccount.setAccount_last_edit_datetime(DateTime.GetCurrentDateTime());
+
+            //get add new done
+            ExchangeAccount.GetUpdateExchangeAccount(NAccount);
+
+            return true;
+
+        }
+        catch (Exception e)
+        {
+
+        }
+
+        return false;
+    }
+
 
     public boolean GetChangeAccountStatus(HttpServletRequest request,String BankAccountId)
     {

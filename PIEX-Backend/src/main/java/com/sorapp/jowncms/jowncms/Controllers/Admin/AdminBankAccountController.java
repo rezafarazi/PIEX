@@ -33,8 +33,6 @@ public class AdminBankAccountController
         return result;
     }
 
-
-
     @RequestMapping(value = "/BankAccount",method = RequestMethod.POST)
     public ModelAndView BankAccountResult(@RequestParam String search)
     {
@@ -62,6 +60,21 @@ public class AdminBankAccountController
     }
 
 
+    @RequestMapping(value = "/BankAccount/ChnageBalance",method = RequestMethod.POST)
+    public String BankAccountResult(@RequestParam String account_id,@RequestParam String balance)
+    {
+        //Get changeing
+        boolean result=ExchangeAccountService.GetChangeBalance(Integer.parseInt(account_id),Float.parseFloat(balance));
+
+        if(result)
+        {
+            return "redirect:/Admin/Panel/BankAccount/" + account_id + "?message=Account Balance Change Successful.";
+        }
+        else
+        {
+            return "redirect:/Admin/Panel/BankAccount/" + account_id + "?message=You can not Changing Account Balance.";
+        }
+    }
 
 
 

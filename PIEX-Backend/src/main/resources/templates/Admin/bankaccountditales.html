@@ -11,8 +11,6 @@
   </div>
 
   <div class="row">
-
-    <!--Right Side Of Content Start-->
     <div class="col-md-12 grid-margin stretch-card">
       <div class="card">
         <div class="card-body">
@@ -107,7 +105,33 @@
         </div>
       </div>
     </div>
-    <!--Right Side Of Content End-->
+  </div>
+
+  <div class="row">
+    <div class="col-md-12 grid-margin stretch-card">
+      <div class="card">
+        <div class="card-body">
+          <form method="post" action="/Admin/Panel/BankAccount/ChnageBalance">
+            <div class="row">
+              <!-- Account Title -->
+              <div class="col-md-12">
+                <div class="form-group">
+                  <input type="hidden" name="account_id" th:value="${bankditales.getId()}">
+                  <label>Account Balance : </label>
+                  <input th:value="${bankditales.getAccount_balance()}" type="number" class="form-control" id="exampleInputUsername1" placeholder="Account Balance" name="balance">
+                </div>
+              </div>
+
+              <div class="col-md-12">
+                <div class="form-group">
+                  <button style="width: 100%;" type="submit" class="btn btn-gradient-primary mr-2" th:text="#{label.edit}"/>
+                </div>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
   </div>
 
 </div>

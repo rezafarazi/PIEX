@@ -296,7 +296,7 @@ async function GetAddNewBankAccountHandle(e)
         formData.append('aacount_user_name', document.getElementById('account_user_name').value.trim());
         formData.append('account_status', document.getElementById('account_status').value);
         formData.append('account_currency_type', document.getElementById('account_currency_type').value);
-        formData.append('account_balace', document.getElementById('account_balance').value);
+        // formData.append('account_balace', document.getElementById('account_balance').value);
 
         // Validate form
         if (!validateForm(formData)) {
@@ -349,8 +349,10 @@ async function GetBankAccountDitalesDialog(e,id)
         // Check if response has data property or is the data itself
         const accountData = response.data || response;
 
+        console.log("ok");
         // Fill the form with the data
         fillEditForm(JSON.parse(response.data));
+        console.log("yes");
 
         var aj_dialog_new_edit_bank_account = window.document.getElementById("aj_dialog_new_edit_bank_account");
         aj_dialog_new_edit_bank_account.style.display = "block";
@@ -372,7 +374,7 @@ function fillEditForm(accountData) {
     window.document.getElementById("account_user_name").value=accountData.account_user_name;
     window.document.getElementById("account_status").value=accountData.account_status;
     window.document.getElementById("account_currency_type").value=accountData.account_currency_type;
-    window.document.getElementById("account_balance").value=accountData.account_balance;
+    // window.document.getElementById("account_balance").value=accountData.account_balance;
 
     UpdateItemId=accountData.id;
     InUpdateMode=true;
@@ -387,7 +389,7 @@ function validateForm(data) {
         { field: data.userName, name: 'Account User Name' },
         { field: data.status, name: 'Account Status' },
         { field: data.currencyType, name: 'Currency Type' },
-        { field: data.balance, name: 'Account Balance' }
+        //{ field: data.balance, name: 'Account Balance' }
     ];
 
     // Check required fields
@@ -496,7 +498,7 @@ function validateForm(formData) {
         { field: formData.get('aacount_user_name'), name: 'Account User Name' },
         { field: formData.get('account_status'), name: 'Account Status' },
         { field: formData.get('account_currency_type'), name: 'Currency Type' },
-        { field: formData.get('account_balace'), name: 'Account Balance' }
+        // { field: formData.get('account_balace'), name: 'Account Balance' }
     ];
 
     // Check required fields
@@ -515,11 +517,11 @@ function validateForm(formData) {
     }
 
     // Validate balance (must be positive)
-    const balance = parseFloat(formData.get('account_balace'));
-    if (isNaN(balance) || balance < 0) {
-        alert('Account balance must be a positive number.');
-        return false;
-    }
+    // const balance = parseFloat(formData.get('account_balace'));
+    // if (isNaN(balance) || balance < 0) {
+    //     alert('Account balance must be a positive number.');
+    //     return false;
+    // }
 
     return true;
 }
