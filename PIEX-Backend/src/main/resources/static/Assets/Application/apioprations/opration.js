@@ -7,12 +7,16 @@ function close_dialog(e)
     var aj_dialog_new_order=window.document.getElementById("aj_dialog_new_order");
     var aj_dialog_new_edit_bank_account = window.document.getElementById("aj_dialog_new_edit_bank_account");
     var aj_dialog_take=window.document.getElementById("aj_dialog_take");
+    var accept_commission_dialog = window.document.getElementById("accept_commission_dialog");
 
     dialog_background_size.style.display="none";
     aj_dialog_content.style.display="none";
     aj_dialog_new_order.style.display="none";
     aj_dialog_new_edit_bank_account.style.display="none";
     aj_dialog_take.style.display="none";
+    accept_commission_dialog.style.display="none";
+
+    window.document.getElementById("currency_value").value="";
 }
 
 function open_ajax_form_dialog(e,text,browser=false)
@@ -46,6 +50,9 @@ function getAuthCookie(name) {
 
 /******************************Order start***************************/
 
+var COMMISSION_CAD=0.0;
+var COMMISSION_IRR=0.0;
+
 async function GetOpenNewOrderDialog(e)
 {
     var dialog_background_size=window.document.getElementById("dialog_background_size");
@@ -55,11 +62,37 @@ async function GetOpenNewOrderDialog(e)
     var BankAccounts = await GetReadAllBankAccounts(this);
     var BankAccountsData = JSON.parse(BankAccounts.data);
     var currency_account_name = window.document.getElementById("currency_account_name");
-
     for(var i=0;i<BankAccountsData.length;i++)
     {
         currency_account_name.innerHTML+="<option value='"+BankAccountsData[i].id+"'>"+BankAccountsData[i].account_title+"</option>";
     }
+
+
+    //Get Commissions
+    var CommissionsApi=await GetReadAllCommissions(this);
+    var CommissionsData = JSON.parse(CommissionsApi.data);
+    var NewOrderDialogCommissionTopText = window.document.getElementById("NewOrderDialogCommissionTopText");
+    //NewOrderDialogCommissionTopText.innerText="The commission is  "+CommissionsData.commission_cad+"CAD or "+CommissionsData.commission_irr+"IRR per order.";
+    // Format CAD commission
+    if (CommissionsData.commission_cad >= 100) {
+        cadCommissionText = CommissionsData.commission_cad + " CAD";
+    } else {
+        cadCommissionText = CommissionsData.commission_cad + "%";
+    }
+
+// Format IRR commission
+    if (CommissionsData.commission_irr >= 100) {
+        irrCommissionText = CommissionsData.commission_irr + " IRR";
+    } else {
+        irrCommissionText = CommissionsData.commission_irr + "%";
+    }
+
+// Set the text
+    NewOrderDialogCommissionTopText.innerText = "The commission is " + cadCommissionText + " or " + irrCommissionText + " per order.";
+
+    COMMISSION_CAD = CommissionsData.commission_cad;
+    COMMISSION_IRR = CommissionsData.commission_irr;
+
 
     var aj_dialog_new_order=window.document.getElementById("aj_dialog_new_order");
     aj_dialog_new_order.style.display="block";
@@ -103,6 +136,73 @@ async function GetOnClickOnSubmitNewOrder(e)
     }
 }
 
+function CalculateCommission(e)
+{
+    // Get input values
+    const amountInput = document.getElementById("currency_value");
+    const currencyTypeSelect = document.getElementById("currency_type");
+
+    const amount = parseFloat(amountInput.value);
+    const currencyType = currencyTypeSelect.value;
+
+    // Validate input
+    if (isNaN(amount) || amount <= 0) {
+        alert("Please enter a valid positive amount");
+        return;
+    }
+
+    let finalAmount = 0;
+    let commission = 0;
+
+    // Calculate based on commission type
+    if (currencyType === "CAD") {
+        if (COMMISSION_CAD >= 100) {
+            // Fixed amount commission
+            finalAmount = amount - COMMISSION_CAD;
+            commission = COMMISSION_CAD;
+        } else {
+            // Percentage commission
+            commission = (amount * COMMISSION_CAD) / 100;
+            finalAmount = amount - commission;
+        }
+    } else if (currencyType === "IRR") {
+        if (COMMISSION_IRR >= 100) {
+            // Fixed amount commission
+            finalAmount = amount - COMMISSION_IRR;
+            commission = COMMISSION_IRR;
+        } else {
+            // Percentage commission
+            commission = (amount * COMMISSION_IRR) / 100;
+            finalAmount = amount - commission;
+        }
+    } else {
+        alert("Invalid currency type selected");
+        return;
+    }
+
+    // Ensure final amount is not negative
+    finalAmount = Math.max(0, finalAmount);
+
+    // Display results (you can modify this part as needed)
+    // console.log(`Original amount: ${amount} ${currencyType}`);
+    // console.log(`Commission: ${commission} ${currencyType}`);
+    // console.log(`Final amount: ${finalAmount} ${currencyType}`);
+
+    var NewOrderDialogCommissionBottomFinalText = window.document.getElementById("NewOrderDialogCommissionBottomFinalText");
+    var NewOrderDialogCommissionBottomFinalTextRep=window.document.getElementById("NewOrderDialogCommissionBottomFinalTextRep");
+
+    NewOrderDialogCommissionBottomFinalText.innerText = "You Can Sell "+finalAmount + " With Commission";
+    NewOrderDialogCommissionBottomFinalTextRep.innerText = "You Can Sell "+finalAmount + " With Commission";
+}
+
+function GetOpenCommissionAcceptDialog()
+{
+    window.document.getElementById("aj_dialog_new_order").style.display="none";
+    window.document.getElementById("accept_commission_dialog").style.display="block";
+
+
+}
+
 async function GetReadAllBankAccounts(e)
 {
     const API_URL = '/api/v1/GetMyBankAccountData';
@@ -122,6 +222,24 @@ async function GetReadAllBankAccounts(e)
     return await response.json();
 }
 
+async function GetReadAllCommissions(e)
+{
+    const API_URL = '/api/v1/Settings';
+
+    const response = await fetch(API_URL, {
+        headers: {
+            "auth": getAuthCookie('auth')
+        },
+        method: 'GET'
+    });
+
+    if (!response.ok) {
+        const errorText = await response.text();
+        throw new Error(`HTTP error! status: ${response.status}, response: ${errorText}`);
+    }
+
+    return await response.json();
+}
 
 async function GetSendNewOrderToServer(formData) {
 

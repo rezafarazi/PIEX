@@ -171,3 +171,8 @@ a,i
 {
     color: #FF613C;
 }
+
+.page-title .page-title-icon,.page-title .page-title-icon i
+{
+    color: #FFF !important;
+}

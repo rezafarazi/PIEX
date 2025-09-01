@@ -119,7 +119,7 @@
                                 <div th:unless="${Orders.size()>0}">
                                     <div style="display: flex;justify-content:center;align-items: center;height: 300px;">
                                         <div style="width: 320px;">
-                                            <img style="display: block;width: 140px;margin: 10px auto;" th:src="@{/Assets/Admin/images/icons/empty.png}"/>
+                                            <img style="display: block;width: 140px;margin: 10px auto;" th:src="@{/Assets/Application/images/task.png}"/>
                                             <p style="margin: 0px auto;text-align: center;font-size: 15px;">Empty yet</p>
                                             <p style="margin: 15px auto;text-align: center;font-size: 12px;">You don't have any Order at this time. When we have important information to share with you, it will appear here.</p>
                                         </div>
@@ -160,9 +160,9 @@
                                 <div th:unless="${Transactions.size()>0}">
                                     <div style="display: flex;justify-content:center;align-items: center;height: 300px;">
                                         <div style="width: 320px;">
-                                            <img style="display: block;width: 140px;margin: 10px auto;" th:src="@{/Assets/Admin/images/icons/empty.png}"/>
+                                            <img style="display: block;width: 140px;margin: 10px auto;" th:src="@{/Assets/Application/images/task.png}"/>
                                             <p style="margin: 0px auto;text-align: center;font-size: 15px;">Empty yet</p>
-                                            <p style="margin: 15px auto;text-align: center;font-size: 12px;">You don't have any notifications at this time. When we have important information to share with you, it will appear here.</p>
+                                            <p style="margin: 15px auto;text-align: center;font-size: 12px;">You don't have any transaction at this time. When we have important information to share with you, it will appear here.</p>
                                         </div>
                                     </div>
                                 </div>
@@ -176,15 +176,15 @@
                             <div class="card-body">
                                 <h4 class="card-title">Currency price</h4>
                                 <div class="row">
-                                    <div class="col-md-12">
+                                    <div class="col-md-5">
                                         <div class="table-responsive">
                                             <table class="table">
                                                 <thead>
                                                 <tr>
                                                     <th> Country</th>
                                                     <th> Country Name </th>
-                                                    <th> Count </th>
-                                                    <th> Rate By CAD</th>
+<!--                                                    <th> Count </th>-->
+                                                    <th> Rate To CAD</th>
                                                 </tr>
                                                 </thead>
                                                 <tbody>
@@ -193,7 +193,7 @@
                                                         <i class="flag-icon flag-icon-us"></i>
                                                     </td>
                                                     <td>USA</td>
-                                                    <td class="text-right"> 1 </td>
+<!--                                                    <td class="text-right"> 1 </td>-->
                                                     <td th:text='${CurrencyExchangeSell.getUSD()}' class="text-right font-weight-medium"/>
                                                 </tr>
                                                 <tr>
@@ -201,7 +201,7 @@
                                                         <i class="flag-icon flag-icon-eu"></i>
                                                     </td>
                                                     <td>EURO</td>
-                                                    <td class="text-right"> 1 </td>
+<!--                                                    <td class="text-right"> 1 </td>-->
                                                     <td th:text='${CurrencyExchangeSell.getEUR()}' class="text-right font-weight-medium"/>
                                                 </tr>
                                                 <tr>
@@ -209,7 +209,7 @@
                                                         <i class="flag-icon flag-icon-ir"></i>
                                                     </td>
                                                     <td>IRR</td>
-                                                    <td class="text-right"> 1 </td>
+<!--                                                    <td class="text-right"> 1 </td>-->
                                                     <td th:text='${CurrencyExchangeSell.getIRR()}' class="text-right font-weight-medium"/>
                                                 </tr>
                                                 <tr>
@@ -217,7 +217,7 @@
                                                         <i class="flag-icon flag-icon-tr"></i>
                                                     </td>
                                                     <td>TRY</td>
-                                                    <td class="text-right"> 1 </td>
+<!--                                                    <td class="text-right"> 1 </td>-->
                                                     <td th:text='${CurrencyExchangeSell.getTRY()}' class="text-right font-weight-medium"/>
                                                 </tr>
                                                 <tr>
@@ -225,7 +225,7 @@
                                                         <i class="flag-icon flag-icon-gb-eng"></i>
                                                     </td>
                                                     <td>GBP</td>
-                                                    <td class="text-right"> 1 </td>
+<!--                                                    <td class="text-right"> 1 </td>-->
                                                     <td th:text='${CurrencyExchangeSell.getGBP()}' class="text-right font-weight-medium"/>
                                                 </tr>
                                                 <tr>
@@ -233,12 +233,15 @@
                                                         <i class="flag-icon flag-icon-ae"></i>
                                                     </td>
                                                     <td>UAE</td>
-                                                    <td class="text-right"> 1 </td>
+<!--                                                    <td class="text-right"> 1 </td>-->
                                                     <td th:text='${CurrencyExchangeSell.getAED()}' class="text-right font-weight-medium"/>
                                                 </tr>
                                                 </tbody>
                                             </table>
                                         </div>
+                                    </div>
+                                    <div class="col-md-7">
+                                        <div id="audience-map" class="vector-map"></div>
                                     </div>
                                 </div>
                             </div>

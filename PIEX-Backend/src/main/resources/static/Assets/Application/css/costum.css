@@ -355,7 +355,7 @@ body::-webkit-scrollbar-thumb {
 }
 
 
-#aj_dialog_content,#aj_dialog_new_order,#aj_dialog_new_edit_bank_account,#aj_dialog_take
+#aj_dialog_content,#aj_dialog_new_order,#aj_dialog_new_edit_bank_account,#aj_dialog_take,#accept_commission_dialog
 {
     z-index: 9999;
     width: 50%;
@@ -370,12 +370,12 @@ body::-webkit-scrollbar-thumb {
     color: #333333;
 }
 
-#aj_dialog_content::-webkit-scrollbar,#aj_dialog_new_order::-webkit-scrollbar,#aj_dialog_take::-webkit-scrollbar,#aj_dialog_new_edit_bank_account::-webkit-scrollbar
+#aj_dialog_content::-webkit-scrollbar,#accept_commission_dialog::-webkit-scrollbar,#aj_dialog_new_order::-webkit-scrollbar,#aj_dialog_take::-webkit-scrollbar,#aj_dialog_new_edit_bank_account::-webkit-scrollbar
 {
     display: none;
 }
 
-#aj_dialog_content>p,#aj_dialog_new_order>p,#aj_dialog_new_edit_bank_account>p,#aj_dialog_take>p
+#aj_dialog_content>p,#accept_commission_dialog>p,#aj_dialog_new_order>p,#aj_dialog_new_edit_bank_account>p,#aj_dialog_take>p
 {
     font-size: 20px;
 }

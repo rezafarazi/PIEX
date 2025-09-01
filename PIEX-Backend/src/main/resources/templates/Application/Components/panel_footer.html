@@ -40,13 +40,17 @@
         <div class="col-md-12 grid-margin stretch-card">
             <div class="card" style="border: none;outline: none;">
                 <div class="card-body" style="background: var(--white-color);border: none;outline: none;">
+                    <h5>New Order</h5>
+                    <h6 id="NewOrderDialogCommissionTopText">CAD Commision is 13$ Per Order And IRR Commission is 70000IRR Per Order</h6>
+                    <hr>
+
                     <div class="form-group">
                         <label for="currency_value">How much currency do you want to sell?</label>
-                        <input type="number" class="form-control dialog_input" id="currency_value" placeholder="1000">
+                        <input onchange="CalculateCommission(this)" type="number" class="form-control dialog_input" id="currency_value" placeholder="1000">
                     </div>
                     <div class="form-group">
                         <label for="currency_type">Currency</label>
-                        <select class="form-control dialog_input" id="currency_type" required>
+                        <select onchange="CalculateCommission(this)" class="form-control dialog_input" id="currency_type" required>
                             <option value="IRR">IRR</option>
                             <option value="CAD">CAD</option>
                         </select>
@@ -56,12 +60,36 @@
                         <select class="form-control dialog_input" id="currency_account_name" required>
                         </select>
                     </div>
-                    <button type="button" onclick="GetOnClickOnSubmitNewOrder(this)" class="btn btn-primary me-2">Add To Orders</button>
+
+                    <hr>
+
+                    <p id="NewOrderDialogCommissionBottomFinalText"></p>
+                    <button type="button" onclick="GetOpenCommissionAcceptDialog(this)" class="btn btn-primary me-2">Add To Orders</button>
                 </div>
             </div>
         </div>
     </div>
     <!--ajax form end-->
+
+    <!--are you accept commission start-->
+    <div id="accept_commission_dialog" style="display: none;">
+        <div class="col-md-12 grid-margin stretch-card">
+            <div class="card" style="border: none;outline: none;">
+                <div class="card-body" style="background: var(--white-color);border: none;outline: none;">
+                    <h5>Check Order</h5>
+                    <img th:src="@{/Assets/Application/images/assign.png}" style="display: block;margin: 20px auto;width: 230px;"/>
+                    <h6 style="text-align: center;">Please confirm the commission rate and final sale value.</h6>
+                    <p style="text-align: center;" id="NewOrderDialogCommissionBottomFinalTextRep"></p>
+                    <div style="display: flex;justify-content: center;align-items: center;">
+                        <button style="margin: 5px;padding: 8px 40px;" type="button" onclick="GetOnClickOnSubmitNewOrder(this)" class="btn btn-success me-2">Yes</button>
+                        <button style="margin: 5px;padding: 8px 40px;" type="button" onclick="close_dialog(this)" class="btn btn-danger me-2">No</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--are you accept commission end-->
+
 
     <!--form add new bank account start-->
     <div id="aj_dialog_new_edit_bank_account" style="display: none;">
