@@ -77,12 +77,14 @@
             <div class="card" style="border: none;outline: none;">
                 <div class="card-body" style="background: var(--white-color);border: none;outline: none;">
                     <h5>Check Order</h5>
-                    <img th:src="@{/Assets/Application/images/assign.png}" style="display: block;margin: 20px auto;width: 230px;"/>
-                    <h6 style="text-align: center;">Please confirm the commission rate and final sale value.</h6>
-                    <p style="text-align: center;" id="NewOrderDialogCommissionBottomFinalTextRep"></p>
+<!--                    <img th:src="@{/Assets/Application/images/assign.png}" style="display: block;margin: 20px auto;width: 230px;"/>-->
+                    <p style="text-align: left;" id="NewOrderDialogCommissionBottomFinalTextRep"></p>
+                    <pre style="padding: 0px;" id="BankAccountAddress"></pre>
+                    <input onchange="GetOnChangeUploadReceiptImageEvent(this)" id="ReceiptImage" type="file" accept="image/jpeg" style="margin-top: 10px;margin-bottom: 10px;">
+<!--                    <h6 style="text-align: center;">Please confirm the commission rate and final sale value.</h6>-->
                     <div style="display: flex;justify-content: center;align-items: center;">
-                        <button style="margin: 5px;padding: 8px 40px;" type="button" onclick="GetOnClickOnSubmitNewOrder(this)" class="btn btn-success me-2">Yes</button>
-                        <button style="margin: 5px;padding: 8px 40px;" type="button" onclick="close_dialog(this)" class="btn btn-danger me-2">No</button>
+                        <button id="GetNextButtonOrderDone" disabled style="margin: 5px;padding: 8px 40px;" type="button" onclick="GetOnClickOnSubmitNewOrder(this)" class="btn btn-success me-2">Done</button>
+                        <button style="margin: 5px;padding: 8px 40px;" type="button" onclick="close_dialog(this)" class="btn btn-danger me-2">Cancel</button>
                     </div>
                 </div>
             </div>
@@ -125,7 +127,7 @@
                             <!-- Account Clear Code -->
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label for="account_clear_code">Account Clear Code</label>
+                                    <label for="account_clear_code">Account Clear Code (Shaba)</label>
                                     <input type="text" class="form-control dialog_input" id="account_clear_code"
                                            placeholder="CLR001234">
                                 </div>

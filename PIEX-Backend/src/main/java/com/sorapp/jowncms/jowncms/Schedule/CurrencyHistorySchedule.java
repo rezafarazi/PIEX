@@ -32,7 +32,7 @@ public class CurrencyHistorySchedule
             //Get Httpclient
             HttpClient http=HttpClient.newHttpClient();
             HttpRequest http_rquest=HttpRequest.newBuilder()
-                    .uri(URI.create(CURRENCY_API_ADDR))
+                    .uri(URI.create(CURRENCY_API_ADDR+"/CAD"))
                     .header("Accept","application/json")
                     .GET()
                     .build();
@@ -42,13 +42,29 @@ public class CurrencyHistorySchedule
                     HttpResponse.BodyHandlers.ofString()
             );
 
+
+            HttpClient http2=HttpClient.newHttpClient();
+            HttpRequest http_rquest2=HttpRequest.newBuilder()
+                    .uri(URI.create(CURRENCY_API_ADDR+"/IRR"))
+                    .header("Accept","application/json")
+                    .GET()
+                    .build();
+
+            HttpResponse<String> CurrencyResponse2=http2.send(
+                    http_rquest2,
+                    HttpResponse.BodyHandlers.ofString()
+            );
+
             if(CurrencyResponse.statusCode()==200)
             {
                 JSONObject ResponseJson = new JSONObject(CurrencyResponse.body().toString());
+                JSONObject ResponseJson2 = new JSONObject(CurrencyResponse2.body().toString());
 
                 //Get add currency history to database
                 String rates=ResponseJson.get("rates").toString();
-                ExchangeCurrencyHistoryService.GetAddNewHistory(rates);
+                String rates2=ResponseJson2.get("rates").toString();
+
+                ExchangeCurrencyHistoryService.GetAddNewHistory(rates,rates2);
             }
         }
         catch (Exception e)

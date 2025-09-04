@@ -79,10 +79,16 @@ public class AdminDashController
 
         float commission_cad = 0;
         float commission_irr = 0;
+        String canada_bank = "";
+        String iran_bank = "";
+
         try
         {
             commission_cad = Float.parseFloat(jsonObject.get("commission_cad").toString());
             commission_irr = Float.parseFloat(jsonObject.get("commission_irr").toString());
+
+            canada_bank=jsonObject.getString("canada_bank").toString();
+            iran_bank=jsonObject.getString("iran_bank").toString();
         }
         catch (Exception e)
         {
@@ -92,6 +98,9 @@ public class AdminDashController
         response.addObject("commission_cad",commission_cad);
         response.addObject("commission_irr",commission_irr);
 
+        response.addObject("canada_bank",canada_bank);
+        response.addObject("iran_bank",iran_bank);
+
         response.addObject("user_data",AdminAuthCheckMiddleware.user_data);
         response.setViewName("Admin/settings");
         return response;
@@ -99,7 +108,8 @@ public class AdminDashController
 
     @RequestMapping(value = "/Panel/Settings/Done",method = RequestMethod.POST)
     //public String Settings(String slider,String banner,String law,String icon)
-    public String Settings(@RequestParam String commission_cad,@RequestParam String commission_irr)
+    public String Settings(@RequestParam String commission_cad,@RequestParam String commission_irr,
+                           @RequestParam String canada_bank,@RequestParam String iran_bank)
     {
         JSONObject jsonObject=new JSONObject();
 
@@ -110,6 +120,8 @@ public class AdminDashController
 
         jsonObject.put("commission_cad",Float.parseFloat(commission_cad));
         jsonObject.put("commission_irr",Float.parseFloat(commission_irr));
+        jsonObject.put("canada_bank",canada_bank);
+        jsonObject.put("iran_bank",iran_bank);
 
         settings_tbl settings_tbl=Setting_Services.GetSetting();
         Setting_Services.NewSetting(jsonObject.toString(),settings_tbl.getDiscountall());

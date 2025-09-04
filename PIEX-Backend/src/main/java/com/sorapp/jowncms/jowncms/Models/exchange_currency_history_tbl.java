@@ -1,7 +1,12 @@
 package com.sorapp.jowncms.jowncms.Models;
 
+import lombok.Getter;
+import lombok.Setter;
+
 import javax.persistence.*;
 
+@Setter
+@Getter
 @Entity
 @Table(name = "exchange_currency_history_tbls")
 public class exchange_currency_history_tbl
@@ -14,11 +19,15 @@ public class exchange_currency_history_tbl
     @Column(name = "currency",length = 4096)
     String currency;
 
+    @Column(name = "secondarycurrency",length = 4096)
+    String secondarycurrency;
+
     @Column(name = "datetime")
     String datetime;
 
-    public exchange_currency_history_tbl(String currency, String datetime) {
+    public exchange_currency_history_tbl(String currency, String secondarycurrency, String datetime) {
         this.currency = currency;
+        secondarycurrency = secondarycurrency;
         this.datetime = datetime;
     }
 
@@ -26,27 +35,4 @@ public class exchange_currency_history_tbl
 
     }
 
-    public long getId() {
-        return id;
-    }
-
-    public void setId(long id) {
-        this.id = id;
-    }
-
-    public String getCurrency() {
-        return currency;
-    }
-
-    public void setCurrency(String currency) {
-        this.currency = currency;
-    }
-
-    public String getDatetime() {
-        return datetime;
-    }
-
-    public void setDatetime(String datetime) {
-        this.datetime = datetime;
-    }
 }

@@ -53,6 +53,15 @@ function getAuthCookie(name) {
 var COMMISSION_CAD=0.0;
 var COMMISSION_IRR=0.0;
 
+var IRBank="";
+var CABank="";
+
+var CAD_VALUE;
+var IRR_VALUE;
+
+var MostPayCAD="";
+var MostPayIRR="";
+
 async function GetOpenNewOrderDialog(e)
 {
     var dialog_background_size=window.document.getElementById("dialog_background_size");
@@ -73,6 +82,23 @@ async function GetOpenNewOrderDialog(e)
     var CommissionsData = JSON.parse(CommissionsApi.data);
     var NewOrderDialogCommissionTopText = window.document.getElementById("NewOrderDialogCommissionTopText");
 
+
+
+
+    //Get Currency VALUES
+    var CurrencyHistoryApi=await GetReadCurrenciesHistoryValue(this);
+    var CurrencyHistoryData = JSON.parse(CurrencyHistoryApi.data);
+    CAD_VALUE = convertCurrency(1, 'IRR', 'CAD', CurrencyHistoryData.IRR);
+    IRR_VALUE = CurrencyHistoryData.IRR;
+    console.log("CAD : "+CAD_VALUE);
+    console.log("IRR : "+IRR_VALUE);
+
+
+    //Get Bank accounts
+    IRBank=CommissionsData.iran_bank;
+    CABank=CommissionsData.canada_bank;
+
+
     // Format CAD commission
     if (CommissionsData.commission_cad >= 100) {
         cadCommissionText = CommissionsData.commission_cad + " CAD";
@@ -88,7 +114,7 @@ async function GetOpenNewOrderDialog(e)
     }
 
 // Set the text
-    NewOrderDialogCommissionTopText.innerText = "The commission is " + cadCommissionText + " or " + irrCommissionText + " per order.";
+    NewOrderDialogCommissionTopText.innerText = "The commission is " + cadCommissionText + "For CAD AND " + irrCommissionText + "FOR IRR per order.";
 
     COMMISSION_CAD = CommissionsData.commission_cad;
     COMMISSION_IRR = CommissionsData.commission_irr;
@@ -100,7 +126,9 @@ async function GetOpenNewOrderDialog(e)
 
 async function GetOnClickOnSubmitNewOrder(e)
 {
-    try {
+    try
+    {
+        var ReceiptImage=window.document.getElementById("ReceiptImage");
         var currency_value = window.document.getElementById("currency_value");
         var currency_type = window.document.getElementById("currency_type");
         var currency_account_name = window.document.getElementById("currency_account_name");
@@ -115,6 +143,10 @@ async function GetOnClickOnSubmitNewOrder(e)
         formData.append('currency_value', document.getElementById('currency_value').value.trim());
         formData.append('currency_type', document.getElementById('currency_type').value.trim());
         formData.append('currency_account_name', document.getElementById('currency_account_name').value.trim());
+        formData.append('mostpay_cad', MostPayCAD);
+        formData.append('mostpay_irr', MostPayIRR);
+        formData.append('receiptimage', ReceiptImage.files[0]);
+
 
         // Send to API
         const response = await GetSendNewOrderToServer(formData);
@@ -125,7 +157,7 @@ async function GetOnClickOnSubmitNewOrder(e)
             const newUrl = `${currentUrl}?message=Your order has been successfully placed.`;
             window.location.href = newUrl;
         } else {
-            console.log("sss");
+            // console.log("sss");
             throw new Error(response.status_message || 'Failed to save account information. Check KYC');
         }
 
@@ -136,11 +168,28 @@ async function GetOnClickOnSubmitNewOrder(e)
     }
 }
 
+function GetOnChangeUploadReceiptImageEvent()
+{
+    var ReceiptImage=window.document.getElementById("ReceiptImage");
+
+    if (ReceiptImage.files && ReceiptImage.files.length > 0) {
+        console.log("File chosen:", ReceiptImage.files[0].name);
+
+        // Enable your button here
+        document.getElementById("GetNextButtonOrderDone").disabled = false;
+    } else {
+        console.log("No file chosen");
+        document.getElementById("GetNextButtonOrderDone").disabled = true;
+    }
+}
+
 function CalculateCommission(e)
 {
     // Get input values
     const amountInput = document.getElementById("currency_value");
     const currencyTypeSelect = document.getElementById("currency_type");
+
+    var BankAccountAddress=window.document.getElementById("BankAccountAddress");
 
     const amount = parseFloat(amountInput.value);
     const currencyType = currencyTypeSelect.value;
@@ -167,6 +216,9 @@ function CalculateCommission(e)
             // finalAmount = amount - commission;
             finalAmount=commission;
         }
+
+        BankAccountAddress.innerText = CABank;
+
     } else if (currencyType === "IRR") {
         if (COMMISSION_IRR >= 100) {
             // Fixed amount commission
@@ -179,6 +231,8 @@ function CalculateCommission(e)
             // finalAmount = amount - commission;
             finalAmount=commission;
         }
+
+        BankAccountAddress.innerText = IRBank;
     } else {
         alert("Invalid currency type selected");
         return;
@@ -195,8 +249,33 @@ function CalculateCommission(e)
     var NewOrderDialogCommissionBottomFinalText = window.document.getElementById("NewOrderDialogCommissionBottomFinalText");
     var NewOrderDialogCommissionBottomFinalTextRep=window.document.getElementById("NewOrderDialogCommissionBottomFinalTextRep");
 
-    NewOrderDialogCommissionBottomFinalText.innerText = "You Your Most Pay "+finalAmount + " Commission";
-    NewOrderDialogCommissionBottomFinalTextRep.innerText = "You Your Most Pay "+finalAmount + " Commission";
+    if (currencyType === "CAD")
+    {
+        // Calculate total in CAD and its IRR equivalent
+        var totalAmountCAD = finalAmount + amount;
+        var equivalentIRR = Math.round(totalAmountCAD * IRR_VALUE);
+        console.log(totalAmountCAD);
+
+        NewOrderDialogCommissionBottomFinalText.innerText = "You must pay " + finalAmount + " CAD in commission. \nFinal total to pay: " + totalAmountCAD + " CAD (Equivalent: " + formatNumberWithCommas(equivalentIRR) + " IRR)";
+        NewOrderDialogCommissionBottomFinalTextRep.innerText = "Please pay " + totalAmountCAD + " CAD (" + formatNumberWithCommas(equivalentIRR) + " IRR) to the account below and upload the receipt.";
+
+        MostPayCAD=totalAmountCAD;
+        MostPayIRR=equivalentIRR;
+    }
+    else if (currencyType === "IRR")
+    {
+        // Calculate total in IRR and its CAD equivalent
+        var totalAmountIRR = finalAmount + amount;
+        // CORRECTED: Divide by the exchange rate to get CAD
+        var equivalentCAD = Math.round(totalAmountIRR * CAD_VALUE);
+        console.log(equivalentCAD);
+
+        NewOrderDialogCommissionBottomFinalText.innerText = "You must pay " + formatNumberWithCommas(finalAmount) + " IRR in commission. \nFinal total to pay: " + formatNumberWithCommas(totalAmountIRR) + " IRR (Equivalent: " + equivalentCAD + " CAD)";
+        NewOrderDialogCommissionBottomFinalTextRep.innerText = "Please pay " + formatNumberWithCommas(totalAmountIRR) + " IRR (" + equivalentCAD + " CAD) to the account below and upload the receipt.";
+
+        MostPayCAD=equivalentCAD;
+        MostPayIRR=totalAmountIRR;
+    }
 }
 
 function GetOpenCommissionAcceptDialog()
@@ -208,6 +287,25 @@ function GetOpenCommissionAcceptDialog()
 async function GetReadAllBankAccounts(e)
 {
     const API_URL = '/api/v1/GetMyBankAccountData';
+
+    const response = await fetch(API_URL, {
+        headers: {
+            "auth": getAuthCookie('auth')
+        },
+        method: 'GET'
+    });
+
+    if (!response.ok) {
+        const errorText = await response.text();
+        throw new Error(`HTTP error! status: ${response.status}, response: ${errorText}`);
+    }
+
+    return await response.json();
+}
+
+async function GetReadCurrenciesHistoryValue(e)
+{
+    const API_URL = '/api/v1/CAD';
 
     const response = await fetch(API_URL, {
         headers: {
@@ -635,3 +733,99 @@ async function SendTakeDitalesApi(formData) {
 
 }
 /******************************Take currency end***************************/
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+function convertCurrency(amount, fromCurrency, toCurrency, cadExchangeRate = 31011.29)
+{
+    // Validate input
+    if (typeof amount !== 'number' || amount < 0) {
+        throw new Error('Amount must be a positive number');
+    }
+
+    if (typeof cadExchangeRate !== 'number' || cadExchangeRate <= 0) {
+        throw new Error('Exchange rate must be a positive number');
+    }
+
+    if (!['CAD', 'IRR'].includes(fromCurrency) || !['CAD', 'IRR'].includes(toCurrency)) {
+        throw new Error('Only CAD and IRR currencies are supported');
+    }
+
+    // If same currency, return same amount
+    if (fromCurrency === toCurrency) {
+        return amount;
+    }
+
+    // Calculate reverse rate
+    const reverseRate = 1 / cadExchangeRate;
+
+    // Convert CAD to IRR
+    if (fromCurrency === 'CAD' && toCurrency === 'IRR') {
+        return amount * cadExchangeRate;
+    }
+
+    // Convert IRR to CAD
+    if (fromCurrency === 'IRR' && toCurrency === 'CAD') {
+        return amount * reverseRate;
+    }
+}
+
+// Helper functions with exchange rate parameter
+function cadToIrr(cadAmount, exchangeRate = 31011.29)
+{
+    return convertCurrency(cadAmount, 'CAD', 'IRR', exchangeRate);
+}
+
+function irrToCad(irrAmount, exchangeRate = 31011.29)
+{
+    return convertCurrency(irrAmount, 'IRR', 'CAD', exchangeRate);
+}
+
+function formatNumberWithCommas(number) {
+    const numStr = String(number).replace(/[^0-9]/g, '');
+
+    return numStr.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+}

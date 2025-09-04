@@ -29,6 +29,16 @@
                                 <input th:value="${commission_irr}" type="number" class="form-control" id="exampleInputUsername1" th:placeholer="#{label.comission_per_irr}" name="commission_irr" required>
                             </div>
 
+                            <div class="form-group">
+                                <label for="exampleInputUsername1" th:text="#{label.CanadaBank}"/>
+                                <textarea th:text="${canada_bank}" style="resize: vertical;" class="form-control" id="exampleInputUsername1" th:placeholer="#{label.CanadaBank}" name="canada_bank" required></textarea>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="exampleInputUsername1" th:text="#{label.IRBank}"/>
+                                <textarea th:text="${iran_bank}" style="resize: vertical;" class="form-control" id="exampleInputUsername1" th:placeholer="#{label.IRBank}" name="iran_bank" required></textarea>
+                            </div>
+
                             <button style="width: 100%;" type="submit" class="btn btn-gradient-primary mr-2" th:text="#{label.done}"/>
                         </form>
                     </div>

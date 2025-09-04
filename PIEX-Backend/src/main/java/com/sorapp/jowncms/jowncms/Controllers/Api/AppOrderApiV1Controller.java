@@ -5,6 +5,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
@@ -21,11 +22,13 @@ public class AppOrderApiV1Controller
 
     @PostMapping("/GetAddNewOrEditBankAccount")
     public ResponseEntity<?> GetAddNewOrder(HttpServletRequest request, HttpServletResponse response,
-                                            @RequestParam String currency_value,@RequestParam String currency_type,@RequestParam String currency_account_name)
+                                            @RequestParam String currency_value, @RequestParam String currency_type,
+                                            @RequestParam String currency_account_name, MultipartFile receiptimage,
+                                            @RequestParam String mostpay_cad, @RequestParam String mostpay_irr)
     {
 
         //Get add new user
-        boolean result = ExchangeOrdersService.AddNewOrder(request,currency_value,currency_type,currency_account_name);
+        boolean result = ExchangeOrdersService.AddNewOrder(request,currency_value,currency_type,currency_account_name,receiptimage,mostpay_cad,mostpay_irr);
 
         if(result)
         {

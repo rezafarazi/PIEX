@@ -1,5 +1,6 @@
 package com.sorapp.jowncms.jowncms.Service.ExchangeOrders;
 
+import com.sorapp.jowncms.jowncms.Concepts.IFileUpload;
 import com.sorapp.jowncms.jowncms.Middleware.AdminAuthCheckMiddleware;
 import com.sorapp.jowncms.jowncms.Middleware.UserAuthApiCheckMiddleware;
 import com.sorapp.jowncms.jowncms.Middleware.UserAuthCheckMiddleware;
@@ -9,6 +10,7 @@ import com.sorapp.jowncms.jowncms.Repository.ExchangeOrders_Repo;
 import com.sorapp.jowncms.jowncms.Service.DateTime.DateTime;
 import com.sorapp.jowncms.jowncms.Service.ExchangeCurrencyHistory.ExchangeCurrencyHistory_Service;
 import com.sorapp.jowncms.jowncms.Service.ExchangeTransaction.ExchangeTransaction_Service;
+import com.sorapp.jowncms.jowncms.Service.File.File_Service;
 import com.sorapp.jowncms.jowncms.Service.KYC.KYC_Service;
 import com.sorapp.jowncms.jowncms.Service.Setting.Setting_Service;
 import org.apache.catalina.User;
@@ -17,6 +19,7 @@ import org.json.JSONObject;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 import org.springframework.stereotype.Service;
+import org.springframework.web.multipart.MultipartFile;
 
 import javax.annotation.Nullable;
 import javax.servlet.http.HttpServletRequest;
@@ -25,6 +28,9 @@ import java.util.List;
 @Component
 public class ExchangeOrders_Service
 {
+
+    @Autowired
+    IFileUpload FileUploadRepo;
 
     @Autowired
     ExchangeOrders_Repo ExchangeOrderRepo;
@@ -47,7 +53,7 @@ public class ExchangeOrders_Service
     public static float Commission_IRR=0;
 
 
-    public boolean AddNewOrder(HttpServletRequest request, String currency_value, String currency_type, String currency_account_name)
+    public boolean AddNewOrder(HttpServletRequest request, String currency_value, String currency_type, String currency_account_name, MultipartFile receiptimage,String mostpay_cad,String mostpay_irr)
     {
         try
         {
@@ -98,17 +104,19 @@ public class ExchangeOrders_Service
             }
 
             exchange_orders_tbl NOrder = new exchange_orders_tbl("Sell", currency_type, Float.parseFloat(currency_value),
-                    "Pending", DateTime.GetCurrentDateTime(), DateTime.GetCurrentDateTime(), UserData,account,ValueWhenSell,false,commission_value);
+                    "Pending", DateTime.GetCurrentDateTime(), DateTime.GetCurrentDateTime(), UserData,account,ValueWhenSell,false,commission_value,
+                    FileUploadRepo.UploadFile_Repo(receiptimage),mostpay_cad,mostpay_irr);
 
-            exchange_orders_backups_tbl BackupOrder = new exchange_orders_backups_tbl("Sell", currency_type, Float.parseFloat(currency_value),
-                    "Pending", DateTime.GetCurrentDateTime(), DateTime.GetCurrentDateTime(), UserData,account,ValueWhenSell,false,commission_value);
+//            exchange_orders_backups_tbl BackupOrder = new exchange_orders_backups_tbl("Sell", currency_type, Float.parseFloat(currency_value),
+//                    "Pending", DateTime.GetCurrentDateTime(), DateTime.GetCurrentDateTime(), UserData,account,ValueWhenSell,false,commission_value,
+//                    FileUploadRepo.UploadFile_Repo(receiptimage),mostpay_cad,mostpay_irr);
 
 
             //Get Add new Order
             ExchangeOrderRepo.AddNewOrder(NOrder);
 
             //Get backup
-            ExchangeOrderRepo.AddNewOrder(BackupOrder);
+//            ExchangeOrderRepo.AddNewOrder(BackupOrder);
 
             return true;
         }

@@ -18,13 +18,14 @@ public class ExchangeCurrencyHistory_Service implements IExchangeCurrencyHistory
 
 
     @Override
-    public void GetAddNewHistory(String Data)
+    public void GetAddNewHistory(String Data,String SecondaryData)
     {
         try
         {
             //Get constract
             exchange_currency_history_tbl NExchange = new exchange_currency_history_tbl(
                     Data,
+                    SecondaryData,
                     com.sorapp.jowncms.jowncms.Service.DateTime.DateTime.GetCurrentDateTime()
             );
 
