@@ -81,4 +81,40 @@ public class Setting_Service implements ISetting
         Commission_IRR=commission_irr;
     }
 
+
+    public static float convertCurrency(float amount, String fromCurrency, String toCurrency, float cadExchangeRate) {
+        // Validate input
+        if (amount < 0) {
+            throw new IllegalArgumentException("Amount must be a positive number");
+        }
+
+        if (cadExchangeRate <= 0) {
+            throw new IllegalArgumentException("Exchange rate must be a positive number");
+        }
+
+        if (!("CAD".equals(fromCurrency) || "IRR".equals(fromCurrency)) ||
+                !("CAD".equals(toCurrency) || "IRR".equals(toCurrency))) {
+            throw new IllegalArgumentException("Only CAD and IRR currencies are supported");
+        }
+
+        // If same currency, return same amount
+        if (fromCurrency.equals(toCurrency)) {
+            return amount;
+        }
+
+        // Convert CAD to IRR
+        if ("CAD".equals(fromCurrency) && "IRR".equals(toCurrency)) {
+            return amount * cadExchangeRate;
+        }
+
+        // Convert IRR to CAD
+        if ("IRR".equals(fromCurrency) && "CAD".equals(toCurrency)) {
+            return amount / cadExchangeRate;
+        }
+
+        // This line should never be reached due to validation above
+        throw new IllegalArgumentException("Conversion not supported");
+    }
+
+
 }

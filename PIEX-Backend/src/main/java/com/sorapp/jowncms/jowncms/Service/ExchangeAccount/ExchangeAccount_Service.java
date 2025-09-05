@@ -2,17 +2,23 @@ package com.sorapp.jowncms.jowncms.Service.ExchangeAccount;
 
 import com.sorapp.jowncms.jowncms.Concepts.IExchangeTransaction;
 import com.sorapp.jowncms.jowncms.DTO.ExchnageBankAccountDTO;
+import com.sorapp.jowncms.jowncms.Middleware.AdminAuthCheckMiddleware;
 import com.sorapp.jowncms.jowncms.Middleware.UserAuthApiCheckMiddleware;
 import com.sorapp.jowncms.jowncms.Middleware.UserAuthCheckMiddleware;
 import com.sorapp.jowncms.jowncms.Models.exchange_account_tbl;
 import com.sorapp.jowncms.jowncms.Concepts.IExchangeAccount;
+import com.sorapp.jowncms.jowncms.Models.exchange_transactions_tbl;
 import com.sorapp.jowncms.jowncms.Models.kyc_tbl;
 import com.sorapp.jowncms.jowncms.Models.users_tbl;
 import com.sorapp.jowncms.jowncms.Repository.ExchangeAccount_Repo;
 import com.sorapp.jowncms.jowncms.Service.DateTime.DateTime;
+import com.sorapp.jowncms.jowncms.Service.ExchangeCurrencyHistory.ExchangeCurrencyHistory_Service;
+import com.sorapp.jowncms.jowncms.Service.ExchangeTransaction.ExchangeTransaction_Service;
 import com.sorapp.jowncms.jowncms.Service.KYC.KYC_Service;
+import com.sorapp.jowncms.jowncms.Service.Setting.Setting_Service;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.json.JSONObject;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -29,6 +35,9 @@ public class ExchangeAccount_Service
 
     @Autowired
     ExchangeAccount_Repo ExchangeAccount;
+
+    @Autowired
+    ExchangeTransaction_Service ExchangeTransactionService;
 
     @Autowired
     KYC_Service KYC;
@@ -139,23 +148,48 @@ public class ExchangeAccount_Service
     }
 
 
-    public boolean GetChangeBalance(long id,float balance)
+    public boolean GetChangeBalance(HttpServletRequest request,long id,float Nbalance)
     {
         try {
+
             //Get create instance
             exchange_account_tbl NAccount = ExchangeAccount.GetExchangeAccountById(id);
-            NAccount.setAccount_balance(balance);
+            float Old_Balance=NAccount.getAccount_balance();
+
+            NAccount.setAccount_balance(Nbalance);
             NAccount.setAccount_last_edit_datetime(DateTime.GetCurrentDateTime());
 
             //get add new done
             ExchangeAccount.GetUpdateExchangeAccount(NAccount);
+
+            //Get calculate new balance
+            float NewBalance=Old_Balance - Nbalance;
+
+
+            float CAD = (new JSONObject(ExchangeCurrencyHistory_Service.CurrencyList.getCurrency()).getFloat("IRR"));
+            float ExchangeRate = Setting_Service.convertCurrency(1,NAccount.getAccount_currency_type(),(NAccount.getAccount_currency_type().equals("CAD")?"IRR":"CAD"),CAD);
+
+
+            //Get submit transactions
+            exchange_transactions_tbl NTransaction=new exchange_transactions_tbl(
+                    DateTime.GetCurrentDateTime(),DateTime.GetCurrentDateTime(),
+                    NAccount.getAccount_currency_type(), ExchangeRate,
+                    NewBalance,"1",
+                    "OFFLINE",NAccount.getUser_id(),
+                    AdminAuthCheckMiddleware.user_data
+            );
+
+
+            //Get submit transaction
+            ExchangeTransactionService.AddNewTransaction(NTransaction);
+
 
             return true;
 
         }
         catch (Exception e)
         {
-
+            System.out.println("Errro New Balance : "+e.getMessage());
         }
 
         return false;

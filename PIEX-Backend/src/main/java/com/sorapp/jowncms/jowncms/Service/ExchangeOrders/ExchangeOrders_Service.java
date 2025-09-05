@@ -196,19 +196,26 @@ public class ExchangeOrders_Service
 
             if(UserData.getUser_type().equals("ADMIN"))
             {
-                Order.setPayment_status("Over");
+                //Get Update seller Bank account
+                exchange_account_tbl seller_bank_account=Order.getSeller_account_id();
+                float NSellerBalance = seller_bank_account.getAccount_balance() + Order.getTotal_value();
+                seller_bank_account.setAccount_balance(NSellerBalance);
+                ExchangeAccountRepo.GetUpdateExchangeAccount(seller_bank_account);
 
-//                //Get Update seller Bank account
-//                exchange_account_tbl seller_bank_account=Order.getSeller_account_id();
-//                float NSellerBalance = seller_bank_account.getAccount_balance() + Order.getTotal_value();
-//                seller_bank_account.setAccount_balance(NSellerBalance);
-//                ExchangeAccountRepo.GetUpdateExchangeAccount(seller_bank_account);
-//
-//                //Get update user Bank account
-//                exchange_account_tbl user_bank_account=Order.getAccount_id();
-//                float NBalance = seller_bank_account.getAccount_balance() - Order.getTotal_value();
-//                user_bank_account.setAccount_balance(NBalance);
-//                ExchangeAccountRepo.GetUpdateExchangeAccount(user_bank_account);
+                //Get update user Bank account
+                if(Order.getUser_id() != null)
+                {
+                    exchange_account_tbl user_bank_account = Order.getAccount_id();
+                    float NBalance = seller_bank_account.getAccount_balance() - Order.getTotal_value();
+                    user_bank_account.setAccount_balance(NBalance);
+                    ExchangeAccountRepo.GetUpdateExchangeAccount(user_bank_account);
+                }
+
+                Order.setPayment_status("1");
+                Order.setTransaction_status(true);
+                Order.setSeller_receipt_status(true);
+                Order.setUser_receipt_status(true);
+                Order.setPayment_status("Over");
 
                 //Get submit
                 ExchangeOrderRepo.UpdateOrder(Order);

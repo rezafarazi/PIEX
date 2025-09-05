@@ -10,6 +10,8 @@ import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.ModelAndView;
 
+import javax.servlet.http.HttpServletRequest;
+
 @Slf4j
 @RequiredArgsConstructor
 @Controller
@@ -61,10 +63,10 @@ public class AdminBankAccountController
 
 
     @RequestMapping(value = "/BankAccount/ChnageBalance",method = RequestMethod.POST)
-    public String BankAccountResult(@RequestParam String account_id,@RequestParam String balance)
+    public String BankAccountResult(HttpServletRequest request, @RequestParam String account_id, @RequestParam String balance)
     {
         //Get changeing
-        boolean result=ExchangeAccountService.GetChangeBalance(Integer.parseInt(account_id),Float.parseFloat(balance));
+        boolean result=ExchangeAccountService.GetChangeBalance(request,Integer.parseInt(account_id),Float.parseFloat(balance));
 
         if(result)
         {
