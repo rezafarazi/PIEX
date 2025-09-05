@@ -520,7 +520,9 @@ public class Users_Service implements IUser
     {
         try(Session session=sessionFactory.openSession())
         {
-            return session.createQuery("FROM users_tbl users WHERE users.username LIKE '%"+seach+"%' OR users.name LIKE '%"+seach+"%' OR users.family LIKE '%"+seach+"%'").list();
+            return session.createQuery("FROM users_tbl users WHERE users.username LIKE :search OR users.name LIKE :search OR users.family LIKE :search")
+                    .setParameter("search","%"+seach+"%")
+                    .list();
         }
     }
 

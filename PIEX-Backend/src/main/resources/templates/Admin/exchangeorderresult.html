@@ -55,8 +55,14 @@
               <tbody>
               <tr th:each="Order:${UserExchangeOrdersResult}">
                 <td th:text="${Order.getId()}"/>
-                <td th:text="${Order.getUser_id().getName()}"/>
-                <td th:text="${Order.getUser_id().getFamily()}"/>
+
+                <td th:if="${Order.getSeller_user_id()!=null}" th:text="${Order.getSeller_user_id().getName()}"/>
+                <td th:unless="${Order.getSeller_user_id()!=null}" th:text="${Order.getUser_id().getName()}"/>
+
+                <td th:if="${Order.getSeller_user_id()!=null}" th:text="${Order.getSeller_user_id().getFamily()}"/>
+                <td th:unless="${Order.getSeller_user_id()!=null}" th:text="${Order.getUser_id().getFamily()}"/>
+
+
                 <td th:text="${Order.getTotal_value()}"/>
                 <td th:text="${Order.getPayment_status()}">
                 <td>

@@ -31,8 +31,10 @@ public class AdminExchangeOrdersController
     {
         ModelAndView result=new ModelAndView();
 
-        result.setViewName("Admin/exchangeorder");
+        result.setViewName("Admin/exchangeorderresult");
         result.addObject("user_data", AdminAuthCheckMiddleware.user_data);
+
+        result.addObject("UserExchangeOrdersResult",ExchangeOrderRepo.GetPendingList());
 
         return result;
     }

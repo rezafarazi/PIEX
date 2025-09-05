@@ -21,6 +21,42 @@
             <!-- Account Title -->
             <div class="col-md-6">
               <div class="form-group">
+                <label>Name : </label>
+                <label th:text="${bankditales.getUser_id().getName()}"/>
+              </div>
+            </div>
+
+            <!-- Account Number -->
+            <div class="col-md-6">
+              <div class="form-group">
+                <label>Last Name : </label>
+                <label th:text="${bankditales.getUser_id().getFamily()}"/>
+              </div>
+            </div>
+          </div>
+
+          <div class="row">
+            <!-- Account Title -->
+            <div class="col-md-6">
+              <div class="form-group">
+                <label>Username : </label>
+                <label th:text="${bankditales.getUser_id().getUsername()}"/>
+              </div>
+            </div>
+
+            <!-- Account Number -->
+            <div class="col-md-6">
+              <div class="form-group">
+                <label>Phone : </label>
+                <label th:text="${bankditales.getUser_id().getPhone()}"/>
+              </div>
+            </div>
+          </div>
+
+          <div class="row">
+            <!-- Account Title -->
+            <div class="col-md-6">
+              <div class="form-group">
                 <label>Account Title : </label>
                 <label th:text="${bankditales.getAccount_title()}"/>
               </div>
@@ -90,14 +126,14 @@
 
           </div>
 
-          <div class="row">
-            <a th:href="@{/Admin/Panel/BankAccount/Active/}+${bankditales.getId()}" class="col-md-4" style="border-radius: 10px;display: flex;justify-content: center;align-items: center;margin: 0px;padding: 14px;">
+          <div class="row" style="display: flex;justify-content: center;align-items: center;">
+            <a th:href="@{/Admin/Panel/BankAccount/Active/}+${bankditales.getId()}" class="col-md-3 btn-success" style="border-radius: 10px;display: flex;justify-content: center;align-items: center;margin: 10px;padding: 14px;">
               Active
             </a>
-            <a th:href="@{/Admin/Panel/BankAccount/InActive/}+${bankditales.getId()}" class="col-md-4" style="border-radius: 10px;display: flex;justify-content: center;align-items: center;margin: 0px;padding: 14px;">
+            <a th:href="@{/Admin/Panel/BankAccount/InActive/}+${bankditales.getId()}" class="col-md-3 btn-danger" style="border-radius: 10px;display: flex;justify-content: center;align-items: center;margin: 10px;padding: 14px;">
               Inactive
             </a>
-            <a th:href="@{/Admin/Panel/BankAccount/InActiveFromAdmin/}+${bankditales.getId()}" class="col-md-4" style="border-radius: 10px;display: flex;justify-content: center;align-items: center;margin: 0px;padding: 14px;">
+            <a th:href="@{/Admin/Panel/BankAccount/InActiveFromAdmin/}+${bankditales.getId()}" class="col-md-3 btn-danger" style="border-radius: 10px;display: flex;justify-content: center;align-items: center;margin: 10px;padding: 14px;">
               Inactive From Admin
             </a>
           </div>

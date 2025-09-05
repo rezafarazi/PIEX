@@ -128,6 +128,7 @@ async function GetOnClickOnSubmitNewOrder(e)
 {
     try
     {
+        var order_opration_type= window.document.getElementById("order_opration_type");
         var ReceiptImage=window.document.getElementById("ReceiptImage");
         var currency_value = window.document.getElementById("currency_value");
         var currency_type = window.document.getElementById("currency_type");
@@ -140,6 +141,7 @@ async function GetOnClickOnSubmitNewOrder(e)
         }
 
         const formData = new FormData();
+        formData.append('opration', document.getElementById('order_opration_type').value.trim());
         formData.append('currency_value', document.getElementById('currency_value').value.trim());
         formData.append('currency_type', document.getElementById('currency_type').value.trim());
         formData.append('currency_account_name', document.getElementById('currency_account_name').value.trim());
@@ -217,8 +219,6 @@ function CalculateCommission(e)
             finalAmount=commission;
         }
 
-        BankAccountAddress.innerText = CABank;
-
     } else if (currencyType === "IRR") {
         if (COMMISSION_IRR >= 100) {
             // Fixed amount commission
@@ -249,6 +249,8 @@ function CalculateCommission(e)
     var NewOrderDialogCommissionBottomFinalText = window.document.getElementById("NewOrderDialogCommissionBottomFinalText");
     var NewOrderDialogCommissionBottomFinalTextRep=window.document.getElementById("NewOrderDialogCommissionBottomFinalTextRep");
 
+    var order_opration_type= window.document.getElementById("order_opration_type").value;
+
     if (currencyType === "CAD")
     {
         // Calculate total in CAD and its IRR equivalent
@@ -261,6 +263,15 @@ function CalculateCommission(e)
 
         MostPayCAD=totalAmountCAD;
         MostPayIRR=equivalentIRR;
+
+        if(order_opration_type == "Buy")
+        {
+            BankAccountAddress.innerText = CABank;
+        }
+        else
+        {
+            BankAccountAddress.innerText = IRBank;
+        }
     }
     else if (currencyType === "IRR")
     {
@@ -275,6 +286,15 @@ function CalculateCommission(e)
 
         MostPayCAD=equivalentCAD;
         MostPayIRR=totalAmountIRR;
+
+        if(order_opration_type == "Buy")
+        {
+            BankAccountAddress.innerText = IRBank;
+        }
+        else
+        {
+            BankAccountAddress.innerText = CABank;
+        }
     }
 }
 

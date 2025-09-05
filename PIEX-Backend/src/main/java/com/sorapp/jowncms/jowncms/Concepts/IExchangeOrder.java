@@ -22,6 +22,8 @@ public interface IExchangeOrder
 
     public List<exchange_orders_tbl> GetSearch(String order_id);
 
+    public List<exchange_orders_tbl> GetPendingList();
+
     public exchange_orders_tbl GetOrder(long order_id);
 
 }

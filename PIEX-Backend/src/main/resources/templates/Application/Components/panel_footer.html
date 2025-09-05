@@ -45,6 +45,13 @@
                     <hr>
 
                     <div class="form-group">
+                        <label for="currency_type">Opration</label>
+                        <select class="form-control dialog_input" id="order_opration_type" required>
+                            <option value="Sell">Sell</option>
+                            <option value="Buy">Buy</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
                         <label for="currency_value">How much currency do you want to sell?</label>
                         <input onchange="CalculateCommission(this)" type="number" class="form-control dialog_input" id="currency_value" placeholder="1000">
                     </div>

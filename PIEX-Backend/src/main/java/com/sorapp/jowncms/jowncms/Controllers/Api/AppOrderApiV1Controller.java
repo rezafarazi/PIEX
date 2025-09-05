@@ -21,14 +21,14 @@ public class AppOrderApiV1Controller
     ExchangeOrders_Service ExchangeOrdersService;
 
     @PostMapping("/GetAddNewOrEditBankAccount")
-    public ResponseEntity<?> GetAddNewOrder(HttpServletRequest request, HttpServletResponse response,
+    public ResponseEntity<?> GetAddNewOrder(HttpServletRequest request, HttpServletResponse response,@RequestParam String opration,
                                             @RequestParam String currency_value, @RequestParam String currency_type,
                                             @RequestParam String currency_account_name, MultipartFile receiptimage,
                                             @RequestParam String mostpay_cad, @RequestParam String mostpay_irr)
     {
 
         //Get add new user
-        boolean result = ExchangeOrdersService.AddNewOrder(request,currency_value,currency_type,currency_account_name,receiptimage,mostpay_cad,mostpay_irr);
+        boolean result = ExchangeOrdersService.AddNewOrder(request,opration,currency_value,currency_type,currency_account_name,receiptimage,mostpay_cad,mostpay_irr);
 
         if(result)
         {

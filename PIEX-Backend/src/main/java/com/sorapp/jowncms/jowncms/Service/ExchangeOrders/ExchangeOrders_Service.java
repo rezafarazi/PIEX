@@ -53,7 +53,7 @@ public class ExchangeOrders_Service
     public static float Commission_IRR=0;
 
 
-    public boolean AddNewOrder(HttpServletRequest request, String currency_value, String currency_type, String currency_account_name, MultipartFile receiptimage,String mostpay_cad,String mostpay_irr)
+    public boolean AddNewOrder(HttpServletRequest request,String opration, String currency_value, String currency_type, String currency_account_name, MultipartFile receiptimage,String mostpay_cad,String mostpay_irr)
     {
         try
         {
@@ -103,7 +103,7 @@ public class ExchangeOrders_Service
                 currency_value=currency_value_before_commission+"";
             }
 
-            exchange_orders_tbl NOrder = new exchange_orders_tbl("Sell", currency_type, Float.parseFloat(currency_value),
+            exchange_orders_tbl NOrder = new exchange_orders_tbl(opration, currency_type, Float.parseFloat(currency_value),
                     "Pending", DateTime.GetCurrentDateTime(), DateTime.GetCurrentDateTime(), UserData,account,ValueWhenSell,false,commission_value,
                     FileUploadRepo.UploadFile_Repo(receiptimage),mostpay_cad,mostpay_irr);
 

@@ -91,6 +91,14 @@ public class ExchangeOrders_Repo implements IExchangeOrder
     }
 
     @Override
+    public List<exchange_orders_tbl> GetPendingList() {
+        try(Session session=sessionFactory.openSession())
+        {
+            return session.createQuery("FROM exchange_orders_tbl Order WHERE Order.payment_status LIKE 'Pending' order by id desc").list();
+        }
+    }
+
+    @Override
     public exchange_orders_tbl GetOrder(long order_id) {
         try(Session session=sessionFactory.openSession())
         {
