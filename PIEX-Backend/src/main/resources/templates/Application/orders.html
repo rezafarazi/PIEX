@@ -21,7 +21,7 @@
                                 <th> Total Value </th>
                                 <th> Payment Status </th>
                                 <th> Counterparty </th>
-                                <th> Action </th>
+<!--                                <th> Action </th>-->
                             </tr>
                             </thead>
                             <tbody>
@@ -43,18 +43,18 @@
                                         <img th:src="@{/Files/}+${Order.getSeller_user_id().getProfile_image_id().getFile_hash()}" alt="image">
                                         <span th:text="${Order.getSeller_user_id().getName()}+' '+${Order.getSeller_user_id().getFamily()}" class="ps-2"/>
                                     </td>
-                                    <td>
-                                        <div class="dropdown">
-                                            <button type="button" class="btn p-0 hide-arrow" data-bs-toggle="dropdown" aria-expanded="false">
-                                                <i class="mdi mdi-dots-vertical"></i>
-                                            </button>
-                                            <div class="dropdown-menu" style="">
-                                                <a class="dropdown-item" target="_blank" th:attr="data-dialog-text=${Order.getId()},data-dialog-value=${Order.getTotal_value()}" onclick="OpenTakeCurrencyDialog(this,this.getAttribute('data-dialog-text'),this.getAttribute('data-dialog-value'))">
-                                                    <i class="mdi mdi-hand-peace action-menu-item-icon"></i>Get Take
-                                                </a>
-                                            </div>
-                                        </div>
-                                    </td>
+<!--                                    <td>-->
+<!--                                        <div class="dropdown">-->
+<!--                                            <button type="button" class="btn p-0 hide-arrow" data-bs-toggle="dropdown" aria-expanded="false">-->
+<!--                                                <i class="mdi mdi-dots-vertical"></i>-->
+<!--                                            </button>-->
+<!--                                            <div class="dropdown-menu" style="">-->
+<!--                                                <a class="dropdown-item" target="_blank" th:attr="data-dialog-text=${Order.getId()},data-dialog-value=${Order.getTotal_value()}" onclick="OpenTakeCurrencyDialog(this,this.getAttribute('data-dialog-text'),this.getAttribute('data-dialog-value'))">-->
+<!--                                                    <i class="mdi mdi-hand-peace action-menu-item-icon"></i>Get Take-->
+<!--                                                </a>-->
+<!--                                            </div>-->
+<!--                                        </div>-->
+<!--                                    </td>-->
                                 </tr>
 
                             </tbody>

@@ -19,7 +19,7 @@ public class exchange_currency_history_tbl
     @Column(name = "currency",length = 4096)
     String currency;
 
-    @Column(name = "secondarycurrency",length = 4096)
+    @Column(name = "secondarycurrency",length = 8200)
     String secondarycurrency;
 
     @Column(name = "datetime")
@@ -27,12 +27,10 @@ public class exchange_currency_history_tbl
 
     public exchange_currency_history_tbl(String currency, String secondarycurrency, String datetime) {
         this.currency = currency;
-        secondarycurrency = secondarycurrency;
+        this.secondarycurrency = secondarycurrency;
         this.datetime = datetime;
     }
 
     public exchange_currency_history_tbl() {
-
     }
-
 }

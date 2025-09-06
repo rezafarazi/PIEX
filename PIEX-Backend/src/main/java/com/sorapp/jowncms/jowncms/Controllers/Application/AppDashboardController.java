@@ -1,5 +1,6 @@
 package com.sorapp.jowncms.jowncms.Controllers.Application;
 
+import com.sorapp.jowncms.jowncms.APISettings.CurreneciesModel;
 import com.sorapp.jowncms.jowncms.Concepts.ICurrencies;
 import com.sorapp.jowncms.jowncms.DTO.ExchnageBankAccountDTO;
 import com.sorapp.jowncms.jowncms.Middleware.UserAuthCheckMiddleware;
@@ -62,7 +63,7 @@ public class AppDashboardController
         }
 
         //Get Currency to CurrencyConcept
-        ICurrencies CurrencyData=new ICurrencies(ExchangeCurrencyHistoryService.GetLatestCurrencyData().getCurrency().toString());
+        CurreneciesModel CurrencyData=new CurreneciesModel(ExchangeCurrencyHistoryService.GetLatestCurrencyData().getSecondarycurrency().toString());
         result.addObject("CurrencyExchangeSell", CurrencyData);
 
 

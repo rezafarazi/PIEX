@@ -13,6 +13,7 @@ import com.sorapp.jowncms.jowncms.Concepts.IFileUpload;
 import com.sorapp.jowncms.jowncms.Service.City.City_Service;
 import com.sorapp.jowncms.jowncms.Service.KYC.KYC_Service;
 import com.sorapp.jowncms.jowncms.Service.Notification.Notification_Service;
+import com.sorapp.jowncms.jowncms.Service.SMTP.Mail;
 import com.sorapp.jowncms.jowncms.Service.UserType.UserType_Service;
 import com.sorapp.jowncms.jowncms.Service.Users.Users_Service;
 import com.warrenstrange.googleauth.GoogleAuthenticator;
@@ -65,6 +66,9 @@ public class AdminUserManageController
 
     @Autowired
     KYC_Service KYCService;
+
+    @Autowired
+    Mail MailSender;
 
     private final GoogleAuthenticator gAuth;
 
@@ -270,6 +274,10 @@ public class AdminUserManageController
     {
         users_tbl user = User_Services.GetUser(Integer.parseInt(user_id));
         Notification_Services.NewNotification(title,content_text,link,AdminAuthCheckMiddleware.user_data.getUsername(),false,user);
+
+        //Send email
+        MailSender.SendSimpleEmail(user.getEmail(),title,content_text);
+
         return "redirect:" + request.getHeader("referer")+"?message=Notification Successfuly sended";
     }
 

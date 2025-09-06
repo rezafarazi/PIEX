@@ -1,5 +1,6 @@
 package com.sorapp.jowncms.jowncms.Schedule;
 
+import com.sorapp.jowncms.jowncms.APISettings.CurreneciesModel;
 import com.sorapp.jowncms.jowncms.Service.ExchangeCurrencyHistory.ExchangeCurrencyHistory_Service;
 import org.apache.http.impl.client.DefaultHttpClient;
 import org.json.JSONObject;
@@ -32,7 +33,7 @@ public class CurrencyHistorySchedule
             //Get Httpclient
             HttpClient http=HttpClient.newHttpClient();
             HttpRequest http_rquest=HttpRequest.newBuilder()
-                    .uri(URI.create(CURRENCY_API_ADDR+"/CAD"))
+                    .uri(URI.create(CURRENCY_API_ADDR))
                     .header("Accept","application/json")
                     .GET()
                     .build();
@@ -43,28 +44,21 @@ public class CurrencyHistorySchedule
             );
 
 
-            HttpClient http2=HttpClient.newHttpClient();
-            HttpRequest http_rquest2=HttpRequest.newBuilder()
-                    .uri(URI.create(CURRENCY_API_ADDR+"/IRR"))
-                    .header("Accept","application/json")
-                    .GET()
-                    .build();
-
-            HttpResponse<String> CurrencyResponse2=http2.send(
-                    http_rquest2,
-                    HttpResponse.BodyHandlers.ofString()
-            );
-
             if(CurrencyResponse.statusCode()==200)
             {
                 JSONObject ResponseJson = new JSONObject(CurrencyResponse.body().toString());
-                JSONObject ResponseJson2 = new JSONObject(CurrencyResponse2.body().toString());
 
-                //Get add currency history to database
-                String rates=ResponseJson.get("rates").toString();
-                String rates2=ResponseJson2.get("rates").toString();
+                //Concast json to model
+                CurreneciesModel Cmod=new CurreneciesModel(ResponseJson.toString());
 
-                ExchangeCurrencyHistoryService.GetAddNewHistory(rates,rates2);
+                JSONObject Rates=new JSONObject();
+                Rates.put("IRR",Cmod.getCad().getSell());
+                Rates.put("USD",Cmod.getUsd().getSell());
+                Rates.put("TRY",Cmod.getTryy().getSell());
+                Rates.put("AED",Cmod.getAed().getSell());
+//                Rates.put("CAD",Cmod.getCad().getSell());
+
+                ExchangeCurrencyHistoryService.GetAddNewHistory(Rates.toString(),ResponseJson.toString());
             }
         }
         catch (Exception e)

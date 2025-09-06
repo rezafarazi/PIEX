@@ -36,6 +36,7 @@ public class ExchangeCurrencyHistory_Service implements IExchangeCurrencyHistory
         }
         catch (Exception e)
         {
+            System.out.println("Error when insert new history : "+e.getMessage());
             CurrencyList = GetLatestCurrencyData();
         }
     }

@@ -88,7 +88,8 @@ async function GetOpenNewOrderDialog(e)
     //Get Currency VALUES
     var CurrencyHistoryApi=await GetReadCurrenciesHistoryValue(this);
     var CurrencyHistoryData = JSON.parse(CurrencyHistoryApi.data);
-    CAD_VALUE = convertCurrency(1, 'IRR', 'CAD', CurrencyHistoryData.IRR);
+
+    CAD_VALUE = convertCurrency(1, 'IRR', 'CAD', parseFloat(CurrencyHistoryData.IRR));
     IRR_VALUE = CurrencyHistoryData.IRR;
     console.log("CAD : "+CAD_VALUE);
     console.log("IRR : "+IRR_VALUE);
@@ -797,17 +798,14 @@ async function SendTakeDitalesApi(formData) {
 
 
 
-
-
-function convertCurrency(amount, fromCurrency, toCurrency, cadExchangeRate = 31011.29)
-{
-    // Validate input
+function convertCurrency(amount, fromCurrency, toCurrency, cadToIrrRate = 74500) {
+    // Input validation
     if (typeof amount !== 'number' || amount < 0) {
         throw new Error('Amount must be a positive number');
     }
 
-    if (typeof cadExchangeRate !== 'number' || cadExchangeRate <= 0) {
-        throw new Error('Exchange rate must be a positive number');
+    if (typeof cadToIrrRate !== 'number' || cadToIrrRate <= 0) {
+        throw new Error('CAD exchange rate must be a positive number');
     }
 
     if (!['CAD', 'IRR'].includes(fromCurrency) || !['CAD', 'IRR'].includes(toCurrency)) {
@@ -819,33 +817,27 @@ function convertCurrency(amount, fromCurrency, toCurrency, cadExchangeRate = 310
         return amount;
     }
 
-    // Calculate reverse rate
-    const reverseRate = 1 / cadExchangeRate;
-
     // Convert CAD to IRR
     if (fromCurrency === 'CAD' && toCurrency === 'IRR') {
-        return amount * cadExchangeRate;
+        return Math.round(amount * cadToIrrRate);
     }
 
     // Convert IRR to CAD
     if (fromCurrency === 'IRR' && toCurrency === 'CAD') {
-        return amount * reverseRate;
+        return Number((amount / cadToIrrRate).toFixed(8));
     }
 }
 
-// Helper functions with exchange rate parameter
-function cadToIrr(cadAmount, exchangeRate = 31011.29)
-{
+// Helper functions
+function cadToIrr(cadAmount, exchangeRate = 74500) {
     return convertCurrency(cadAmount, 'CAD', 'IRR', exchangeRate);
 }
 
-function irrToCad(irrAmount, exchangeRate = 31011.29)
-{
+function irrToCad(irrAmount, exchangeRate = 74500) {
     return convertCurrency(irrAmount, 'IRR', 'CAD', exchangeRate);
 }
 
 function formatNumberWithCommas(number) {
-    const numStr = String(number).replace(/[^0-9]/g, '');
-
+    const numStr = String(Math.round(number)).replace(/[^0-9]/g, '');
     return numStr.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
 }

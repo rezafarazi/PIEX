@@ -203,7 +203,7 @@
                                                     </td>
                                                     <td>USA</td>
 <!--                                                    <td class="text-right"> 1 </td>-->
-                                                    <td th:text='${CurrencyExchangeSell.getUSD()}' class="text-right font-weight-medium"/>
+                                                    <td th:text='${CurrencyExchangeSell.getUsd().getSell()}' class="text-right font-weight-medium"/>
                                                 </tr>
                                                 <tr>
                                                     <td>
@@ -211,15 +211,7 @@
                                                     </td>
                                                     <td>EURO</td>
 <!--                                                    <td class="text-right"> 1 </td>-->
-                                                    <td th:text='${CurrencyExchangeSell.getEUR()}' class="text-right font-weight-medium"/>
-                                                </tr>
-                                                <tr>
-                                                    <td>
-                                                        <i class="flag-icon flag-icon-ir"></i>
-                                                    </td>
-                                                    <td>IRR</td>
-<!--                                                    <td class="text-right"> 1 </td>-->
-                                                    <td th:text='${CurrencyExchangeSell.getIRR()}' class="text-right font-weight-medium"/>
+                                                    <td th:text='${CurrencyExchangeSell.getEur().getSell()}' class="text-right font-weight-medium"/>
                                                 </tr>
                                                 <tr>
                                                     <td>
@@ -227,7 +219,7 @@
                                                     </td>
                                                     <td>TRY</td>
 <!--                                                    <td class="text-right"> 1 </td>-->
-                                                    <td th:text='${CurrencyExchangeSell.getTRY()}' class="text-right font-weight-medium"/>
+                                                    <td th:text='${CurrencyExchangeSell.getTryy().getSell()}' class="text-right font-weight-medium"/>
                                                 </tr>
                                                 <tr>
                                                     <td>
@@ -235,7 +227,7 @@
                                                     </td>
                                                     <td>GBP</td>
 <!--                                                    <td class="text-right"> 1 </td>-->
-                                                    <td th:text='${CurrencyExchangeSell.getGBP()}' class="text-right font-weight-medium"/>
+                                                    <td th:text='${CurrencyExchangeSell.getGbp().getSell()}' class="text-right font-weight-medium"/>
                                                 </tr>
                                                 <tr>
                                                     <td>
@@ -243,7 +235,15 @@
                                                     </td>
                                                     <td>UAE</td>
 <!--                                                    <td class="text-right"> 1 </td>-->
-                                                    <td th:text='${CurrencyExchangeSell.getAED()}' class="text-right font-weight-medium"/>
+                                                    <td th:text='${CurrencyExchangeSell.getAed().getSell()}' class="text-right font-weight-medium"/>
+                                                </tr>
+                                                <tr>
+                                                    <td>
+                                                        <i class="flag-icon flag-icon-ca"></i>
+                                                    </td>
+                                                    <td>UAE</td>
+                                                    <!--                                                    <td class="text-right"> 1 </td>-->
+                                                    <td th:text='${CurrencyExchangeSell.getCad().getSell()}' class="text-right font-weight-medium"/>
                                                 </tr>
                                                 </tbody>
                                             </table>
