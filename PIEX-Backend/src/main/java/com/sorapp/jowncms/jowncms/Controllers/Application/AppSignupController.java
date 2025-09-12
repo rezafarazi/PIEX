@@ -60,13 +60,13 @@ public class AppSignupController
 
         if(UserService.GetCheckUserExist(username,email))
         {
-            response.setViewName("redirect:/Signup?message=Username or email exist.");
+            response.setViewName("redirect:/Signup?message=Username or email already exists.");
             return response;
         }
 
 //        if(!email.toUpperCase().contains("@GMAIL.COM") || !email.toUpperCase().contains("@YAHOO.COM") || !email.toUpperCase().contains("@OUTLOOK.COM"))
 //        {
-//            response.setViewName("redirect:/Signup?message=Please Enter an valid Email");
+//            response.setViewName("redirect:/Signup?message=Please enter a valid email address.");
 //            return response;
 //        }
 
@@ -86,7 +86,7 @@ public class AppSignupController
         ModelAndView response=new ModelAndView();
         if(!UserService.GetCheckUserExist(contoken))
         {
-            response.setViewName("redirect:/Signup?message=We have a few problem in signup steps please try it.");
+            response.setViewName("redirect:/Signup?message=We encountered an issue during signup. Please try again.");
             return response;
         }
 
@@ -107,7 +107,7 @@ public class AppSignupController
         //Check user exist
         if(!UserService.GetCheckUserExist(contoken))
         {
-            return "redirect:/Signup?message=User not exist.";
+            return "redirect:/Signup?message=User does not exist.";
         }
 
         if(UserService.SignupUserThredStep(contoken,verify_code))
@@ -141,7 +141,7 @@ public class AppSignupController
         }
         else
         {
-            return "redirect:/Signup?message=Verify code is wrong.";
+            return "redirect:/Signup?message=Verification code is incorrect.";
         }
     }
 

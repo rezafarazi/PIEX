@@ -1,8 +1,6 @@
 package com.sorapp.jowncms.jowncms.Controllers.Application;
 
 import com.sorapp.jowncms.jowncms.APISettings.CurreneciesModel;
-import com.sorapp.jowncms.jowncms.Concepts.ICurrencies;
-import com.sorapp.jowncms.jowncms.DTO.ExchnageBankAccountDTO;
 import com.sorapp.jowncms.jowncms.Middleware.UserAuthCheckMiddleware;
 import com.sorapp.jowncms.jowncms.Models.users_tbl;
 import com.sorapp.jowncms.jowncms.Repository.ExchangeOrders_Repo;
@@ -108,9 +106,9 @@ public class AppDashboardController
         String KYC_Status = KYCService.GetKYCByUserId(UserAuthCheckMiddleware.getAuthenticatedUser(request).getId()).getStatus();
         result.addObject("KYCStatus", KYC_Status);
         if(KYC_Status.equals("0"))
-            result.addObject("message", "Your Most Upload KYC in Profile.");
+            result.addObject("message", "You must upload your KYC documents in your profile.");
         else if(KYC_Status.equals("3"))
-            result.addObject("message", "Your KYC Rejected From Admin.");
+            result.addObject("message", "Your KYC has been rejected by the admin.");
 
         result.setViewName("Application/dashboard");
         return result;

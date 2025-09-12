@@ -70,11 +70,11 @@ public class AdminBankAccountController
 
         if(result)
         {
-            return "redirect:/Admin/Panel/BankAccount/" + account_id + "?message=Account Balance Change Successful.";
+            return "redirect:/Admin/Panel/BankAccount/" + account_id + "?message=Operation completed successfully.";
         }
         else
         {
-            return "redirect:/Admin/Panel/BankAccount/" + account_id + "?message=You can not Changing Account Balance.";
+            return "redirect:/Admin/Panel/BankAccount/" + account_id + "?message=Unable to change account balance.";
         }
     }
 
@@ -85,21 +85,21 @@ public class AdminBankAccountController
     public String InActiveFromAdmin(@PathVariable String id)
     {
         ExchangeAccountService.GetChangeStatus(Long.parseLong(id),"InactiveFromAdmin");
-        return "redirect:/Admin/Panel/BankAccount/"+id+"?message=Opration is Successfully.";
+        return "redirect:/Admin/Panel/BankAccount/"+id+"?message=Operation completed successfully.";
     }
 
     @GetMapping("/BankAccount/InActive/{id}")
     public String InActive(@PathVariable String id)
     {
         ExchangeAccountService.GetChangeStatus(Long.parseLong(id),"Inactive");
-        return "redirect:/Admin/Panel/BankAccount/"+id+"?message=Opration is Successfully.";
+        return "redirect:/Admin/Panel/BankAccount/"+id+"?message=Operation completed successfully.";
     }
 
     @GetMapping("/BankAccount/Active/{id}")
     public String Active(@PathVariable String id)
     {
         ExchangeAccountService.GetChangeStatus(Long.parseLong(id),"Active");
-        return "redirect:/Admin/Panel/BankAccount/"+id+"?message=Opration is Successfully.";
+        return "redirect:/Admin/Panel/BankAccount/"+id+"?message=Operation completed successfully.";
     }
 
 }

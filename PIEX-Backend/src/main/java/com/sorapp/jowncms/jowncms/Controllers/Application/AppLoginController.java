@@ -146,7 +146,7 @@ public class AppLoginController
                         }
                         else if(user_data.getStatus().equals("5"))
                         {
-                            response.setViewName("redirect:/Login?message=User is disabled");
+                            response.setViewName("redirect:/Login?message=User account is disabled.");
                             return response;
                         }
                         else

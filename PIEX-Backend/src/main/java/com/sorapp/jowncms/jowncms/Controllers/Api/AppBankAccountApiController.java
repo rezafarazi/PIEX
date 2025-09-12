@@ -47,7 +47,7 @@ public class AppBankAccountApiController
         {
             Map<String,String> Result=new HashMap<>();
             Result.put("status","500");
-            Result.put("status_message","We can not insert new account. Please Check KYC Status");
+            Result.put("status_message","Unable to add a new account. Please check your KYC status.");
             return ResponseEntity.status(HttpStatus.OK).body(Result);
         }
 
@@ -76,7 +76,7 @@ public class AppBankAccountApiController
         {
             Map<String,String> Result=new HashMap<>();
             Result.put("status","500");
-            Result.put("status_message","We can not insert new account. Check KYC Status");
+            Result.put("status_message","Unable to add a new account.");
             return ResponseEntity.status(HttpStatus.OK).body(Result);
         }
 
@@ -107,7 +107,7 @@ public class AppBankAccountApiController
         {
             Map<String,String> Result=new HashMap<>();
             Result.put("status","500");
-            Result.put("status_message","We can not insert new account. Check KYC Status");
+            Result.put("status_message","Unable to add a new account.");
             return ResponseEntity.status(HttpStatus.OK).body(Result);
         }
     }
@@ -135,7 +135,7 @@ public class AppBankAccountApiController
         {
             Map<String,String> Result=new HashMap<>();
             Result.put("status","500");
-            Result.put("status_message","We can not insert new account. Check KYC Status");
+            Result.put("status_message","Unable to add a new account.");
             return ResponseEntity.status(HttpStatus.OK).body(Result);
         }
     }

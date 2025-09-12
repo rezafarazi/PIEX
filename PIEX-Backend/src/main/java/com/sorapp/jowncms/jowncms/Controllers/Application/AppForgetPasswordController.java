@@ -52,7 +52,7 @@ public class AppForgetPasswordController
 
         if(UserData.getStatus().equals("5"))
         {
-            response.setViewName("redirect:/ForgetPassword?messgae=User Deactived from Admin side");
+            response.setViewName("redirect:/ForgetPassword?messgae=User Deactived from Admin.");
             return response;
         }
 
@@ -75,18 +75,18 @@ public class AppForgetPasswordController
         if(!n_password.equals(r_password))
         {
             response.addObject("contoken",UserData.getLogin_token());
-            response.setViewName("Application/forgetpasswordverify?message=The input codes are not the same.");
+            response.setViewName("Application/forgetpasswordverify?message=The input codes do not match.");
             return response;
         }
 
         if(User_Services.ForgetPasswordVerifyAndRecovery(contoken,verify_code,n_password))
         {
-            response.setViewName("redirect:/Login?message=The new password has been fully implemented.");
+            response.setViewName("redirect:/Login?message=Your new password has been successfully set.");
             return response;
         }
         else
         {
-            response.setViewName("redirect:/Login?message=The input validation code is not valid. Please try again later.");
+            response.setViewName("redirect:/Login?message=The validation code is invalid. Please try again later.");
             return response;
         }
     }

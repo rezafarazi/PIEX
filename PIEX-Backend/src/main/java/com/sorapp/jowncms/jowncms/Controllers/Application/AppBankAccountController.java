@@ -45,11 +45,11 @@ public class AppBankAccountController
     {
         if(ExchangeAccountService.GetChangeAccountStatus(request,id))
         {
-            return "redirect:/User/Panel/BankAccount?message=Change Bank Account Status Changed Successful.";
+            return "redirect:/User/Panel/BankAccount?message=Bank account status changed successfully.";
         }
         else
         {
-            return "redirect:/User/Panel/BankAccount?message=You can not Change Account Status Yet.";
+            return "redirect:/User/Panel/BankAccount?message=You cannot change the account status yet.";
         }
     }
 

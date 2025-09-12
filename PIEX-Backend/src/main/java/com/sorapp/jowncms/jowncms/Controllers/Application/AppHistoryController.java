@@ -71,11 +71,11 @@ public class AppHistoryController
         boolean OprationStatus = ExchangeOrdersService.GetCancelOrder(request,order_id);
         if (OprationStatus)
         {
-            return "redirect:/User/Panel/History?message=Order Cancelled Successfully";
+            return "redirect:/User/Panel/History?message=Order cancelled successfully.";
         }
         else
         {
-            return "redirect:/User/Panel/History?message=Unable to Cancel Order";
+            return "redirect:/User/Panel/History?message=Unable to cancel the order.";
         }
     }
 

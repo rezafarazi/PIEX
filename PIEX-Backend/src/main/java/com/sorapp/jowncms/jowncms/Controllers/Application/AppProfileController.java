@@ -81,7 +81,7 @@ public class AppProfileController
         int KYC_ID = KYCService.CheckExistKYC(UserAuthCheckMiddleware.getAuthenticatedUser(request).getId());
         if(KYC_ID<=0)
         {
-            result.addObject("message","We have a few problem in server side please try again a few moment later.");
+            result.addObject("message","We are experiencing server issues. Please try again later.");
             return result;
         }
 
@@ -91,19 +91,19 @@ public class AppProfileController
 
         if(KYC.getStatus().equals("1"))
         {
-            result.addObject("message","Your KVC Accepted and you can now use PIEX.");
+            result.addObject("message","Your KYC has been accepted. You can now use PiEx.");
         }
         else if(KYC.getStatus().equals("0"))
         {
-            result.addObject("message","Your KVC Empty Yet Please Fill it.");
+            result.addObject("message","Your KYC is incomplete. Please fill it out.");
         }
         else if(KYC.getStatus().equals("3"))
         {
-            result.addObject("message","Your KVC Rejected. Please Refill it.");
+            result.addObject("message","Your KYC was rejected. Please resubmit your information.");
         }
         else if(KYC.getStatus().equals("2"))
         {
-            result.addObject("message","Your KVC Sended to Admin. Please Wait.");
+            result.addObject("message","Your KYC has been submitted to the admin. Please wait.");
         }
 
         return result;
@@ -117,7 +117,7 @@ public class AppProfileController
         int KYC_ID = KYCService.CheckExistKYC(UserAuthCheckMiddleware.getAuthenticatedUser(request).getId());
         if(KYC_ID<=0)
         {
-            return "redirect:/User/Panel/Profile?message=We have a few problem in server side please try again a few moment later.";
+            return "redirect:/User/Panel/Profile?message=Your KYC data is under review by the admin.";
         }
 
         //Get kyc
@@ -148,11 +148,11 @@ public class AppProfileController
 
             KYCService.UpdateKYC(KYC);
 
-            return "redirect:/User/Panel/Profile?message=Your KYC Data Get Checked from admin side";
+            return "redirect:/User/Panel/Profile?message=Your KYC data is under review by the admin.";
         }
         else
         {
-            return "redirect:/User/Panel/Profile?message=You can not change KYC Data when admin don`t open your permission";
+            return "redirect:/User/Panel/Profile?message=You cannot change your KYC data until the admin grants permission.";
         }
     }
 
@@ -163,7 +163,7 @@ public class AppProfileController
         //Check password and confirm password
         if(!newPassword.equals(rnewPassword))
         {
-            return "redirect:/User/Panel/Profile?message=Your New Password and Confirm Password is not Equals.";
+            return "redirect:/User/Panel/Profile?message=Your new password and confirmation password do not match.";
         }
 
         if(profileImage!=null)
@@ -203,7 +203,7 @@ public class AppProfileController
             );
         }
 
-        return "redirect:/User/Panel/Profile?message=User Profile is updated now.";
+        return "redirect:/User/Panel/Profile?message=Your profile has been updated successfully.";
     }
 
 
@@ -240,7 +240,7 @@ public class AppProfileController
     {
         UserService.Google2F(UserAuthCheckMiddleware.getAuthenticatedUser(request),"Diactive","");
         SetAuthToken(response,request,UserAuthCheckMiddleware.getAuthenticatedUser(request).getUsername(),UserAuthCheckMiddleware.getAuthenticatedUser(request).getPassword());
-        return "redirect:/User/Panel/Profile?message=Your 2AF Successfully Deactived";
+        return "redirect:/User/Panel/Profile?message=Two-factor authentication has been successfully deactivated.";
     }
 
 

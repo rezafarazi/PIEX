@@ -41,7 +41,7 @@ public class AppOrderApiV1Controller
         {
             Map<String,String> Result=new HashMap<>();
             Result.put("status","500");
-            Result.put("status_message","We can not insert new account.");
+            Result.put("status_message","Unable to add a new account.");
             return ResponseEntity.status(HttpStatus.OK).body(Result);
         }
 
@@ -67,7 +67,7 @@ public class AppOrderApiV1Controller
         {
             Map<String,String> Result=new HashMap<>();
             Result.put("status","500");
-            Result.put("status_message","We can not insert new account.");
+            Result.put("status_message","Unable to add a new account.");
             return ResponseEntity.status(HttpStatus.OK).body(Result);
         }
     }

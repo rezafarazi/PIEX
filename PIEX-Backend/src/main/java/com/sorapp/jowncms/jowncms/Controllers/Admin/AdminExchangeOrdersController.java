@@ -90,11 +90,11 @@ public class AdminExchangeOrdersController
 
         if(result)
         {
-            return "redirect:/Admin/Panel/ExchangeOrders/Comission/"+order_id+"?message=Commission Change is Successful.";
+            return "redirect:/Admin/Panel/ExchangeOrders/Comission/"+order_id+"?message=Commission updated successfully.";
         }
         else
         {
-            return "redirect:/Admin/Panel/ExchangeOrders/Comission/"+order_id+"?message=You can`t Order Commission.";
+            return "redirect:/Admin/Panel/ExchangeOrders/Comission/"+order_id+"?message=Unable to update commission for this order.";
         }
     }
 
@@ -107,9 +107,9 @@ public class AdminExchangeOrdersController
         boolean OprationStatus = ExchangeOrderService.GetCancelOrderFromAdmin(request,order_id);
 
         if(OprationStatus)
-            return "redirect:/Admin/Panel/ExchangeOrders/"+order_id+"?message=Order Cancelled From Admin.";
+            return "redirect:/Admin/Panel/ExchangeOrders/"+order_id+"?message=Order cancelled by admin.";
         else
-            return "redirect:/Admin/Panel/ExchangeOrders/"+order_id+"?message=You Can not Order Cancelled From Admin.";
+            return "redirect:/Admin/Panel/ExchangeOrders/"+order_id+"?message=Unable to cancel the order by admin.";
     }
 
 
@@ -119,9 +119,9 @@ public class AdminExchangeOrdersController
         boolean OprationStatus = ExchangeOrderService.GetCancelOrderOverFromAdmin(request,order_id);
 
         if(OprationStatus)
-            return "redirect:/Admin/Panel/ExchangeOrders/"+order_id+"?message=Order Overed Success From Admin.";
+            return "redirect:/Admin/Panel/ExchangeOrders/"+order_id+"?message=Order closed successfully by admin.";
         else
-            return "redirect:/Admin/Panel/ExchangeOrders/"+order_id+"?message=You Can not Over Order Canceled From Admin.";
+            return "redirect:/Admin/Panel/ExchangeOrders/"+order_id+"?message=Unable to close the order by admin.";
     }
 
 }

@@ -278,7 +278,7 @@ public class AdminUserManageController
         //Send email
         MailSender.SendSimpleEmail(user.getEmail(),title,content_text);
 
-        return "redirect:" + request.getHeader("referer")+"?message=Notification Successfuly sended";
+        return "redirect:" + request.getHeader("referer")+"?message=Notification sent successfully.";
     }
 
 
@@ -387,12 +387,12 @@ public class AdminUserManageController
             kyc.setStatus("1");
             KYCService.UpdateKYC(kyc);
 
-            return "redirect:/Admin/Panel/UserManager/User/KYC/"+kyc.getUser_id().getId()+"?message=KYC Accepted.";
+            return "redirect:/Admin/Panel/UserManager/User/KYC/"+kyc.getUser_id().getId()+"?message=KYC accepted.";
         }
         catch (Exception e)
         {
             System.err.println(e.getMessage());
-            return "redirect:/Admin/Panel/UserManager/User/KYC/"+kyc.getUser_id().getId()+"?message=We can not set new status in sended KYC.";
+            return "redirect:/Admin/Panel/UserManager/User/KYC/"+kyc.getUser_id().getId()+"?message=Unable to update the status of the submitted KYC.";
         }
     }
 
@@ -406,12 +406,12 @@ public class AdminUserManageController
             kyc.setStatus("3");
             KYCService.UpdateKYC(kyc);
 
-            return "redirect:/Admin/Panel/UserManager/User/KYC/"+kyc.getUser_id().getId()+"?message=KYC Rejected.";
+            return "redirect:/Admin/Panel/UserManager/User/KYC/"+kyc.getUser_id().getId()+"?message=KYC rejected.";
         }
         catch (Exception e)
         {
             System.err.println(e.getMessage());
-            return "redirect:/Admin/Panel/UserManager/User/KYC/"+kyc.getUser_id().getId()+"?message=We can not set new status in sended KYC.";
+            return "redirect:/Admin/Panel/UserManager/User/KYC/"+kyc.getUser_id().getId()+"?message=Unable to update the status of the submitted KYC.";
         }
     }
     /****************KYC End****************/
