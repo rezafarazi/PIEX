@@ -104,8 +104,19 @@ public class ExchangeOrders_Service
             }
 
             exchange_orders_tbl NOrder = new exchange_orders_tbl(opration, currency_type, Float.parseFloat(currency_value),
-                    "Pending", DateTime.GetCurrentDateTime(), DateTime.GetCurrentDateTime(), UserData,account,ValueWhenSell,false,commission_value,
-                    FileUploadRepo.UploadFile_Repo(receiptimage),mostpay_cad,mostpay_irr);
+                    "Pending", DateTime.GetCurrentDateTime(), DateTime.GetCurrentDateTime(), null,account,ValueWhenSell,false,commission_value,
+                    null,mostpay_cad,mostpay_irr);
+
+            if(opration.equals("Sell"))
+            {
+                NOrder.setSeller_user_id(UserData);
+                NOrder.setSeller_receipt_id(FileUploadRepo.UploadFile_Repo(receiptimage));
+            }
+            else if(opration.equals("Buy"))
+            {
+                NOrder.setUser_id(UserData);
+                NOrder.setUser_receipt_id(FileUploadRepo.UploadFile_Repo(receiptimage));
+            }
 
 //            exchange_orders_backups_tbl BackupOrder = new exchange_orders_backups_tbl("Sell", currency_type, Float.parseFloat(currency_value),
 //                    "Pending", DateTime.GetCurrentDateTime(), DateTime.GetCurrentDateTime(), UserData,account,ValueWhenSell,false,commission_value,
@@ -196,16 +207,29 @@ public class ExchangeOrders_Service
 
             if(UserData.getUser_type().equals("ADMIN"))
             {
-                //Get Update seller Bank account
-                exchange_account_tbl seller_bank_account=Order.getSeller_account_id();
-                float NSellerBalance = seller_bank_account.getAccount_balance() + Order.getTotal_value();
-                seller_bank_account.setAccount_balance(NSellerBalance);
-                ExchangeAccountRepo.GetUpdateExchangeAccount(seller_bank_account);
-
                 //Get update user Bank account
                 if(Order.getUser_id() != null)
                 {
+                    //Get Update seller Bank account
+                    exchange_account_tbl seller_bank_account=Order.getSeller_account_id();
+                    float NSellerBalance = seller_bank_account.getAccount_balance() + Order.getTotal_value();
+                    seller_bank_account.setAccount_balance(NSellerBalance);
+                    ExchangeAccountRepo.GetUpdateExchangeAccount(seller_bank_account);
+
                     exchange_account_tbl user_bank_account = Order.getAccount_id();
+                    float NBalance = seller_bank_account.getAccount_balance() - Order.getTotal_value();
+                    user_bank_account.setAccount_balance(NBalance);
+                    ExchangeAccountRepo.GetUpdateExchangeAccount(user_bank_account);
+                }
+                else if(Order.getSeller_user_id() != null)
+                {
+                    //Get Update seller Bank account
+                    exchange_account_tbl seller_bank_account=Order.getAccount_id();
+                    float NSellerBalance = seller_bank_account.getAccount_balance() + Order.getTotal_value();
+                    seller_bank_account.setAccount_balance(NSellerBalance);
+                    ExchangeAccountRepo.GetUpdateExchangeAccount(seller_bank_account);
+
+                    exchange_account_tbl user_bank_account = Order.getSeller_account_id();
                     float NBalance = seller_bank_account.getAccount_balance() - Order.getTotal_value();
                     user_bank_account.setAccount_balance(NBalance);
                     ExchangeAccountRepo.GetUpdateExchangeAccount(user_bank_account);

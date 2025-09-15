@@ -2,6 +2,7 @@ package com.sorapp.jowncms.jowncms.Repository;
 
 import com.sorapp.jowncms.jowncms.Concepts.IExchangeAccount;
 import com.sorapp.jowncms.jowncms.Models.exchange_account_tbl;
+import com.sorapp.jowncms.jowncms.Models.users_tbl;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -189,7 +190,8 @@ public class ExchangeAccount_Repo implements IExchangeAccount
     }
 
     @Override
-    public Long GetAccountCountByUser(int user_id) {
+    public Long GetAccountCountByUser(int user_id)
+    {
         try(Session session = sessionFactory.openSession()) {
             try {
                 Long count = (Long) session.createQuery(
@@ -223,6 +225,28 @@ public class ExchangeAccount_Repo implements IExchangeAccount
                 return 0L;
             }
         }
+    }
+
+    @Override
+    public float GetUserSumBankBalanceByCurrency(int user_id, String Currency)
+    {
+        try (Session session = sessionFactory.openSession()) {
+            List<exchange_account_tbl>transactionreslt = session.createQuery("FROM exchange_account_tbl e WHERE e.user_id.id = :userId AND e.account_currency_type = :currencyType")
+                    .setParameter("userId", user_id)
+                    .setParameter("currencyType", Currency)
+                    .list();
+
+            float result=0;
+            for (int i = 0; i < transactionreslt.size(); i++) {
+                result += transactionreslt.get(i).getAccount_balance();
+            }
+
+            return result;
+
+        } catch (Exception e) {
+
+        }
+        return 0.0f;
     }
 
 

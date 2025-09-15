@@ -3,6 +3,7 @@ package com.sorapp.jowncms.jowncms.Repository;
 import com.sorapp.jowncms.jowncms.Concepts.IExchangeOrder;
 import com.sorapp.jowncms.jowncms.Models.exchange_orders_backups_tbl;
 import com.sorapp.jowncms.jowncms.Models.exchange_orders_tbl;
+import com.sorapp.jowncms.jowncms.Models.users_tbl;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -103,6 +104,74 @@ public class ExchangeOrders_Repo implements IExchangeOrder
         try(Session session=sessionFactory.openSession())
         {
             return (exchange_orders_tbl) session.createQuery("FROM exchange_orders_tbl Order WHERE Order.id=:order_id").setParameter("order_id",order_id).list().get(0);
+        }
+    }
+
+    @Override
+    public float GetSumBuyAllOrdersByCurrency(users_tbl user_id, String currency) {
+        try (Session session = sessionFactory.openSession()) {
+            if(currency.equals("CAD")) {
+                List<exchange_orders_tbl> orderslst = session.createQuery("FROM exchange_orders_tbl Orders WHERE Orders.user_id.id = :userId AND Orders.payment_status LIKE 'Pending' AND Orders.currency_type = :currencyType")
+                        .setParameter("userId", user_id.getId())
+                        .setParameter("currencyType", currency)
+                        .list();
+
+                float result = 0;
+                for(int i=0;i<orderslst.size();i++)
+                {
+                    result+=Float.parseFloat(orderslst.get(i).getMostpay_cad());
+                }
+                return result;
+            }
+            else{
+                List<exchange_orders_tbl> orderslst = session.createQuery("FROM exchange_orders_tbl Orders WHERE Orders.user_id.id = :userId AND Orders.payment_status LIKE 'Pending' AND Orders.currency_type = :currencyType")
+                        .setParameter("userId", user_id.getId())
+                        .setParameter("currencyType", currency)
+                        .list();
+
+                float result = 0;
+                for(int i=0;i<orderslst.size();i++)
+                {
+                    result+=Float.parseFloat(orderslst.get(i).getMostpay_irr());
+                }
+                return result;
+            }
+        } catch (Exception e) {
+            return 0.0f;
+        }
+    }
+
+    @Override
+    public float GetSumSellAllOrdersByCurrency(users_tbl user_id, String currency) {
+        try (Session session = sessionFactory.openSession()) {
+            if(currency.equals("CAD")) {
+                List<exchange_orders_tbl> orderslst = session.createQuery("FROM exchange_orders_tbl Orders WHERE Orders.seller_user_id.id = :userId AND Orders.payment_status LIKE 'Pending' AND Orders.currency_type = :currencyType")
+                        .setParameter("userId", user_id.getId())
+                        .setParameter("currencyType", currency)
+                        .list();
+
+                float result = 0;
+                for(int i=0;i<orderslst.size();i++)
+                {
+                    result+=Float.parseFloat(orderslst.get(i).getMostpay_cad());
+                }
+                return result;
+            }
+            else {
+                List<exchange_orders_tbl> orderslst = session.createQuery("FROM exchange_orders_tbl Orders WHERE Orders.seller_user_id.id = :userId AND Orders.payment_status LIKE 'Pending' AND Orders.currency_type = :currencyType")
+                        .setParameter("userId", user_id.getId())
+                        .setParameter("currencyType", currency)
+                        .list();
+
+                float result = 0;
+                for(int i=0;i<orderslst.size();i++)
+                {
+                    result+=Float.parseFloat(orderslst.get(i).getMostpay_irr());
+                }
+                return result;
+            }
+        } catch (Exception e) {
+            return 0.0f;
         }
     }
 

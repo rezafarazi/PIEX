@@ -1,6 +1,7 @@
 package com.sorapp.jowncms.jowncms.Concepts;
 
 import com.sorapp.jowncms.jowncms.Models.exchange_transactions_tbl;
+import com.sorapp.jowncms.jowncms.Models.users_tbl;
 
 import java.util.List;
 
@@ -19,4 +20,5 @@ public interface IExchangeTransaction
 
     public List<exchange_transactions_tbl> GetTransactionsFromAdminSide(int admin_id);
 
+    public float GetAllInCheckTransactions(users_tbl user_id, String Currency);
 }

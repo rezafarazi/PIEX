@@ -90,4 +90,8 @@ public class exchange_transactions_tbl
     public exchange_transactions_tbl() {
     }
 
+
+    public String getDatetimeSPL() {
+        return datetime.split(" ")[0];
+    }
 }

@@ -9,14 +9,14 @@
         <div class="col-sm-3 grid-margin">
             <div class="card">
                 <div class="card-body">
-                    <h5>Credit Balance</h5>
+                    <h5>CAD Balance</h5>
                     <div class="row">
                         <div class="col-8 col-sm-12 col-xl-8 my-auto">
                             <div class="d-flex d-sm-block d-md-flex align-items-center">
-                                <h2 class="mb-0" th:text="${creditBalance}">$1000</h2>
-                                <p class="text-success ms-2 mb-0 font-weight-medium" th:text="${creditInUse + ' In Use'}">$400 In Use</p>
+                                <h2 class="mb-0" th:text="${cad_balance}">$1000</h2>
+                                <p class="text-success ms-2 mb-0 font-weight-medium" th:text="${cad_balance_in_check + ' In Check'}"> In Check</p>
                             </div>
-                            <h6 class="text-muted font-weight-normal" th:text="${availableCredit + ' Available'}">$600 Available</h6>
+                            <h6 class="text-muted font-weight-normal" th:text="${cad_balance_avalable + ' Available'}">$600 Available</h6>
                         </div>
                         <div class="col-4 col-sm-12 col-xl-4 text-center text-xl-right">
                             <i class="icon-lg mdi mdi-cash text-primary ms-auto"></i>
@@ -30,13 +30,14 @@
         <div class="col-sm-3 grid-margin">
             <div class="card">
                 <div class="card-body">
-                    <h5>Total Credit</h5>
+                    <h5>IRR Balance</h5>
                     <div class="row">
                         <div class="col-8 col-sm-12 col-xl-8 my-auto">
                             <div class="d-flex d-sm-block d-md-flex align-items-center">
-                                <h2 class="mb-0" th:text="${totalCredit}">$1000</h2>
+                                <h2 class="mb-0" th:text="${irr_balance}">$1000</h2>
+                                <p class="text-success ms-2 mb-0 font-weight-medium" th:text="${irr_balance_in_check + ' In Check'}"> In Check</p>
                             </div>
-                            <h6 class="text-muted font-weight-normal">Your Total Credit</h6>
+                            <h6 class="text-muted font-weight-normal" th:text="${irr_balance_avalable + ' Available'}">$600 Available</h6>
                         </div>
                         <div class="col-4 col-sm-12 col-xl-4 text-center text-xl-right">
                             <i class="icon-lg mdi mdi-credit-card text-danger ms-auto"></i>
@@ -50,14 +51,13 @@
         <div class="col-sm-3 grid-margin">
             <div class="card">
                 <div class="card-body">
-                    <h5>Credit in Use</h5>
+                    <h5>Ongoing Buys</h5>
                     <div class="row">
                         <div class="col-8 col-sm-12 col-xl-8 my-auto">
                             <div class="d-flex d-sm-block d-md-flex align-items-center">
-                                <h2 class="mb-0" th:text="${creditInUseAmount}">$2039</h2>
-                                <p class="text-danger ms-2 mb-0 font-weight-medium" th:text="${creditInUseChange + '%'}">-2.1%</p>
+                                <h2 class="mb-0" th:text="${ongoing_buy_cad + ' CAD'}"></h2>
                             </div>
-                            <h6 class="text-muted font-weight-normal" th:text="${creditInUseSinceLastMonth + '% Since last month'}">2.27% Since last month</h6>
+                            <h6 class="text-muted font-weight-normal" th:text="${ongoing_buy_irr + ' IRR'}">2.27% Since last month</h6>
                         </div>
                         <div class="col-4 col-sm-12 col-xl-4 text-center text-xl-right">
                             <i class="icon-lg mdi mdi-credit-card-clock-outline text-success ms-auto"></i>
@@ -71,14 +71,13 @@
         <div class="col-sm-3 grid-margin">
             <div class="card">
                 <div class="card-body">
-                    <h5>Available Credit</h5>
+                    <h5>Ongoing Sells</h5>
                     <div class="row">
                         <div class="col-8 col-sm-12 col-xl-8 my-auto">
                             <div class="d-flex d-sm-block d-md-flex align-items-center">
-                                <h2 class="mb-0" th:text="${availableCreditAmount}">$2039</h2>
-                                <p class="text-danger ms-2 mb-0 font-weight-medium" th:text="${availableCreditChange + '%'}">-2.1%</p>
+                                <h2 class="mb-0" th:text="${ongoing_sell_cad + ' CAD'}"></h2>
                             </div>
-                            <h6 class="text-muted font-weight-normal" th:text="${availableCreditSinceLastMonth + '% Since last month'}">2.27% Since last month</h6>
+                            <h6 class="text-muted font-weight-normal" th:text="${ongoing_sell_irr + ' IRR'}">2.27% Since last month</h6>
                         </div>
                         <div class="col-4 col-sm-12 col-xl-4 text-center text-xl-right">
                             <i class="icon-lg mdi mdi-cash-multiple text-warning ms-auto"></i>
@@ -95,7 +94,8 @@
                         <div class="card dash_height_order_and_crency">
                             <div class="card-body">
                                 <h4 class="card-title">My Orders</h4>
-                                <div th:if="${Orders.size()>0}" class="table-responsive">
+<!--                                <div th:if="${Orders.size()>0}" class="table-responsive">-->
+                                <div class="table-responsive">
                                     <table class="table">
                                         <thead>
                                         <tr>
@@ -107,7 +107,7 @@
                                         </tr>
                                         </thead>
                                         <tbody>
-                                            <tr th:each="Order:${Orders}">
+                                            <tr th:if="${Order.getSeller_user_id() != null}" th:each="Order:${Orders}">
                                                 <td>
                                                     <img th:title="${Order.getSeller_user_id().getName()}+' '+${Order.getSeller_user_id().getFamily()}" th:src="@{/File/}+${Order.getSeller_user_id().getProfile_image_id().getFile_hash()}" alt="image" />
                                                 </td>
@@ -125,15 +125,15 @@
                                         </tbody>
                                     </table>
                                 </div>
-                                <div th:unless="${Orders.size()>0}">
-                                    <div style="display: flex;justify-content:center;align-items: center;height: 300px;">
-                                        <div style="width: 320px;">
-                                            <img style="display: block;width: 140px;margin: 10px auto;" th:src="@{/Assets/Application/images/task.png}"/>
-                                            <p style="margin: 0px auto;text-align: center;font-size: 15px;">Empty yet</p>
-                                            <p style="margin: 15px auto;text-align: center;font-size: 12px;">You don't have any Order at this time. When we have important information to share with you, it will appear here.</p>
-                                        </div>
-                                    </div>
-                                </div>
+<!--                                <div th:unless="${Orders.size()>0}">-->
+<!--                                    <div style="display: flex;justify-content:center;align-items: center;height: 300px;">-->
+<!--                                        <div style="width: 320px;">-->
+<!--                                            <img style="display: block;width: 140px;margin: 10px auto;" th:src="@{/Assets/Application/images/task.png}"/>-->
+<!--                                            <p style="margin: 0px auto;text-align: center;font-size: 15px;">Empty yet</p>-->
+<!--                                            <p style="margin: 15px auto;text-align: center;font-size: 12px;">You don't have any Order at this time. When we have important information to share with you, it will appear here.</p>-->
+<!--                                        </div>-->
+<!--                                    </div>-->
+<!--                                </div>-->
                             </div>
                         </div>
                     </div>
@@ -142,7 +142,8 @@
                         <div class="card dash_height_order_and_crency">
                             <div class="card-body">
                                 <h4 class="card-title">Transactions Status</h4>
-                                <div th:if="${Transactions.size()>0}" class="table-responsive">
+<!--                                <div th:if="${Transactions.size()>0}" class="table-responsive">-->
+                                <div class="table-responsive">
                                     <table class="table">
                                         <thead>
                                         <tr>
@@ -156,7 +157,7 @@
                                             <tr th:each="Exchange:${Transactions}">
                                                 <td th:text="${Exchange.getId()}"/>
                                                 <td th:text="${Exchange.getTotal_value()}"/>
-                                                <td th:text="${Exchange.getDatetime()}"/>
+                                                <td th:text="${Exchange.getDatetimeSPL()}"/>
                                                 <td th:switch="true">
                                                     <div th:case='${Exchange.getStatus().equals("1")}' class="badge badge-outline-success">Approved</div>
                                                     <div th:case='${Exchange.getStatus().equals("0")}' class="badge badge-outline-warning">Pending</div>
@@ -166,15 +167,15 @@
                                         </tbody>
                                     </table>
                                 </div>
-                                <div th:unless="${Transactions.size()>0}">
-                                    <div style="display: flex;justify-content:center;align-items: center;height: 300px;">
-                                        <div style="width: 320px;">
-                                            <img style="display: block;width: 140px;margin: 10px auto;" th:src="@{/Assets/Application/images/task.png}"/>
-                                            <p style="margin: 0px auto;text-align: center;font-size: 15px;">Empty yet</p>
-                                            <p style="margin: 15px auto;text-align: center;font-size: 12px;">You don't have any transaction at this time. When we have important information to share with you, it will appear here.</p>
-                                        </div>
-                                    </div>
-                                </div>
+<!--                                <div th:unless="${Transactions.size()>0}">-->
+<!--                                    <div style="display: flex;justify-content:center;align-items: center;height: 300px;">-->
+<!--                                        <div style="width: 320px;">-->
+<!--                                            <img style="display: block;width: 140px;margin: 10px auto;" th:src="@{/Assets/Application/images/task.png}"/>-->
+<!--                                            <p style="margin: 0px auto;text-align: center;font-size: 15px;">Empty yet</p>-->
+<!--                                            <p style="margin: 15px auto;text-align: center;font-size: 12px;">You don't have any transaction at this time. When we have important information to share with you, it will appear here.</p>-->
+<!--                                        </div>-->
+<!--                                    </div>-->
+<!--                                </div>-->
                             </div>
                         </div>
                     </div>
@@ -185,15 +186,17 @@
                             <div class="card-body">
                                 <h4 class="card-title">Currency price</h4>
                                 <div class="row">
-                                    <div class="col-md-5">
+                                    <div class="col-md-12">
                                         <div class="table-responsive">
                                             <table class="table">
                                                 <thead>
                                                 <tr>
                                                     <th> Country</th>
                                                     <th> Country Name </th>
-<!--                                                    <th> Count </th>-->
-                                                    <th> Rate To CAD</th>
+                                                    <th> Rate To IRT</th>
+                                                    <th> High Rate To IRT</th>
+                                                    <th> Low Rate To IRT</th>
+                                                    <th> Last Update</th>
                                                 </tr>
                                                 </thead>
                                                 <tbody>
@@ -201,57 +204,116 @@
                                                     <td>
                                                         <i class="flag-icon flag-icon-us"></i>
                                                     </td>
-                                                    <td>USA</td>
-<!--                                                    <td class="text-right"> 1 </td>-->
+                                                    <td>USD</td>
+                                                    
                                                     <td th:text='${CurrencyExchangeSell.getUsd().getSell()}' class="text-right font-weight-medium"/>
+                                                    <td th:text='${CurrencyExchangeSell.getUsd().SplHigh()}' class="text-right font-weight-medium"/>
+                                                    <td th:text='${CurrencyExchangeSell.getUsd().SplLow()}' class="text-right font-weight-medium"/>
+                                                    <td th:text='${CurrencyExchangeSell.getUsd().getUpdatedat()}' class="text-right font-weight-medium"/>
                                                 </tr>
                                                 <tr>
                                                     <td>
                                                         <i class="flag-icon flag-icon-eu"></i>
                                                     </td>
-                                                    <td>EURO</td>
-<!--                                                    <td class="text-right"> 1 </td>-->
+                                                    <td>EUR</td>
+                                                    
                                                     <td th:text='${CurrencyExchangeSell.getEur().getSell()}' class="text-right font-weight-medium"/>
+                                                    <td th:text='${CurrencyExchangeSell.getEur().SplHigh()}' class="text-right font-weight-medium"/>
+                                                    <td th:text='${CurrencyExchangeSell.getEur().SplLow()}' class="text-right font-weight-medium"/>
+                                                    <td th:text='${CurrencyExchangeSell.getEur().getUpdatedat()}' class="text-right font-weight-medium"/>
                                                 </tr>
                                                 <tr>
                                                     <td>
-                                                        <i class="flag-icon flag-icon-tr"></i>
+                                                        <i class="flag-icon flag-icon-ca"></i>
                                                     </td>
-                                                    <td>TRY</td>
-<!--                                                    <td class="text-right"> 1 </td>-->
-                                                    <td th:text='${CurrencyExchangeSell.getTryy().getSell()}' class="text-right font-weight-medium"/>
+                                                    <td>CAD</td>
+                                                    
+                                                    <td th:text='${CurrencyExchangeSell.getCad().getSell()}' class="text-right font-weight-medium"/>
+                                                    <td th:text='${CurrencyExchangeSell.getCad().SplHigh()}' class="text-right font-weight-medium"/>
+                                                    <td th:text='${CurrencyExchangeSell.getCad().SplLow()}' class="text-right font-weight-medium"/>
+                                                    <td th:text='${CurrencyExchangeSell.getCad().getUpdatedat()}' class="text-right font-weight-medium"/>
                                                 </tr>
                                                 <tr>
                                                     <td>
                                                         <i class="flag-icon flag-icon-gb-eng"></i>
                                                     </td>
                                                     <td>GBP</td>
-<!--                                                    <td class="text-right"> 1 </td>-->
+                                                    
                                                     <td th:text='${CurrencyExchangeSell.getGbp().getSell()}' class="text-right font-weight-medium"/>
+                                                    <td th:text='${CurrencyExchangeSell.getGbp().SplHigh()}' class="text-right font-weight-medium"/>
+                                                    <td th:text='${CurrencyExchangeSell.getGbp().SplLow()}' class="text-right font-weight-medium"/>
+                                                    <td th:text='${CurrencyExchangeSell.getGbp().getUpdatedat()}' class="text-right font-weight-medium"/>
+                                                </tr>
+                                                <tr>
+                                                    <td>
+                                                        <i class="flag-icon flag-icon-jp"></i>
+                                                    </td>
+                                                    <td>JPY</td>
+                                                    
+                                                    <td th:text='${CurrencyExchangeSell.getJpy().getSell()}' class="text-right font-weight-medium"/>
+                                                    <td th:text='${CurrencyExchangeSell.getJpy().SplHigh()}' class="text-right font-weight-medium"/>
+                                                    <td th:text='${CurrencyExchangeSell.getJpy().SplLow()}' class="text-right font-weight-medium"/>
+                                                    <td th:text='${CurrencyExchangeSell.getJpy().getUpdatedat()}' class="text-right font-weight-medium"/>
+                                                </tr>
+                                                <tr>
+                                                    <td>
+                                                        <i class="flag-icon flag-icon-cn"></i>
+                                                    </td>
+                                                    <td>CNY</td>
+                                                    
+                                                    <td th:text='${CurrencyExchangeSell.getCny().getSell()}' class="text-right font-weight-medium"/>
+                                                    <td th:text='${CurrencyExchangeSell.getCny().SplHigh()}' class="text-right font-weight-medium"/>
+                                                    <td th:text='${CurrencyExchangeSell.getCny().SplLow()}' class="text-right font-weight-medium"/>
+                                                    <td th:text='${CurrencyExchangeSell.getCny().getUpdatedat()}' class="text-right font-weight-medium"/>
+                                                </tr>
+                                                <tr>
+                                                    <td>
+                                                        <i class="flag-icon flag-icon-au"></i>
+                                                    </td>
+                                                    <td>AUD</td>
+                                                    
+                                                    <td th:text='${CurrencyExchangeSell.getAud().getSell()}' class="text-right font-weight-medium"/>
+                                                    <td th:text='${CurrencyExchangeSell.getAud().SplHigh()}' class="text-right font-weight-medium"/>
+                                                    <td th:text='${CurrencyExchangeSell.getAud().SplLow()}' class="text-right font-weight-medium"/>
+                                                    <td th:text='${CurrencyExchangeSell.getAud().getUpdatedat()}' class="text-right font-weight-medium"/>
+                                                </tr>
+                                                <tr>
+                                                    <td>
+                                                        <i class="flag-icon flag-icon-ch"></i>
+                                                    </td>
+                                                    <td>CHF</td>
+                                                    
+                                                    <td th:text='${CurrencyExchangeSell.getChf().getSell()}' class="text-right font-weight-medium"/>
+                                                    <td th:text='${CurrencyExchangeSell.getChf().SplHigh()}' class="text-right font-weight-medium"/>
+                                                    <td th:text='${CurrencyExchangeSell.getChf().SplLow()}' class="text-right font-weight-medium"/>
+                                                    <td th:text='${CurrencyExchangeSell.getChf().getUpdatedat()}' class="text-right font-weight-medium"/>
                                                 </tr>
                                                 <tr>
                                                     <td>
                                                         <i class="flag-icon flag-icon-ae"></i>
                                                     </td>
-                                                    <td>UAE</td>
-<!--                                                    <td class="text-right"> 1 </td>-->
+                                                    <td>AED</td>
+                                                    
                                                     <td th:text='${CurrencyExchangeSell.getAed().getSell()}' class="text-right font-weight-medium"/>
+                                                    <td th:text='${CurrencyExchangeSell.getAed().SplHigh()}' class="text-right font-weight-medium"/>
+                                                    <td th:text='${CurrencyExchangeSell.getAed().SplLow()}' class="text-right font-weight-medium"/>
+                                                    <td th:text='${CurrencyExchangeSell.getAed().getUpdatedat()}' class="text-right font-weight-medium"/>
                                                 </tr>
-                                                <tr>
-                                                    <td>
-                                                        <i class="flag-icon flag-icon-ca"></i>
-                                                    </td>
-                                                    <td>UAE</td>
-                                                    <!--                                                    <td class="text-right"> 1 </td>-->
-                                                    <td th:text='${CurrencyExchangeSell.getCad().getSell()}' class="text-right font-weight-medium"/>
-                                                </tr>
+<!--                                                <tr>-->
+<!--                                                    <td>-->
+<!--                                                        <i class="flag-icon flag-icon-sa"></i>-->
+<!--                                                    </td>-->
+<!--                                                    <td>SAR</td>-->
+<!--                                                    &lt;!&ndash;                                                    &ndash;&gt;-->
+<!--                                                    <td th:text='${CurrencyExchangeSell.getSar().getSell()}' class="text-right font-weight-medium"/>-->
+<!--                                                </tr>-->
                                                 </tbody>
                                             </table>
                                         </div>
                                     </div>
-                                    <div class="col-md-7">
-                                        <div id="audience-map" class="vector-map"></div>
-                                    </div>
+<!--                                    <div class="col-md-7">-->
+<!--                                        <div id="audience-map" class="vector-map"></div>-->
+<!--                                    </div>-->
                                 </div>
                             </div>
                         </div>
@@ -259,12 +321,13 @@
                     <div class="col-md-4 grid-margin">
                         <div class="card dash_height_kycstatus_and_crency">
                             <div class="card-body">
-                                <h4 class="card-title">KYC Status</h4>
+                                <h4 class="card-title">KYC Section</h4>
                                 <canvas id="transaction-history" class="transaction-chart"></canvas>
                                 <div class="bg-gray-dark d-flex d-md-block d-xl-flex flex-row py-3 px-4 px-md-3 px-xl-4 rounded mt-3">
                                     <div class="text-md-center text-xl-left kyc_text">
-                                        <h6 class="mb-1">Activity by User</h6>
-                                        <p class="text-muted mb-0">Upload User Documents For Admin</p>
+                                        <h6 class="mb-1">User Actions</h6>
+                                        <p class="text-muted mb-0" th:if='${!KYCStatus.equals("1")}'>Please complete your profile.</h6>
+                                        <p class="text-muted mb-0" th:if='${!KYCStatus.equals("0")}'>Done</h6>
                                     </div>
                                     <div class="align-self-center flex-grow text-right text-md-center text-xl-right py-md-2 py-xl-0">
                                         <h6 th:if='${!KYCStatus.equals("1")}' class="font-weight-bold mb-0 text-warning">Pending</h6>
@@ -273,8 +336,9 @@
                                 </div>
                                 <div class="bg-gray-dark d-flex d-md-block d-xl-flex flex-row py-3 px-4 px-md-3 px-xl-4 rounded mt-3">
                                     <div class="text-md-center text-xl-left kyc_text">
-                                        <h6 class="mb-1">Approved by Administrator</h6>
-                                        <p class="text-muted mb-0">Check User Uploaded Documents From Admin</p>
+                                        <h6 class="mb-1">Admin Actions</h6>
+                                        <p class="text-muted mb-0" th:if='${KYCStatus.equals("1")}'>Approved</h6>
+                                        <p class="text-muted mb-0" th:unless='${KYCStatus.equals("1")}'>Awaiting document approval.</h6>
                                     </div>
                                     <div class="align-self-center flex-grow text-right text-md-center text-xl-right py-md-2 py-xl-0">
                                         <h6 th:if='${KYCStatus.equals("0")}' class="font-weight-bold mb-0 text-warning">Pending</h6>
@@ -356,7 +420,7 @@
 
                         var text = "KYC Status",
                             textX = Math.round(width / 2),
-                            textY = height / 2 - 20;
+                            textY = height / 2;
 
                         ctx.fillText(text, textX, textY);
 
@@ -367,11 +431,11 @@
                         ctx.textBaseline = "middle";
                         ctx.fillStyle = "#6c7293";
 
-                        var texts = statusText,
-                            textsX = Math.round(width / 2),
-                            textsY = height / 2 + 20;
-
-                        ctx.fillText(texts, textsX, textsY);
+                        // var texts = statusText,
+                        //     textsX = Math.round(width / 2),
+                        //     textsY = height / 2 + 20;
+                        //
+                        // ctx.fillText(texts, textsX, textsY);
                         ctx.save();
                     }
                 }

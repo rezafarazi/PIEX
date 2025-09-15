@@ -12,11 +12,12 @@ public class HomeController
 {
 
     @GetMapping("/")
-    public ModelAndView Home()
+    public String Home()
     {
-        ModelAndView result=new ModelAndView();
-        result.setViewName("Home/index");
-        return result;
+//        ModelAndView result=new ModelAndView();
+//        result.setViewName("Home/index");
+//        return result;
+        return "redirect:/Login";
     }
 
 }

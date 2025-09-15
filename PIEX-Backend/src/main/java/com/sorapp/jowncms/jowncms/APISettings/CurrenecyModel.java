@@ -1,5 +1,6 @@
 package com.sorapp.jowncms.jowncms.APISettings;
 
+import com.sorapp.jowncms.jowncms.Service.Spliter.Spliter_Service;
 import lombok.Getter;
 import lombok.Setter;
 import org.json.JSONObject;
@@ -45,4 +46,25 @@ public class CurrenecyModel
         this.dayChange = dayChange;
         this.updated_at = updated_at;
     }
+
+    public String getSell()
+    {
+        return Spliter_Service.formatNumberWithCommas(Long.parseLong(sell));
+    }
+
+    public String SplHigh()
+    {
+        return Spliter_Service.formatNumberWithCommas(Long.parseLong(high));
+    }
+
+    public String SplLow()
+    {
+        return Spliter_Service.formatNumberWithCommas(Long.parseLong(low));
+    }
+
+    public String getUpdatedat()
+    {
+        return updated_at.split(" ")[1];
+    }
+
 }

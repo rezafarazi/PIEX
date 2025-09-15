@@ -2,6 +2,7 @@ package com.sorapp.jowncms.jowncms.Service.ExchangeTransaction;
 
 import com.sorapp.jowncms.jowncms.Models.exchange_transactions_tbl;
 import com.sorapp.jowncms.jowncms.Concepts.IExchangeTransaction;
+import com.sorapp.jowncms.jowncms.Models.users_tbl;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -70,6 +71,22 @@ public class ExchangeTransaction_Service implements IExchangeTransaction
         try(Session session=sessionFactory.openSession())
         {
             return session.createQuery("FROM exchange_transactions_tbl EXCHANGE WHERE EXCHANGE.admin_id.id=:id").setParameter("id",admin_id).list();
+        }
+    }
+
+    @Override
+    public float GetAllInCheckTransactions(users_tbl user_id, String Currency) {
+
+        try(Session session=sessionFactory.openSession())
+        {
+            Double result = session.createQuery(
+                            "SELECT COALESCE(SUM(EXCHANGE.total_value), 0) FROM exchange_transactions_tbl EXCHANGE WHERE EXCHANGE.currency LIKE :currency AND EXCHANGE.status LIKE 'CHECK' AND EXCHANGE.user_id.id=:id",
+                            Double.class)
+                    .setParameter("id", user_id.getId())
+                    .setParameter("currency", Currency)
+                    .uniqueResult();
+
+            return result != null ? result.floatValue() : 0.0f;
         }
     }
 

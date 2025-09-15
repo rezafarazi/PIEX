@@ -193,6 +193,7 @@ function CalculateCommission(e)
     const currencyTypeSelect = document.getElementById("currency_type");
 
     var BankAccountAddress=window.document.getElementById("BankAccountAddress");
+    var currency_propose = window.document.getElementById("currency_propose");
 
     const amount = parseFloat(amountInput.value);
     const currencyType = currencyTypeSelect.value;
@@ -262,6 +263,13 @@ function CalculateCommission(e)
         NewOrderDialogCommissionBottomFinalText.innerText = "You must pay " + finalAmount + " CAD in commission. \nFinal total to pay: " + totalAmountCAD + " CAD (Equivalent: " + formatNumberWithCommas(equivalentIRR) + " IRR)";
         NewOrderDialogCommissionBottomFinalTextRep.innerText = "Please pay " + totalAmountCAD + " CAD (" + formatNumberWithCommas(equivalentIRR) + " IRR) to the account below and upload the receipt.";
 
+        if(currencyType==="IRR") {
+            currency_propose.value = totalAmountCAD;
+        }else{
+            currency_propose.value = equivalentIRR;
+        }
+
+
         MostPayCAD=totalAmountCAD;
         MostPayIRR=equivalentIRR;
 
@@ -284,6 +292,12 @@ function CalculateCommission(e)
 
         NewOrderDialogCommissionBottomFinalText.innerText = "You must pay " + formatNumberWithCommas(finalAmount) + " IRR in commission. \nFinal total to pay: " + formatNumberWithCommas(totalAmountIRR) + " IRR (Equivalent: " + equivalentCAD + " CAD)";
         NewOrderDialogCommissionBottomFinalTextRep.innerText = "Please pay " + formatNumberWithCommas(totalAmountIRR) + " IRR (" + equivalentCAD + " CAD) to the account below and upload the receipt.";
+
+        if(currencyType==="IRR") {
+            currency_propose.value = equivalentCAD;
+        }else{
+            currency_propose.value = totalAmountIRR;
+        }
 
         MostPayCAD=equivalentCAD;
         MostPayIRR=totalAmountIRR;

@@ -423,4 +423,17 @@ public class ExchangeAccount_Service
             return result;
         }
     }
+
+
+    public float GetUserSumCadBalance(HttpServletRequest request)
+    {
+        users_tbl UserData = UserAuthCheckMiddleware.getAuthenticatedUser(request);
+        return ExchangeAccount.GetUserSumBankBalanceByCurrency(UserData.getId(),"CAD");
+    }
+
+    public float GetUserSumIrrBalance(HttpServletRequest request)
+    {
+        users_tbl UserData = UserAuthCheckMiddleware.getAuthenticatedUser(request);
+        return ExchangeAccount.GetUserSumBankBalanceByCurrency(UserData.getId(),"IRR");
+    }
 }

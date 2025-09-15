@@ -2,6 +2,7 @@ package com.sorapp.jowncms.jowncms.Concepts;
 
 import com.sorapp.jowncms.jowncms.Models.exchange_orders_backups_tbl;
 import com.sorapp.jowncms.jowncms.Models.exchange_orders_tbl;
+import com.sorapp.jowncms.jowncms.Models.users_tbl;
 
 import java.util.List;
 
@@ -25,5 +26,8 @@ public interface IExchangeOrder
     public List<exchange_orders_tbl> GetPendingList();
 
     public exchange_orders_tbl GetOrder(long order_id);
+
+    public float GetSumBuyAllOrdersByCurrency(users_tbl user_id,String currency);
+    public float GetSumSellAllOrdersByCurrency(users_tbl user_id,String currency);
 
 }

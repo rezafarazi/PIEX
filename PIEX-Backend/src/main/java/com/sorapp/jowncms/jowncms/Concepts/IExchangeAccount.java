@@ -1,6 +1,7 @@
 package com.sorapp.jowncms.jowncms.Concepts;
 
 import com.sorapp.jowncms.jowncms.Models.exchange_account_tbl;
+import com.sorapp.jowncms.jowncms.Models.users_tbl;
 import com.sorapp.jowncms.jowncms.Service.DateTime.DateTime;
 
 import java.util.List;
@@ -37,4 +38,7 @@ public interface IExchangeAccount
     public Long GetAccountCountByUser(int user_id);
 
     public float GetTotalBalanceByUserAndCurrencyForDate(long userId, String currencyType, String Month);
+
+    public float GetUserSumBankBalanceByCurrency(int user_id,String Currency);
+
 }
