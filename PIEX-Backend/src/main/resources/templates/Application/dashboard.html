@@ -9,14 +9,19 @@
         <div class="col-sm-3 grid-margin">
             <div class="card">
                 <div class="card-body">
-                    <h5>CAD Balance</h5>
+                    <h5>Canada Wallet</h5>
                     <div class="row">
                         <div class="col-8 col-sm-12 col-xl-8 my-auto">
                             <div class="d-flex d-sm-block d-md-flex align-items-center">
                                 <h2 class="mb-0" th:text="${cad_balance}">$1000</h2>
-                                <p class="text-success ms-2 mb-0 font-weight-medium" th:text="${cad_balance_in_check + ' In Check'}"> In Check</p>
+<!--                                <p class="text-success ms-2 mb-0 font-weight-medium" th:text="${(cad_balance_in_check==0)?'Checked':'Checking'}"></p>-->
+<!--                                <p class="text-success ms-2 mb-0 font-weight-medium" th:text="${cad_balance_in_check + ' In Check'}"> In Check</p>-->
+<!--                                <p class="text-success ms-2 mb-0 font-weight-medium" th:if="${(cad_balance_in_check=='0.00')}">Checked</p>-->
+<!--                                <p class="text-danger ms-2 mb-0 font-weight-medium" th:unless="${(cad_balance_in_check=='0.00')}">Checking</p>-->
                             </div>
-                            <h6 class="text-muted font-weight-normal" th:text="${cad_balance_avalable + ' Available'}">$600 Available</h6>
+<!--                            <h6 class="text-muted font-weight-normal" th:text="${cad_balance_avalable + ' Available'}">$600 Available</h6>-->
+                            <h6 class="text-success font-weight-normal" th:if="${(cad_balance_in_check=='0.00')}">Checked</h6>
+                            <h6 class="text-danger font-weight-normal" th:unless="${(cad_balance_in_check=='0.00')}">Checking</h6>
                         </div>
                         <div class="col-4 col-sm-12 col-xl-4 text-center text-xl-right">
                             <i class="icon-lg mdi mdi-cash text-primary ms-auto"></i>
@@ -30,14 +35,16 @@
         <div class="col-sm-3 grid-margin">
             <div class="card">
                 <div class="card-body">
-                    <h5>IRR Balance</h5>
+                    <h5>Iran Wallet</h5>
                     <div class="row">
                         <div class="col-8 col-sm-12 col-xl-8 my-auto">
                             <div class="d-flex d-sm-block d-md-flex align-items-center">
                                 <h2 class="mb-0" th:text="${irr_balance}">$1000</h2>
-                                <p class="text-success ms-2 mb-0 font-weight-medium" th:text="${irr_balance_in_check + ' In Check'}"> In Check</p>
+<!--                                <p class="text-success ms-2 mb-0 font-weight-medium" th:text="${irr_balance_in_check + ' In Check'}"> In Check</p>-->
                             </div>
-                            <h6 class="text-muted font-weight-normal" th:text="${irr_balance_avalable + ' Available'}">$600 Available</h6>
+<!--                            <h6 class="text-muted font-weight-normal" th:text="${irr_balance_avalable + ' Available'}">$600 Available</h6>-->
+                            <h6 class="text-success font-weight-normal" th:if="${(irr_balance_avalable=='0')}">Checked</h6>
+                            <h6 class="text-danger font-weight-normal" th:unless="${(irr_balance_avalable=='0')}">Checking</h6>
                         </div>
                         <div class="col-4 col-sm-12 col-xl-4 text-center text-xl-right">
                             <i class="icon-lg mdi mdi-credit-card text-danger ms-auto"></i>

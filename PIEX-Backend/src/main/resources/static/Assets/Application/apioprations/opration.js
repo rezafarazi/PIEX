@@ -62,6 +62,9 @@ var IRR_VALUE;
 var MostPayCAD="";
 var MostPayIRR="";
 
+var LastCommission=0.0;
+var LastValueForPay = 0.0;
+
 async function GetOpenNewOrderDialog(e)
 {
     var dialog_background_size=window.document.getElementById("dialog_background_size");
@@ -171,6 +174,12 @@ async function GetOnClickOnSubmitNewOrder(e)
     }
 }
 
+function GetOnClickBackNewOrder()
+{
+    window.document.getElementById("aj_dialog_new_order").style.display="block";
+    window.document.getElementById("accept_commission_dialog").style.display="none";
+}
+
 function GetOnChangeUploadReceiptImageEvent()
 {
     var ReceiptImage=window.document.getElementById("ReceiptImage");
@@ -193,7 +202,9 @@ function CalculateCommission(e)
     const currencyTypeSelect = document.getElementById("currency_type");
 
     var BankAccountAddress=window.document.getElementById("BankAccountAddress");
-    var currency_propose = window.document.getElementById("currency_propose");
+
+    var currency_propose = window.document.getElementById("currency_propose_input");
+    var propose_title = window.document.getElementById("currency_propose_title");
 
     const amount = parseFloat(amountInput.value);
     const currencyType = currencyTypeSelect.value;
@@ -263,9 +274,15 @@ function CalculateCommission(e)
         NewOrderDialogCommissionBottomFinalText.innerText = "You must pay " + finalAmount + " CAD in commission. \nFinal total to pay: " + totalAmountCAD + " CAD (Equivalent: " + formatNumberWithCommas(equivalentIRR) + " IRR)";
         NewOrderDialogCommissionBottomFinalTextRep.innerText = "Please pay " + totalAmountCAD + " CAD (" + formatNumberWithCommas(equivalentIRR) + " IRR) to the account below and upload the receipt.";
 
+        //Set public commission
+        LastCommission = finalAmount;
+        LastValueForPay = equivalentIRR;
+
         if(currencyType==="IRR") {
+            propose_title.innerText = "At what price do you want to sell/buy? (By CAD)";
             currency_propose.value = totalAmountCAD;
         }else{
+            propose_title.innerText = "At what price do you want to sell/buy? (By IRR)";
             currency_propose.value = equivalentIRR;
         }
 
@@ -293,9 +310,15 @@ function CalculateCommission(e)
         NewOrderDialogCommissionBottomFinalText.innerText = "You must pay " + formatNumberWithCommas(finalAmount) + " IRR in commission. \nFinal total to pay: " + formatNumberWithCommas(totalAmountIRR) + " IRR (Equivalent: " + equivalentCAD + " CAD)";
         NewOrderDialogCommissionBottomFinalTextRep.innerText = "Please pay " + formatNumberWithCommas(totalAmountIRR) + " IRR (" + equivalentCAD + " CAD) to the account below and upload the receipt.";
 
+        //Set public commission
+        LastCommission = finalAmount;
+        LastValueForPay = equivalentCAD;
+
         if(currencyType==="IRR") {
+            propose_title.innerText = "At what price do you want to sell/buy? (By CAD)";
             currency_propose.value = equivalentCAD;
         }else{
+            propose_title.innerText = "At what price do you want to sell/buy? (By IRR)";
             currency_propose.value = totalAmountIRR;
         }
 
@@ -311,6 +334,28 @@ function CalculateCommission(e)
             BankAccountAddress.innerText = CABank;
         }
     }
+}
+
+function CalculateCommission2(e)
+{
+    var currency_propose_input = window.document.getElementById("currency_propose_input");
+    var NewOrderDialogCommissionBottomFinalText = window.document.getElementById("NewOrderDialogCommissionBottomFinalText");
+    var NewOrderDialogCommissionBottomFinalTextRep=window.document.getElementById("NewOrderDialogCommissionBottomFinalTextRep");
+    var currency_type=window.document.getElementById("currency_type").value;
+
+    if(currency_type == "CAD")
+    {
+        MostPayIRR = currency_propose_input.value;
+        console.log("Please pay "+MostPayCAD+" CAD ("+formatNumberWithCommas(currency_propose_input.value)+" IRR) to the account below and upload the receipt.");
+        NewOrderDialogCommissionBottomFinalTextRep.innerText = "Please pay "+MostPayCAD+" CAD ("+formatNumberWithCommas(currency_propose_input.value)+" IRR) to the account below and upload the receipt.";
+    }
+    else if(currency_type == "IRR")
+    {
+        MostPayCAD = currency_propose_input.value;
+        console.log("Please pay "+currency_propose_input.value+" CAD ("+formatNumberWithCommas(MostPayIRR)+" IRR) to the account below and upload the receipt.");
+        NewOrderDialogCommissionBottomFinalTextRep.innerText = "Please pay "+currency_propose_input.value+" CAD ("+formatNumberWithCommas(MostPayIRR)+" IRR) to the account below and upload the receipt.";
+    }
+    NewOrderDialogCommissionBottomFinalText.style.display="none";
 }
 
 function GetOpenCommissionAcceptDialog()
