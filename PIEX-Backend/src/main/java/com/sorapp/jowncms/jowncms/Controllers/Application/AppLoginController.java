@@ -5,6 +5,7 @@ import com.fasterxml.jackson.databind.ObjectWriter;
 import com.google.common.hash.Hashing;
 import com.sorapp.jowncms.jowncms.Service.Encript.EncriptService;
 import com.sorapp.jowncms.jowncms.Models.users_tbl;
+import com.sorapp.jowncms.jowncms.Service.KYC.KYC_Service;
 import com.sorapp.jowncms.jowncms.Service.Users.Users_Service;
 import com.warrenstrange.googleauth.GoogleAuthenticator;
 import lombok.RequiredArgsConstructor;
@@ -15,7 +16,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.ModelAndView;
-
+import com.sorapp.jowncms.jowncms.Models.*;
 import javax.servlet.http.Cookie;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
@@ -34,6 +35,9 @@ public class AppLoginController
 
     @Autowired
     Users_Service User_Services;
+
+    @Autowired
+    KYC_Service KYCService;
 
     public static users_tbl user_data;
 
@@ -102,20 +106,69 @@ public class AppLoginController
                             if(rememberme != null && rememberme.equals("on"))
                             {
                                 Cookie authcookie = new Cookie("auth", Berar_Token);
+                                Cookie kyccookie;
+                                kyc_tbl kyc_data=KYCService.GetKYC(user_data.getId());
+                                if((kyc_data)!=null)
+                                {
+                                    if(kyc_data.getStatus().equals("1"))
+                                    {
+                                        kyccookie = new Cookie("kyc", "1");
+                                    }
+                                    else
+                                    {
+                                        kyccookie = new Cookie("kyc", "0");
+                                    }
+                                }
+                                else
+                                {
+                                    kyccookie = new Cookie("kyc", "0");
+                                }
+
+
                                 authcookie.setPath("/");
                                 authcookie.setMaxAge(7 * 24 * 60 * 60);
                                 authcookie.setHttpOnly(true);
                                 authcookie.setSecure(true);
                                 responsee.addCookie(authcookie);
+
+                                kyccookie.setPath("/");
+                                kyccookie.setMaxAge(7 * 24 * 60 * 60);
+                                kyccookie.setHttpOnly(true);
+                                kyccookie.setSecure(true);
+                                responsee.addCookie(kyccookie);
                             }
                             else
                             {
                                 Cookie authcookie = new Cookie("auth", Berar_Token);
+                                Cookie kyccookie;
+                                kyc_tbl kyc_data=KYCService.GetKYC(user_data.getId());
+                                if((kyc_data)!=null)
+                                {
+                                    if(kyc_data.getStatus().equals("1"))
+                                    {
+                                        kyccookie = new Cookie("kyc", "1");
+                                    }
+                                    else
+                                    {
+                                        kyccookie = new Cookie("kyc", "0");
+                                    }
+                                }
+                                else
+                                {
+                                    kyccookie = new Cookie("kyc", "0");
+                                }
+
                                 authcookie.setPath("/");
                                 authcookie.setMaxAge(60 * 60);
                                 authcookie.setHttpOnly(true);
                                 authcookie.setSecure(true);
                                 responsee.addCookie(authcookie);
+
+                                kyccookie.setPath("/");
+                                kyccookie.setMaxAge(60 * 60);
+                                kyccookie.setHttpOnly(true);
+                                kyccookie.setSecure(true);
+                                responsee.addCookie(kyccookie);
                             }
 
 //            response.addCookie(new Cookie("profile_image", user_data.getProfile_image_id().getFile_hash()));
@@ -222,6 +275,29 @@ public class AppLoginController
             authcookie.setHttpOnly(true);
             authcookie.setSecure(true);
             response.addCookie(authcookie);
+
+            Cookie kyccookie;
+            kyc_tbl kyc_data=KYCService.GetKYC(user_data.getId());
+            if((kyc_data)!=null)
+            {
+                if(kyc_data.getStatus().equals("1"))
+                {
+                    kyccookie = new Cookie("kyc", "1");
+                }
+                else
+                {
+                    kyccookie = new Cookie("kyc", "0");
+                }
+            }
+            else
+            {
+                kyccookie = new Cookie("kyc", "0");
+            }
+            kyccookie.setPath("/");
+            kyccookie.setMaxAge(7 * 24 * 60 * 60);
+            kyccookie.setHttpOnly(true);
+            kyccookie.setSecure(true);
+            response.addCookie(kyccookie);
 
 //            response.addCookie(new Cookie("profile_image", user_data.getProfile_image_id().getFile_hash()));
             Cookie prpfilecookie = new Cookie("profile_image", user_data.getProfile_image_id().getFile_hash());

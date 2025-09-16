@@ -63,22 +63,25 @@ public class Setting_Service implements ISetting
 
     private void FillComissions()
     {
-        JSONObject jsonObject=new JSONObject(Settings.getParametrs());
+        try {
+            JSONObject jsonObject = new JSONObject(Settings.getParametrs());
 
-        float commission_cad = 0;
-        float commission_irr = 0;
-        try
-        {
-            commission_cad = Float.parseFloat(jsonObject.get("commission_cad").toString());
-            commission_irr = Float.parseFloat(jsonObject.get("commission_irr").toString());
+            float commission_cad = 0;
+            float commission_irr = 0;
+            try {
+                commission_cad = Float.parseFloat(jsonObject.get("commission_cad").toString());
+                commission_irr = Float.parseFloat(jsonObject.get("commission_irr").toString());
+            } catch (Exception e) {
+                System.out.println("E : " + e.getMessage());
+            }
+
+            Commission_CAD = commission_cad;
+            Commission_IRR = commission_irr;
         }
         catch (Exception e)
         {
-            System.out.println("E : "+e.getMessage());
-        }
 
-        Commission_CAD=commission_cad;
-        Commission_IRR=commission_irr;
+        }
     }
 
 

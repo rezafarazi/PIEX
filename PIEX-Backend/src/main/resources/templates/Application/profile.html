@@ -127,8 +127,8 @@
                         </div>
 
 
-                        <button type="submit" class="btn btn-primary me-2">Submit</button>
-                        <button type="reset" class="btn btn-dark">Cancel</button>
+                        <button th:if="${!KYC.getStatus().equals('1')}" type="submit" class="btn btn-primary me-2">Submit</button>
+                        <button th:if="${!KYC.getStatus().equals('1')}" type="reset" class="btn btn-dark">Cancel</button>
                     </form>
                 </div>
             </div>

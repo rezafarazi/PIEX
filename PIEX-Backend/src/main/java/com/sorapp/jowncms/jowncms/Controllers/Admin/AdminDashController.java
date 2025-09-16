@@ -67,7 +67,6 @@ public class AdminDashController
     public ModelAndView Settins()
     {
         settings_tbl settings_tbl=Setting_Services.GetSetting();
-        JSONObject jsonObject=new JSONObject(settings_tbl.getParametrs());
 
         ModelAndView response=new ModelAndView();
 
@@ -84,6 +83,8 @@ public class AdminDashController
 
         try
         {
+            JSONObject jsonObject=new JSONObject(settings_tbl.getParametrs());
+
             commission_cad = Float.parseFloat(jsonObject.get("commission_cad").toString());
             commission_irr = Float.parseFloat(jsonObject.get("commission_irr").toString());
 

@@ -54,12 +54,33 @@ public class AppAdviceUserData
                 model.addAttribute("profile_image", profile_image);
                 model.addAttribute("user_notifications", notifications);
                 model.addAttribute("user_have_notification", have_notif);
+
+
+                //GetChck KYC
+                model.addAttribute("kycstatus", (GetCookieValue(request,"kyc").equals("1")?true:false));
+
             }
         }
         catch (Exception e)
         {
             System.out.println("Error in invioce : "+e.getMessage());
         }
+    }
+
+
+    private String GetCookieValue(HttpServletRequest request,String name)
+    {
+        String result="";
+
+        Cookie []Cookies=request.getCookies();
+        for (Cookie coke : Cookies) {
+            if(coke.getName().equals(name))
+            {
+                return coke.getValue();
+            }
+        }
+
+        return "";
     }
 
 }
