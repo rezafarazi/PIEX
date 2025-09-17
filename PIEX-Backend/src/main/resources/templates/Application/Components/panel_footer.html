@@ -37,17 +37,17 @@
             <div class="card" style="border: none;outline: none;">
                 <div class="card-body" style="background: var(--white-color);border: none;outline: none;">
                     <h5>New Order</h5>
-                    <h6 id="NewOrderDialogCommissionTopText">CAD Commision is 13$ Per Order And IRR Commission is 70000IRR Per Order</h6>
+                    <h6 style="display: none;" id="NewOrderDialogCommissionTopText">CAD Commision is 13$ Per Order And IRR Commission is 70000IRR Per Order</h6>
                     <hr>
 
                     <div class="form-group">
-                        <label for="order_opration_type">Opration</label>
+                        <label for="order_opration_type">Do you want to Buy or Sell?</label>
                         <select class="form-control dialog_input" id="order_opration_type" required>
                             <option value="Sell">Sell</option>
                             <option value="Buy">Buy</option>
                         </select>
                     </div>
-                    <div class="form-group">
+                    <div class="form-group" style="display: none;">
                         <label for="currency_type">Currency</label>
                         <select onchange="CalculateCommission(this)" class="form-control dialog_input" id="currency_type" required>
                             <option value="CAD">CAD</option>
@@ -55,23 +55,24 @@
                         </select>
                     </div>
                     <div class="form-group">
-                        <label for="currency_value">How much currency do you want to sell?</label>
-                        <input onchange="CalculateCommission(this)" type="number" class="form-control dialog_input" id="currency_value" placeholder="1000">
+                        <label for="currency_value">Enter your amount in Canadian Dollars (CAD)</label>
+                        <input onchange="CalculateCommission(this)" type="number" class="form-control dialog_input" id="currency_value" placeholder="e.g., 1,000.00">
                     </div>
                     <div class="form-group">
-                        <label id="currency_propose_title" for="currency_propose_input">At what price do you want to sell/buy?</label>
+                        <label style="display: none;" id="currency_propose_title" for="currency_propose_input">Your equivalent amount in Iranian Rials (IRR)</label>
+                        <label for="currency_propose_input">Your equivalent amount in Iranian Rials (IRR)</label>
                         <input onchange="CalculateCommission2(this)" type="number" class="form-control dialog_input" id="currency_propose_input" placeholder="0">
                     </div>
-                    <div class="form-group">
+                    <div class="form-group" style="display: none;">
                         <label for="account_currency_type">Bank Account</label>
                         <select class="form-control dialog_input" id="currency_account_name" required>
                         </select>
                     </div>
 
-                    <hr>
+<!--                    <hr>-->
 
-                    <p id="NewOrderDialogCommissionBottomFinalText"></p>
-                    <button type="button" onclick="GetOpenCommissionAcceptDialog(this)" class="btn btn-primary me-2">Next</button>
+                    <p style="display: none;" id="NewOrderDialogCommissionBottomFinalText"></p>
+                    <button type="button" onclick="GetOpenCommissionAcceptDialog(this)" class="btn btn-primary me-2">Go to Next Step</button>
                 </div>
             </div>
         </div>
@@ -107,7 +108,7 @@
             <div class="card" style="border: none;outline: none;">
                 <div class="card-body" style="background: var(--white-color);border: none;outline: none;">
 
-                    <h5>Add/Edit Bank Account</h5>
+                    <h5>Define Your Bank Account</h5>
                     <br>
 
                     <div class="container">
@@ -115,18 +116,18 @@
                             <!-- Account Title -->
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label for="account_title">Title</label>
+                                    <label for="account_title">Account Title</label>
                                     <input type="text" class="form-control dialog_input" id="account_title"
-                                           placeholder="Personal Current Account" required>
+                                           placeholder='e.g., “Personal Account”' required>
                                 </div>
                             </div>
 
                             <!-- Account Number -->
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label for="account_number">e-Transfer</label>
+                                    <label for="account_number">E-Transfer Account (Canada only)</label>
                                     <input type="text" class="form-control dialog_input" id="account_number"
-                                           placeholder="john@email.com" required>
+                                           placeholder='e.g., myemail@example.com' required>
                                 </div>
                             </div>
                         </div>
@@ -136,20 +137,20 @@
                             <!-- Account User Name -->
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label for="account_user_name">User Name</label>
+                                    <label for="account_user_name">Full Name</label>
                                     <input type="text" class="form-control dialog_input" id="account_user_name"
-                                           placeholder="john_doe_123" required>
+                                           placeholder='e.g., “John Doe”' required>
                                 </div>
                             </div>
 
                             <!-- Account Location -->
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label for="account_currency_type">Currency Type</label>
+                                    <label for="account_currency_type">Account Type</label>
                                     <select class="form-control dialog_input" id="account_currency_type" required>
                                         <option value="">Select Currency...</option>
-                                        <option value="IRR">Iranian Rial (IRR)</option>
-                                        <option value="CAD">Canadian Dollar (CAD)</option>
+                                        <option value="IRR">Iran</option>
+                                        <option value="CAD">Canada</option>
                                     </select>
                                 </div>
                             </div>
@@ -157,22 +158,21 @@
 
                         <div class="row">
 
-                            <!-- Account Clear Code -->
-                            <div class="col-md-6">
+                            <div class="col-md-12">
                                 <div class="form-group">
-                                    <label for="account_clear_code">Shaba</label>
+                                    <label for="account_clear_code">IBAN Number</label>
                                     <input type="text" class="form-control dialog_input" id="account_clear_code"
-                                           placeholder="IR10000000000000000000000000000">
+                                           placeholder='e.g., “IR820540102680020817909002”'>
                                 </div>
                             </div>
 
                             <!-- Account Status -->
-                            <div class="col-md-6">
+                            <div class="col-md-6" style="display: none;">
                                 <div class="form-group">
                                     <label for="account_status">Status</label>
                                     <select class="form-control dialog_input" id="account_status" required>
                                         <option value="">Select Status...</option>
-                                        <option value="Active">Active</option>
+                                        <option value="Active" selected>Active</option>
                                         <option value="Inactive">Inactive</option>
                                     </select>
                                 </div>

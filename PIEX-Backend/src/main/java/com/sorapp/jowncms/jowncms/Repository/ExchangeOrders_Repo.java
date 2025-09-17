@@ -120,7 +120,8 @@ public class ExchangeOrders_Repo implements IExchangeOrder
                 float result = 0;
                 for(int i=0;i<orderslst.size();i++)
                 {
-                    result+=(Float.parseFloat(orderslst.get(i).getMostpay_cad()) - Float.parseFloat(orderslst.get(i).getComission()+""));
+                    //result+=(Float.parseFloat(orderslst.get(i).getMostpay_cad()) - Float.parseFloat(orderslst.get(i).getComission()+""));
+                    result+=(Float.parseFloat(orderslst.get(i).getMostpay_cad()));
                 }
                 return result;
             }
@@ -154,7 +155,8 @@ public class ExchangeOrders_Repo implements IExchangeOrder
                 float result = 0;
                 for(int i=0;i<orderslst.size();i++)
                 {
-                    result+=(Float.parseFloat(orderslst.get(i).getMostpay_cad()) - Float.parseFloat(orderslst.get(i).getComission()+""));
+                    //result+=(Float.parseFloat(orderslst.get(i).getMostpay_cad()) - Float.parseFloat(orderslst.get(i).getComission()+""));
+                    result+=(Float.parseFloat(orderslst.get(i).getMostpay_cad()));
                 }
                 return result;
             }

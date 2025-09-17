@@ -149,17 +149,17 @@
 
           <div class="row">
             
-            <div class="col-md-6">
+            <div class="col-md-6" th:if="${order.getSeller_account_id()!=null}">
               <div class="form-group">
-                <label>Seller Account Number : </label>
-                <label th:if="${order.getSeller_account_id()!=null}" th:text="${order.getSeller_account_id().getAccount_number()}"/>
+                <label>Seller E transfer : </label>
+                <label th:text="${order.getSeller_account_id().getE_transfer()}"/>
               </div>
             </div>
 
             <div class="col-md-6">
               <div class="form-group">
-                <label>Buyer Account Number : </label>
-                <label th:if="${order.getAccount_id()!=null}" th:text="${order.getAccount_id().getAccount_number()}"/>
+                <label>Buyer E transfer : </label>
+                <label th:if="${order.getAccount_id()!=null}" th:text="${order.getAccount_id().getE_transfer()}"/>
               </div>
             </div>
           </div>
@@ -183,17 +183,17 @@
 
           <div class="row">
             
-            <div class="col-md-6">
+            <div class="col-md-6" th:if="${order.getSeller_account_id()!=null}" >
               <div class="form-group">
-                <label>Seller Account Clear Code : </label>
-                <label th:if="${order.getSeller_account_id()!=null}" th:text="${order.getSeller_account_id().getAccount_clear_code()}"/>
+                <label>Seller IBAN Number : </label>
+                <label th:text="${order.getSeller_account_id().getShaba()}"/>
               </div>
             </div>
 
             <div class="col-md-6">
               <div class="form-group">
-                <label>Buyer Account Clear Code : </label>
-                <label th:if="${order.getAccount_id()!=null}" th:text="${order.getAccount_id().getAccount_clear_code()}"/>
+                <label>Buyer IBAN Number : </label>
+                <label th:if="${order.getAccount_id()!=null}" th:text="${order.getAccount_id().getShaba()}"/>
               </div>
             </div>
           </div>

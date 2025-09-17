@@ -282,7 +282,8 @@ function CalculateCommission(e)
     if (currencyType === "CAD")
     {
         // Calculate total in CAD and its IRR equivalent
-        var totalAmountCAD = finalAmount + amount;
+        //var totalAmountCAD = finalAmount + amount;
+        var totalAmountCAD = amount;
         var equivalentIRR = Math.round(totalAmountCAD * IRR_VALUE);
         console.log(totalAmountCAD);
 
@@ -317,7 +318,8 @@ function CalculateCommission(e)
     else if (currencyType === "IRR")
     {
         // Calculate total in IRR and its CAD equivalent
-        var totalAmountIRR = finalAmount + amount;
+        //var totalAmountIRR = finalAmount + amount;
+        var totalAmountIRR = amount;
         // CORRECTED: Divide by the exchange rate to get CAD
         var equivalentCAD = Math.round(totalAmountIRR * CAD_VALUE);
         console.log(equivalentCAD);

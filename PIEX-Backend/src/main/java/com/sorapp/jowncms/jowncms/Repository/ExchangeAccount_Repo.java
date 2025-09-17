@@ -43,7 +43,7 @@ public class ExchangeAccount_Repo implements IExchangeAccount
     public exchange_account_tbl GetExchangeAccountByNumber(String Number) {
         try(Session session=sessionFactory.openSession())
         {
-            return (exchange_account_tbl) session.createQuery("FROM exchange_account_tbl Account WHERE Account.account_number=:number").setParameter("number",Number).list().get(0);
+            return (exchange_account_tbl) session.createQuery("FROM exchange_account_tbl Account WHERE Account.e_transfer=:number").setParameter("number",Number).list().get(0);
         }
     }
 
@@ -51,7 +51,7 @@ public class ExchangeAccount_Repo implements IExchangeAccount
     public exchange_account_tbl GetExchangeAccountByClearNumber(String ClearNumber) {
         try(Session session=sessionFactory.openSession())
         {
-            return (exchange_account_tbl) session.createQuery("FROM exchange_account_tbl Account WHERE Account.account_clear_code=:clearnumber").setParameter("clearnumber",ClearNumber).list().get(0);
+            return (exchange_account_tbl) session.createQuery("FROM exchange_account_tbl Account WHERE Account.shaba=:clearnumber").setParameter("clearnumber",ClearNumber).list().get(0);
         }
     }
 
@@ -68,7 +68,7 @@ public class ExchangeAccount_Repo implements IExchangeAccount
     {
         try(Session session=sessionFactory.openSession())
         {
-            return session.createQuery("FROM exchange_account_tbl Account WHERE Account.account_title LIKE :Search OR Account.account_clear_code LIKE :Search OR Account.account_number LIKE :Search OR Account.account_user_name LIKE :Search").setParameter("Search","%"+Search+"%").list();
+            return session.createQuery("FROM exchange_account_tbl Account WHERE Account.account_title LIKE :Search OR Account.shaba LIKE :Search OR Account.e_transfer LIKE :Search OR Account.account_user_name LIKE :Search").setParameter("Search","%"+Search+"%").list();
         }
     }
 
