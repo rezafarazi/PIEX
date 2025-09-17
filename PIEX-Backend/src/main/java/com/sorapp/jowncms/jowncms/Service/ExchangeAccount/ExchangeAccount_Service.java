@@ -43,7 +43,7 @@ public class ExchangeAccount_Service
     KYC_Service KYC;
 
 
-    public boolean AddNewExchangeAccount(HttpServletRequest request,String account_title, String account_number,String account_clear_code, String account_location,String aacount_user_name, String account_status,String account_currency_type, String account_balace)
+    public exchange_account_tbl AddNewExchangeAccount(HttpServletRequest request,String account_title, String account_number,String account_clear_code, String account_location,String aacount_user_name, String account_status,String account_currency_type, String account_balace)
     {
         try {
 
@@ -65,14 +65,11 @@ public class ExchangeAccount_Service
                             Float.parseFloat(account_balace), UserData
                     );
 
-                    //get add new done
-                    ExchangeAccount.AddNewExchangeAccount(NAccount);
-
-                    return true;
+                    return ExchangeAccount.AddNewExchangeAccount(NAccount);
                 }
                 else
                 {
-                    return false;
+                    return null;
                 }
             }
         }
@@ -81,7 +78,7 @@ public class ExchangeAccount_Service
 
         }
 
-        return false;
+        return null;
     }
 
 
@@ -98,8 +95,8 @@ public class ExchangeAccount_Service
                     //Get create instance
                     exchange_account_tbl NAccount = ExchangeAccount.GetExchangeAccountById(id);
                     NAccount.setAccount_title(account_title);
-                    NAccount.setAccount_number(account_number);
-                    NAccount.setAccount_clear_code(account_clear_code);
+                    NAccount.setE_transfer(account_number);
+                    NAccount.setShaba(account_clear_code);
                     NAccount.setAccount_location(account_location);
                     NAccount.setAccount_user_name(aacount_user_name);
                     NAccount.setAccount_status(account_status);
@@ -267,7 +264,7 @@ public class ExchangeAccount_Service
 
             for (exchange_account_tbl account : AccountsData) {
                 ExchnageBankAccountDTO dto = new ExchnageBankAccountDTO(
-                        account.getId(),account.getAccount_title(),account.getAccount_number(),account.getAccount_clear_code(),account.getAccount_location(),
+                        account.getId(),account.getAccount_title(),account.getE_transfer(),account.getShaba(),account.getAccount_location(),
                         account.getAccount_user_name(),account.getAccount_status(),account.getAccount_submit_datetime(),account.getAccount_currency_type(),
                         account.getAccount_last_edit_datetime(),account.getAccount_balance()
                 );

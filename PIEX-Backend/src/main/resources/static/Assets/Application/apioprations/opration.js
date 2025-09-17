@@ -1,3 +1,22 @@
+var COMMISSION_CAD=0.0;
+var COMMISSION_IRR=0.0;
+
+var IRBank="";
+var CABank="";
+
+var CAD_VALUE;
+var IRR_VALUE;
+
+var MostPayCAD="";
+var MostPayIRR="";
+
+var LastCommission=0.0;
+var LastValueForPay = 0.0;
+
+var NextButtonInCreateBankAccountClickPay=false;
+var NewBankAccountId="";
+
+
 function close_dialog(e)
 {
     InUpdateMode=false;
@@ -50,21 +69,6 @@ function getAuthCookie(name) {
 
 /******************************Order start***************************/
 
-var COMMISSION_CAD=0.0;
-var COMMISSION_IRR=0.0;
-
-var IRBank="";
-var CABank="";
-
-var CAD_VALUE;
-var IRR_VALUE;
-
-var MostPayCAD="";
-var MostPayIRR="";
-
-var LastCommission=0.0;
-var LastValueForPay = 0.0;
-
 async function GetOpenNewOrderDialog(e)
 {
     var dialog_background_size=window.document.getElementById("dialog_background_size");
@@ -74,9 +78,11 @@ async function GetOpenNewOrderDialog(e)
     var BankAccounts = await GetReadAllBankAccounts(this);
     var BankAccountsData = JSON.parse(BankAccounts.data);
     var currency_account_name = window.document.getElementById("currency_account_name");
+    currency_account_name.innerHTML="";
+    currency_account_name.innerHTML+="<option value='AddNewBankAccount'>Add New Bank Account</option>";
     for(var i=0;i<BankAccountsData.length;i++)
     {
-        currency_account_name.innerHTML+="<option value='"+BankAccountsData[i].id+"'>"+BankAccountsData[i].account_title+"</option>";
+        currency_account_name.innerHTML+="<option value='"+BankAccountsData[i].id+"'>"+BankAccountsData[i].account_title+"-"+BankAccountsData[i].account_location+"</option>";
     }
 
 
@@ -148,7 +154,16 @@ async function GetOnClickOnSubmitNewOrder(e)
         formData.append('opration', document.getElementById('order_opration_type').value.trim());
         formData.append('currency_value', document.getElementById('currency_value').value.trim());
         formData.append('currency_type', document.getElementById('currency_type').value.trim());
-        formData.append('currency_account_name', document.getElementById('currency_account_name').value.trim());
+
+        if(NextButtonInCreateBankAccountClickPay)
+        {
+            formData.append('currency_account_name', NewBankAccountId);
+        }
+        else
+        {
+            formData.append('currency_account_name', document.getElementById('currency_account_name').value.trim());
+        }
+
         formData.append('mostpay_cad', MostPayCAD);
         formData.append('mostpay_irr', MostPayIRR);
         formData.append('receiptimage', ReceiptImage.files[0]);
@@ -358,11 +373,44 @@ function CalculateCommission2(e)
     NewOrderDialogCommissionBottomFinalText.style.display="none";
 }
 
+
 function GetOpenCommissionAcceptDialog()
 {
-    window.document.getElementById("aj_dialog_new_order").style.display="none";
-    window.document.getElementById("accept_commission_dialog").style.display="block";
+    var currency_account_name = window.document.getElementById("currency_account_name").value;
+
+    if(currency_account_name == "AddNewBankAccount")
+    {
+        NextButtonInCreateBankAccountClickPay=true;
+        window.document.getElementById("exchange_bank_account_cancel_button").innerText="Back";
+        window.document.getElementById("aj_dialog_new_order").style.display = "none";
+        window.document.getElementById("aj_dialog_new_edit_bank_account").style.display = "block";
+    }
+    else
+    {
+        NextButtonInCreateBankAccountClickPay=false;
+        window.document.getElementById("exchange_bank_account_cancel_button").innerText="Cancel";
+        window.document.getElementById("aj_dialog_new_order").style.display = "none";
+        window.document.getElementById("accept_commission_dialog").style.display = "block";
+    }
 }
+
+
+function GetAddNewBankAccountCancelHandle(e)
+{
+    var button_event = window.document.getElementById("exchange_bank_account_cancel_button").innerText;
+    if(button_event == "Cancel")
+    {
+        close_dialog(e);
+    }
+    else
+    {
+        NextButtonInCreateBankAccountClickPay=false;
+        window.document.getElementById("exchange_bank_account_cancel_button").innerText="Cancel";
+        window.document.getElementById("aj_dialog_new_order").style.display = "block";
+        window.document.getElementById("aj_dialog_new_edit_bank_account").style.display = "none";
+    }
+}
+
 
 async function GetReadAllBankAccounts(e)
 {
@@ -423,7 +471,7 @@ async function GetReadAllCommissions(e)
 
 async function GetSendNewOrderToServer(formData) {
 
-    const API_URL = '/api/v1/GetAddNewOrEditBankAccount';
+    const API_URL = '/api/v1/GetAddNewOrder';
 
     const response = await fetch(API_URL, {
         headers: {
@@ -470,9 +518,16 @@ async function GetAddNewBankAccountHandle(e)
         }
 
         formData.append('account_title', document.getElementById('account_title').value.trim());
-        formData.append('account_number', document.getElementById('account_number').value.trim());
-        formData.append('account_clear_code', document.getElementById('account_clear_code').value.trim());
-        formData.append('account_location', document.getElementById('account_location').value);
+        formData.append('account_e_transfer', document.getElementById('account_number').value.trim());
+        formData.append('account_shaba', document.getElementById('account_clear_code').value.trim());
+
+        if(document.getElementById('account_currency_type').value == "CAD") {
+            formData.append('account_location', "CA");
+        }
+        else if(document.getElementById('account_currency_type').value == "IRR") {
+            formData.append('account_location', "IR");
+        }
+
         formData.append('aacount_user_name', document.getElementById('account_user_name').value.trim());
         formData.append('account_status', document.getElementById('account_status').value);
         formData.append('account_currency_type', document.getElementById('account_currency_type').value);
@@ -496,12 +551,34 @@ async function GetAddNewBankAccountHandle(e)
         // saveButton.textContent = originalText;
         // saveButton.disabled = false;
 
-        if (response.status === '200') {
-            // Redirect with success message
-            const currentUrl = window.location.href.split('?')[0]; // Remove existing query params
-            const newUrl = `${currentUrl}?message=Operation is Successful.`;
-            window.location.href = newUrl;
-        } else {
+        if (response.status === '200')
+        {
+            if(NextButtonInCreateBankAccountClickPay)
+            {
+                // console.log("1111");
+                console.log(response);
+                // console.log("22222");
+                // console.log(result.data);
+                // console.log("33333");
+                // console.log(result.data.id);
+                // console.log("44444");
+                NewBankAccountId = JSON.parse(response.data).id;
+                // console.log(NewBankAccountId);
+
+                window.document.getElementById("aj_dialog_new_order").style.display = "none";
+                window.document.getElementById("aj_dialog_new_edit_bank_account").style.display = "none";
+                window.document.getElementById("accept_commission_dialog").style.display = "block";
+            }
+            else
+            {
+                // Redirect with success message
+                const currentUrl = window.location.href.split('?')[0]; // Remove existing query params
+                const newUrl = `${currentUrl}?message=Operation is Successful.`;
+                window.location.href = newUrl;
+            }
+        }
+        else
+        {
             throw new Error(response.status_message || 'Failed to save account information,Check KYC');
         }
 
@@ -562,35 +639,35 @@ function fillEditForm(accountData) {
 
 // Validation function
 function validateForm(data) {
-    const requiredFields = [
-        { field: data.title, name: 'Account Title' },
-        { field: data.number, name: 'Account Number' },
-        { field: data.location, name: 'Account Location' },
-        { field: data.userName, name: 'Account User Name' },
-        { field: data.status, name: 'Account Status' },
-        { field: data.currencyType, name: 'Currency Type' },
-        //{ field: data.balance, name: 'Account Balance' }
-    ];
-
-    // Check required fields
-    for (const field of requiredFields) {
-        if (!field.field) {
-            alert(`Please fill in the "${field.name}" field.`);
-            return false;
-        }
-    }
-
-    // Validate account number (16 digits)
-    if (data.number && !/^\d{16}$/.test(data.number)) {
-        alert('Account number must be 16 digits.');
-        return false;
-    }
-
-    // Validate balance (must be positive)
-    if (data.balance && parseFloat(data.balance) < 0) {
-        alert('Account balance cannot be negative.');
-        return false;
-    }
+    // const requiredFields = [
+    //     { field: data.title, name: 'Account Title' },
+    //     { field: data.number, name: 'Account Number' },
+    //     { field: data.location, name: 'Account Location' },
+    //     { field: data.userName, name: 'Account User Name' },
+    //     { field: data.status, name: 'Account Status' },
+    //     { field: data.currencyType, name: 'Currency Type' },
+    //     //{ field: data.balance, name: 'Account Balance' }
+    // ];
+    //
+    // // Check required fields
+    // for (const field of requiredFields) {
+    //     if (!field.field) {
+    //         alert(`Please fill in the "${field.name}" field.`);
+    //         return false;
+    //     }
+    // }
+    //
+    // // Validate account number (16 digits)
+    // if (data.number && !/^\d{16}$/.test(data.number)) {
+    //     alert('Account number must be 16 digits.');
+    //     return false;
+    // }
+    //
+    // // Validate balance (must be positive)
+    // if (data.balance && parseFloat(data.balance) < 0) {
+    //     alert('Account balance cannot be negative.');
+    //     return false;
+    // }
 
     return true;
 }
@@ -671,37 +748,37 @@ async function ReadBankAccountDataToAPI(id)
 
 // Validation function
 function validateForm(formData) {
-    const requiredFields = [
-        { field: formData.get('account_title'), name: 'Account Title' },
-        { field: formData.get('account_number'), name: 'Account Number' },
-        { field: formData.get('account_location'), name: 'Account Location' },
-        { field: formData.get('aacount_user_name'), name: 'Account User Name' },
-        { field: formData.get('account_status'), name: 'Account Status' },
-        { field: formData.get('account_currency_type'), name: 'Currency Type' },
-        // { field: formData.get('account_balace'), name: 'Account Balance' }
-    ];
-
-    // Check required fields
-    for (const field of requiredFields) {
-        if (!field.field) {
-            alert(`Please fill in the "${field.name}" field.`);
-            return false;
-        }
-    }
-
-    // Validate account number (16 digits)
-    const accountNumber = formData.get('account_number');
-    if (accountNumber && !/^\d{16}$/.test(accountNumber)) {
-        alert('Account number must be 16 digits.');
-        return false;
-    }
-
-    // Validate balance (must be positive)
-    // const balance = parseFloat(formData.get('account_balace'));
-    // if (isNaN(balance) || balance < 0) {
-    //     alert('Account balance must be a positive number.');
+    // const requiredFields = [
+    //     { field: formData.get('account_title'), name: 'Account Title' },
+    //     { field: formData.get('account_number'), name: 'Account Number' },
+    //     { field: formData.get('account_location'), name: 'Account Location' },
+    //     { field: formData.get('aacount_user_name'), name: 'Account User Name' },
+    //     { field: formData.get('account_status'), name: 'Account Status' },
+    //     { field: formData.get('account_currency_type'), name: 'Currency Type' },
+    //     // { field: formData.get('account_balace'), name: 'Account Balance' }
+    // ];
+    //
+    // // Check required fields
+    // for (const field of requiredFields) {
+    //     if (!field.field) {
+    //         alert(`Please fill in the "${field.name}" field.`);
+    //         return false;
+    //     }
+    // }
+    //
+    // // Validate account number (16 digits)
+    // const accountNumber = formData.get('account_number');
+    // if (accountNumber && !/^\d{16}$/.test(accountNumber)) {
+    //     alert('Account number must be 16 digits.');
     //     return false;
     // }
+    //
+    // // Validate balance (must be positive)
+    // // const balance = parseFloat(formData.get('account_balace'));
+    // // if (isNaN(balance) || balance < 0) {
+    // //     alert('Account balance must be a positive number.');
+    // //     return false;
+    // // }
 
     return true;
 }

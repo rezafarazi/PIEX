@@ -4,6 +4,7 @@ import com.sorapp.jowncms.jowncms.Concepts.IExchangeOrder;
 import com.sorapp.jowncms.jowncms.Models.exchange_orders_backups_tbl;
 import com.sorapp.jowncms.jowncms.Models.exchange_orders_tbl;
 import com.sorapp.jowncms.jowncms.Models.users_tbl;
+import com.sorapp.jowncms.jowncms.Service.DateTime.DateTime;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -172,6 +173,21 @@ public class ExchangeOrders_Repo implements IExchangeOrder
             }
         } catch (Exception e) {
             return 0.0f;
+        }
+    }
+
+    @Override
+    public int ToDayOrdersCountByStatus(String type)
+    {
+        try (Session session = sessionFactory.openSession())
+        {
+            String ToDay= DateTime.GetCurrentDateTime().split(" ")[0];
+
+            List<exchange_orders_tbl> Orders = session.createQuery("FROM exchange_orders_tbl ORDERS WHERE ORDERS.opration LIKE :type AND ORDERS.edit_datetime LIKE '%"+ToDay+"%'")
+                    .setParameter("type",type)
+                    .list();
+
+            return Orders.size();
         }
     }
 

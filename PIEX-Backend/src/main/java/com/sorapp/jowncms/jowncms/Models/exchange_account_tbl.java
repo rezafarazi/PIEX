@@ -19,11 +19,11 @@ public class exchange_account_tbl
     @Column(name = "account_title")
     String account_title;
 
-    @Column(name = "account_number")
-    String account_number;
+    @Column(name = "e_transfer")
+    String e_transfer;
 
-    @Column(name = "account_clear_code")
-    String account_clear_code;
+    @Column(name = "shaba")
+    String shaba;
 
     @Column(name = "account_location")
     String account_location;
@@ -53,11 +53,11 @@ public class exchange_account_tbl
     public exchange_account_tbl() {
     }
 
-    public exchange_account_tbl(long id, String account_title, String account_number, String account_clear_code, String account_location, String account_user_name, String account_status, String account_submit_datetime, String account_currency_type, String account_last_edit_datetime, float account_balance, users_tbl user_id) {
+    public exchange_account_tbl(long id, String account_title, String e_transfer, String shaba, String account_location, String account_user_name, String account_status, String account_submit_datetime, String account_currency_type, String account_last_edit_datetime, float account_balance, users_tbl user_id) {
         this.id = id;
         this.account_title = account_title;
-        this.account_number = account_number;
-        this.account_clear_code = account_clear_code;
+        this.e_transfer = e_transfer;
+        this.shaba = shaba;
         this.account_location = account_location;
         this.account_user_name = account_user_name;
         this.account_status = account_status;
@@ -68,10 +68,10 @@ public class exchange_account_tbl
         this.user_id = user_id;
     }
 
-    public exchange_account_tbl(String account_title, String account_number, String account_clear_code, String account_location, String account_user_name, String account_status, String account_submit_datetime, String account_currency_type, String account_last_edit_datetime, float account_balance, users_tbl user_id) {
+    public exchange_account_tbl(String account_title, String e_transfer, String shaba, String account_location, String account_user_name, String account_status, String account_submit_datetime, String account_currency_type, String account_last_edit_datetime, float account_balance, users_tbl user_id) {
         this.account_title = account_title;
-        this.account_number = account_number;
-        this.account_clear_code = account_clear_code;
+        this.e_transfer = e_transfer;
+        this.shaba = shaba;
         this.account_location = account_location;
         this.account_user_name = account_user_name;
         this.account_status = account_status;

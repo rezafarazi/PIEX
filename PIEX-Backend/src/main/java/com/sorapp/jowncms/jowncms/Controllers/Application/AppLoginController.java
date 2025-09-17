@@ -107,7 +107,7 @@ public class AppLoginController
                             {
                                 Cookie authcookie = new Cookie("auth", Berar_Token);
                                 Cookie kyccookie;
-                                kyc_tbl kyc_data=KYCService.GetKYC(user_data.getId());
+                                kyc_tbl kyc_data=KYCService.GetKYCByUserId(user_data.getId());
                                 if((kyc_data)!=null)
                                 {
                                     if(kyc_data.getStatus().equals("1"))
@@ -141,7 +141,7 @@ public class AppLoginController
                             {
                                 Cookie authcookie = new Cookie("auth", Berar_Token);
                                 Cookie kyccookie;
-                                kyc_tbl kyc_data=KYCService.GetKYC(user_data.getId());
+                                kyc_tbl kyc_data=KYCService.GetKYCByUserId(user_data.getId());
                                 if((kyc_data)!=null)
                                 {
                                     if(kyc_data.getStatus().equals("1"))
@@ -277,7 +277,7 @@ public class AppLoginController
             response.addCookie(authcookie);
 
             Cookie kyccookie;
-            kyc_tbl kyc_data=KYCService.GetKYC(user_data.getId());
+            kyc_tbl kyc_data=KYCService.GetKYCByUserId(user_data.getId());
             if((kyc_data)!=null)
             {
                 if(kyc_data.getStatus().equals("1"))

@@ -121,6 +121,7 @@ public class AppDashboardController
         float exhcnage_buy_order_irr = ExchangeOrderRepo.GetSumBuyAllOrdersByCurrency(UserAuthCheckMiddleware.getAuthenticatedUser(request),"IRR");
         result.addObject("ongoing_buy_cad", String.format("%.2f", exhcnage_buy_order_cad));
         result.addObject("ongoing_buy_irr", Spliter_Service.formatNumberWithCommas(exhcnage_buy_order_irr));
+        result.addObject("ongoing_orders_buy", ExchangeOrderRepo.ToDayOrdersCountByStatus("Buy"));
 
 
         // Card 4: Credit Balance
@@ -128,6 +129,7 @@ public class AppDashboardController
         float exhcnage_sell_order_irr = ExchangeOrderRepo.GetSumSellAllOrdersByCurrency(UserAuthCheckMiddleware.getAuthenticatedUser(request),"IRR");
         result.addObject("ongoing_sell_cad", String.format("%.2f", exhcnage_sell_order_cad));
         result.addObject("ongoing_sell_irr", Spliter_Service.formatNumberWithCommas(exhcnage_sell_order_irr));
+        result.addObject("ongoing_orders_sell", ExchangeOrderRepo.ToDayOrdersCountByStatus("Sell"));
 
 
         //Get KYC Data

@@ -3,7 +3,7 @@
     <div>
         <div class="container-fluid d-flex align-items-center justify-content-between py-4 flex-md-row flex-column">
             <div class="text-body">
-                © PIEX<script>document.write(new Date().getFullYear());</script>, All Rights Reserved
+                © PIEX <script>document.write(new Date().getFullYear());</script>, All Rights Reserved
             </div>
             <div class="d-none d-lg-inline-block">
                 Powered ❤ by
@@ -41,10 +41,17 @@
                     <hr>
 
                     <div class="form-group">
-                        <label for="currency_type">Opration</label>
+                        <label for="order_opration_type">Opration</label>
                         <select class="form-control dialog_input" id="order_opration_type" required>
                             <option value="Sell">Sell</option>
                             <option value="Buy">Buy</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="currency_type">Currency</label>
+                        <select onchange="CalculateCommission(this)" class="form-control dialog_input" id="currency_type" required>
+                            <option value="CAD">CAD</option>
+                            <!--                            <option value="IRR">IRR</option>-->
                         </select>
                     </div>
                     <div class="form-group">
@@ -54,13 +61,6 @@
                     <div class="form-group">
                         <label id="currency_propose_title" for="currency_propose_input">At what price do you want to sell/buy?</label>
                         <input onchange="CalculateCommission2(this)" type="number" class="form-control dialog_input" id="currency_propose_input" placeholder="0">
-                    </div>
-                    <div class="form-group">
-                        <label for="currency_type">Currency</label>
-                        <select onchange="CalculateCommission(this)" class="form-control dialog_input" id="currency_type" required>
-                            <option value="CAD">CAD</option>
-                            <option value="IRR">IRR</option>
-                        </select>
                     </div>
                     <div class="form-group">
                         <label for="account_currency_type">Bank Account</label>
@@ -115,7 +115,7 @@
                             <!-- Account Title -->
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label for="account_title">Account Title</label>
+                                    <label for="account_title">Title</label>
                                     <input type="text" class="form-control dialog_input" id="account_title"
                                            placeholder="Personal Current Account" required>
                                 </div>
@@ -124,50 +124,52 @@
                             <!-- Account Number -->
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label for="account_number">Account Number</label>
+                                    <label for="account_number">e-Transfer</label>
                                     <input type="text" class="form-control dialog_input" id="account_number"
-                                           placeholder="1234567890123456" required>
+                                           placeholder="john@email.com" required>
                                 </div>
                             </div>
                         </div>
 
                         <div class="row">
-                            <!-- Account Clear Code -->
+
+                            <!-- Account User Name -->
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label for="account_clear_code">Account Clear Code (Shaba)</label>
-                                    <input type="text" class="form-control dialog_input" id="account_clear_code"
-                                           placeholder="CLR001234">
+                                    <label for="account_user_name">User Name</label>
+                                    <input type="text" class="form-control dialog_input" id="account_user_name"
+                                           placeholder="john_doe_123" required>
                                 </div>
                             </div>
 
                             <!-- Account Location -->
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label for="account_location">Account Location</label>
-                                    <select class="form-control dialog_input" id="account_location" required>
-                                        <option value="">Select Location...</option>
-                                        <option value="Iran">Iran</option>
-                                        <option value="Canada">Canada</option>
+                                    <label for="account_currency_type">Currency Type</label>
+                                    <select class="form-control dialog_input" id="account_currency_type" required>
+                                        <option value="">Select Currency...</option>
+                                        <option value="IRR">Iranian Rial (IRR)</option>
+                                        <option value="CAD">Canadian Dollar (CAD)</option>
                                     </select>
                                 </div>
                             </div>
                         </div>
 
                         <div class="row">
-                            <!-- Account User Name -->
+
+                            <!-- Account Clear Code -->
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label for="account_user_name">Account User Name</label>
-                                    <input type="text" class="form-control dialog_input" id="account_user_name"
-                                           placeholder="john_doe_123" required>
+                                    <label for="account_clear_code">Shaba</label>
+                                    <input type="text" class="form-control dialog_input" id="account_clear_code"
+                                           placeholder="IR10000000000000000000000000000">
                                 </div>
                             </div>
 
                             <!-- Account Status -->
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label for="account_status">Account Status</label>
+                                    <label for="account_status">Status</label>
                                     <select class="form-control dialog_input" id="account_status" required>
                                         <option value="">Select Status...</option>
                                         <option value="Active">Active</option>
@@ -179,20 +181,16 @@
 
                         <div class="row">
                             <!-- Account Currency Type -->
-                            <div class="col-md-12">
-                                <div class="form-group">
-                                    <label for="account_currency_type">Currency Type</label>
-                                    <select class="form-control dialog_input" id="account_currency_type" required>
-                                        <option value="">Select Currency...</option>
-                                        <option value="IRR">Iranian Rial (IRR)</option>
-                                        <option value="USD">US Dollar (USD)</option>
-                                        <option value="EUR">Euro (EUR)</option>
-                                        <option value="CAD">Canadian Dollar (CAD)</option>
-                                        <option value="GBP">British Pound (GBP)</option>
-                                        <option value="AED">UAE Dirham (AED)</option>
-                                    </select>
-                                </div>
-                            </div>
+<!--                            <div class="col-md-6">-->
+<!--                                <div class="form-group">-->
+<!--                                    <label for="account_currency_type">Currency Type</label>-->
+<!--                                    <select class="form-control dialog_input" id="account_currency_type" required>-->
+<!--                                        <option value="">Select Currency...</option>-->
+<!--                                        <option value="IRR">Iranian Rial (IRR)</option>-->
+<!--                                        <option value="CAD">Canadian Dollar (CAD)</option>-->
+<!--                                    </select>-->
+<!--                                </div>-->
+<!--                            </div>-->
 
                             <!-- Account Balance -->
 <!--                            <div class="col-md-6">-->
@@ -204,7 +202,10 @@
 <!--                            </div>-->
                         </div>
 
-                        <button id="exchange_bank_account_save_button" onclick="GetAddNewBankAccountHandle(this)" type="button" class="btn btn-primary me-2">Save Bank Account</button>
+                        <div>
+                            <button id="exchange_bank_account_save_button" onclick="GetAddNewBankAccountHandle(this)" type="button" class="btn btn-primary me-2">Save Bank Account</button>
+                            <button id="exchange_bank_account_cancel_button" onclick="GetAddNewBankAccountCancelHandle(this)" type="button" class="btn btn-warning me-2">Cancel</button>
+                        </div>
 
                     </div>
 

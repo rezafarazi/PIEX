@@ -20,7 +20,7 @@ public class AppOrderApiV1Controller
     @Autowired
     ExchangeOrders_Service ExchangeOrdersService;
 
-    @PostMapping("/GetAddNewOrEditBankAccount")
+    @PostMapping("/GetAddNewOrder")
     public ResponseEntity<?> GetAddNewOrder(HttpServletRequest request, HttpServletResponse response,@RequestParam String opration,
                                             @RequestParam String currency_value, @RequestParam String currency_type,
                                             @RequestParam String currency_account_name, MultipartFile receiptimage,
