@@ -53,13 +53,7 @@
                   <td th:text="${Account.getAccount_user_name()}"/>
                   <td th:text="${Account.getAccount_currency_type()}"/>
                   <td th:text="${Account.getAccount_balance()}"/>
-                  <td th:if='${!Account.getAccount_status().equals("InactiveFromAdmin")}'>
-                    <p th:if='${Account.getAccount_status().equals("Active")}'>Active</p>
-                    <p th:unless='${Account.getAccount_status().equals("Active")}'>Inactive</p>
-                  </td>
-                  <td th:unless='${!Account.getAccount_status().equals("InactiveFromAdmin")}'>
-                    <p>InactiveFromAdmin</p>
-                  </td>
+                  <td th:text="${Account.getAccount_status()}"/>
                   <td>
                     <i th:onclick="Open_Link_Dialog(this, window.location.protocol + '//' + window.location.host + '/Admin/Panel/BankAccount/[[${Account.getId()}]]')"><i class="mdi mdi-table-edit" style="font-size: 20px;cursor: pointer;"></i></i>
                   </td>

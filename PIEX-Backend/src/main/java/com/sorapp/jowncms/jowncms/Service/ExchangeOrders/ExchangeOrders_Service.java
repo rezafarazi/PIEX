@@ -53,7 +53,7 @@ public class ExchangeOrders_Service
     public static float Commission_IRR=0;
 
 
-    public boolean AddNewOrder(HttpServletRequest request,String opration, String currency_value, String currency_type, String currency_account_name, MultipartFile receiptimage,String mostpay_cad,String mostpay_irr)
+    public boolean AddNewOrder(HttpServletRequest request,String opration, String currency_value, String currency_type, String currency_account_name, MultipartFile receiptimage,String receiptnumber,String mostpay_cad,String mostpay_irr)
     {
         try
         {
@@ -72,6 +72,7 @@ public class ExchangeOrders_Service
             }
 
             //Get account
+            System.out.println(currency_account_name);
             exchange_account_tbl account = ExchangeAccountRepo.GetExchangeAccountById(Long.parseLong(currency_account_name));
 
             //Get value when sell
@@ -110,12 +111,28 @@ public class ExchangeOrders_Service
             if(opration.equals("Sell"))
             {
                 NOrder.setSeller_user_id(UserData);
-                NOrder.setSeller_receipt_id(FileUploadRepo.UploadFile_Repo(receiptimage));
+
+                if(receiptimage == null)
+                {
+                    NOrder.setSeller_receipt_number(receiptnumber);
+                }
+                else
+                {
+                    NOrder.setSeller_receipt_id(FileUploadRepo.UploadFile_Repo(receiptimage));
+                }
             }
             else if(opration.equals("Buy"))
             {
                 NOrder.setUser_id(UserData);
-                NOrder.setUser_receipt_id(FileUploadRepo.UploadFile_Repo(receiptimage));
+
+                if(receiptimage == null)
+                {
+                    NOrder.setUser_receipt_number(receiptnumber);
+                }
+                else
+                {
+                    NOrder.setUser_receipt_id(FileUploadRepo.UploadFile_Repo(receiptimage));
+                }
             }
 
 //            exchange_orders_backups_tbl BackupOrder = new exchange_orders_backups_tbl("Sell", currency_type, Float.parseFloat(currency_value),

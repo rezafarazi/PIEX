@@ -61,7 +61,7 @@
                     <div class="form-group">
                         <label style="display: none;" id="currency_propose_title" for="currency_propose_input">Your equivalent amount in Iranian Rials (IRR)</label>
                         <label for="currency_propose_input">Your equivalent amount in Iranian Rials (IRR)</label>
-                        <input onchange="CalculateCommission2(this)" type="number" class="form-control dialog_input" id="currency_propose_input" placeholder="0">
+                        <input onchange="CalculateCommission(this)" type="number" class="form-control dialog_input" id="currency_propose_input" placeholder="0">
                     </div>
                     <div class="form-group" style="display: none;">
                         <label for="account_currency_type">Bank Account</label>
@@ -84,15 +84,23 @@
         <div class="col-md-12 grid-margin stretch-card">
             <div class="card" style="border: none;outline: none;">
                 <div class="card-body" style="background: var(--white-color);border: none;outline: none;">
-                    <h5>Check Order</h5>
+                    <h5>Complete Your Order Payment</h5>
+                    <hr>
 <!--                    <img th:src="@{/Assets/Application/images/assign.png}" style="display: block;margin: 20px auto;width: 230px;"/>-->
+                    <p style="padding: 0px;line-height:20px;" id="BankAccountAddress"></p>
+                    <p style="text-align: left;" id="NewOrderDialogCommissionBottomFinalTextRep_top"></p>
                     <p style="text-align: left;" id="NewOrderDialogCommissionBottomFinalTextRep"></p>
-                    <pre style="padding: 0px;" id="BankAccountAddress"></pre>
-                    <input onchange="GetOnChangeUploadReceiptImageEvent(this)" id="ReceiptImage" type="file" accept="image/jpeg" style="margin-top: 10px;margin-bottom: 10px;">
+                    <p style="text-align: left;" id="NewOrderDialogCommissionBottomFinalPAY"></p>
+<!--                    <input onchange="GetOnChangeUploadReceiptImageEvent(this)" id="ReceiptImage" type="file" accept="image/jpeg" style="margin-top: 10px;margin-bottom: 10px;">-->
 <!--                    <h6 style="text-align: center;">Please confirm the commission rate and final sale value.</h6>-->
+                    <hr>
+                    <div class="form-group">
+                        <label for="receipt_input">Payment Receipt / Reference Number</label>
+                        <input onchange="GetOnChangeUploadReceiptImageEvent2(this)" type="text" class="form-control dialog_input" id="receipt_input">
+                    </div>
                     <div style="display: flex;justify-content: center;align-items: center;">
-                        <button id="GetNextButtonOrderDone" disabled style="margin: 5px;padding: 8px 40px;" type="button" onclick="GetOnClickOnSubmitNewOrder(this)" class="btn btn-success me-2">Done</button>
-                        <button style="margin: 5px;padding: 8px 40px;" type="button" onclick="GetOnClickBackNewOrder(this)" class="btn btn-warning me-2">Back</button>
+                        <button id="GetNextButtonOrderDone" style="margin: 5px;padding: 8px 40px;" type="button" onclick="GetOnClickOnSubmitNewOrder(this)" class="btn btn-success me-2">Done</button>
+<!--                        <button style="margin: 5px;padding: 8px 40px;" type="button" onclick="GetOnClickBackNewOrder(this)" class="btn btn-warning me-2">Back</button>-->
                         <button style="margin: 5px;padding: 8px 40px;" type="button" onclick="close_dialog(this)" class="btn btn-danger me-2">Cancel</button>
                     </div>
                 </div>
@@ -109,7 +117,7 @@
                 <div class="card-body" style="background: var(--white-color);border: none;outline: none;">
 
                     <h5>Define Your Bank Account</h5>
-                    <br>
+                    <hr>
 
                     <div class="container">
                         <div class="row">
@@ -126,7 +134,7 @@
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="account_number">E-Transfer Account (Canada only)</label>
-                                    <input type="text" class="form-control dialog_input" id="account_number"
+                                    <input type="email" class="form-control dialog_input" id="account_number"
                                            placeholder='e.g., myemail@example.com' required>
                                 </div>
                             </div>
@@ -143,8 +151,20 @@
                                 </div>
                             </div>
 
-                            <!-- Account Location -->
+
                             <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="account_clear_code">IBAN Number</label>
+                                    <input type="text" class="form-control dialog_input" id="account_clear_code"
+                                           placeholder='e.g., “IR820540102680020817909002”'>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="row">
+                            <!-- Account Location -->
+                            <div class="col-md-12">
                                 <div class="form-group">
                                     <label for="account_currency_type">Account Type</label>
                                     <select class="form-control dialog_input" id="account_currency_type" required>
@@ -152,17 +172,6 @@
                                         <option value="IRR">Iran</option>
                                         <option value="CAD">Canada</option>
                                     </select>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="row">
-
-                            <div class="col-md-12">
-                                <div class="form-group">
-                                    <label for="account_clear_code">IBAN Number</label>
-                                    <input type="text" class="form-control dialog_input" id="account_clear_code"
-                                           placeholder='e.g., “IR820540102680020817909002”'>
                                 </div>
                             </div>
 

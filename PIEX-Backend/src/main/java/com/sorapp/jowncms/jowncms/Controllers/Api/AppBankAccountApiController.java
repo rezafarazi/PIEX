@@ -31,11 +31,11 @@ public class AppBankAccountApiController
                                             @RequestParam String account_title,@RequestParam String account_e_transfer,
                                             @RequestParam String account_shaba,@RequestParam String account_location,
                                             @RequestParam String aacount_user_name,@RequestParam String account_status,
-                                            @RequestParam String account_currency_type) throws Exception
+                                            @RequestParam String account_currency_type,@RequestParam String account_b) throws Exception
     {
 
         //Get add new user
-        exchange_account_tbl result = ExchangeAccountService.AddNewExchangeAccount(request, account_title, account_e_transfer, account_shaba, account_location, aacount_user_name, account_status, account_currency_type, "0");
+        exchange_account_tbl result = ExchangeAccountService.AddNewExchangeAccount(request, account_title, account_e_transfer, account_shaba, account_location, aacount_user_name, "WaitForAdminCheck", account_currency_type, account_b);
 
         if(result!=null)
         {

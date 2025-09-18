@@ -36,6 +36,7 @@ function close_dialog(e)
     accept_commission_dialog.style.display="none";
 
     window.document.getElementById("currency_value").value="";
+    window.document.getElementById("currency_propose_input").value="";
 }
 
 function open_ajax_form_dialog(e,text,browser=false)
@@ -100,8 +101,8 @@ async function GetOpenNewOrderDialog(e)
 
     CAD_VALUE = convertCurrency(1, 'IRR', 'CAD', parseFloat(CurrencyHistoryData.IRR));
     IRR_VALUE = CurrencyHistoryData.IRR;
-    console.log("CAD : "+CAD_VALUE);
-    console.log("IRR : "+IRR_VALUE);
+    // console.log("CAD : "+CAD_VALUE);
+    // console.log("IRR : "+IRR_VALUE);
 
 
     //Get Bank accounts
@@ -136,6 +137,14 @@ async function GetOpenNewOrderDialog(e)
 
 async function GetOnClickOnSubmitNewOrder(e)
 {
+    //Get wait mode
+    window.document.getElementById("accept_commission_dialog").style.display="none";
+
+    //Get create Bankaccount
+    await GetAddNewBankAccountHandle(e);
+
+
+
     try
     {
         var order_opration_type= window.document.getElementById("order_opration_type");
@@ -143,6 +152,7 @@ async function GetOnClickOnSubmitNewOrder(e)
         var currency_value = window.document.getElementById("currency_value");
         var currency_type = window.document.getElementById("currency_type");
         var currency_account_name = window.document.getElementById("currency_account_name");
+        var receipt_input = window.document.getElementById("receipt_input");
 
         if(currency_value.value == "" || currency_type.value == "" || currency_account_name == "")
         {
@@ -155,7 +165,7 @@ async function GetOnClickOnSubmitNewOrder(e)
         formData.append('currency_value', document.getElementById('currency_value').value.trim());
         formData.append('currency_type', document.getElementById('currency_type').value.trim());
 
-        if(NextButtonInCreateBankAccountClickPay)
+        if(BankAccountFilled)
         {
             formData.append('currency_account_name', NewBankAccountId);
         }
@@ -166,7 +176,8 @@ async function GetOnClickOnSubmitNewOrder(e)
 
         formData.append('mostpay_cad', MostPayCAD);
         formData.append('mostpay_irr', MostPayIRR);
-        formData.append('receiptimage', ReceiptImage.files[0]);
+        formData.append('receiptnumber', receipt_input.value);
+        // formData.append('receiptimage', ReceiptImage.files[0]);
 
 
         // Send to API
@@ -200,12 +211,22 @@ function GetOnChangeUploadReceiptImageEvent()
     var ReceiptImage=window.document.getElementById("ReceiptImage");
 
     if (ReceiptImage.files && ReceiptImage.files.length > 0) {
-        console.log("File chosen:", ReceiptImage.files[0].name);
+        // console.log("File chosen:", ReceiptImage.files[0].name);
 
         // Enable your button here
         document.getElementById("GetNextButtonOrderDone").disabled = false;
     } else {
-        console.log("No file chosen");
+        // console.log("No file chosen");
+        document.getElementById("GetNextButtonOrderDone").disabled = true;
+    }
+}
+
+
+function GetOnChangeUploadReceiptImageEvent2()
+{
+    if (window.document.getElementById("receipt_input").value!="") {
+        document.getElementById("GetNextButtonOrderDone").disabled = false;
+    } else {
         document.getElementById("GetNextButtonOrderDone").disabled = true;
     }
 }
@@ -276,81 +297,133 @@ function CalculateCommission(e)
 
     var NewOrderDialogCommissionBottomFinalText = window.document.getElementById("NewOrderDialogCommissionBottomFinalText");
     var NewOrderDialogCommissionBottomFinalTextRep=window.document.getElementById("NewOrderDialogCommissionBottomFinalTextRep");
+    var NewOrderDialogCommissionBottomFinalTextRep_top = window.document.getElementById("NewOrderDialogCommissionBottomFinalTextRep_top");
 
     var order_opration_type= window.document.getElementById("order_opration_type").value;
 
-    if (currencyType === "CAD")
-    {
-        // Calculate total in CAD and its IRR equivalent
-        //var totalAmountCAD = finalAmount + amount;
-        var totalAmountCAD = amount;
-        var equivalentIRR = Math.round(totalAmountCAD * IRR_VALUE);
-        console.log(totalAmountCAD);
-
-        NewOrderDialogCommissionBottomFinalText.innerText = "You must pay " + finalAmount + " CAD in commission. \nFinal total to pay: " + totalAmountCAD + " CAD (Equivalent: " + formatNumberWithCommas(equivalentIRR) + " IRR)";
-        NewOrderDialogCommissionBottomFinalTextRep.innerText = "Please pay " + totalAmountCAD + " CAD (" + formatNumberWithCommas(equivalentIRR) + " IRR) to the account below and upload the receipt.";
-
-        //Set public commission
-        LastCommission = finalAmount;
-        LastValueForPay = equivalentIRR;
-
-        if(currencyType==="IRR") {
-            propose_title.innerText = "At what price do you want to sell/buy? (By CAD)";
-            currency_propose.value = totalAmountCAD;
-        }else{
-            propose_title.innerText = "At what price do you want to sell/buy? (By IRR)";
-            currency_propose.value = equivalentIRR;
-        }
+    // Calculate total in CAD and its IRR equivalent
+    //var totalAmountCAD = finalAmount + amount;
+    var totalAmountCAD = amount;
+    var equivalentIRR = Math.round(totalAmountCAD * IRR_VALUE);
+    // console.log(totalAmountCAD);
 
 
-        MostPayCAD=totalAmountCAD;
-        MostPayIRR=equivalentIRR;
+    //Set public commission
+    LastCommission = finalAmount;
+    LastValueForPay = equivalentIRR;
 
-        if(order_opration_type == "Buy")
-        {
-            BankAccountAddress.innerText = CABank;
-        }
-        else
-        {
-            BankAccountAddress.innerText = IRBank;
-        }
+    if(currencyType==="IRR") {
+        propose_title.innerText = "At what price do you want to sell/buy? (By CAD)";
+        currency_propose.value = totalAmountCAD;
+    }else{
+        propose_title.innerText = "At what price do you want to sell/buy? (By IRR)";
+        currency_propose.value = equivalentIRR;
     }
-    else if (currencyType === "IRR")
+
+    MostPayCAD=totalAmountCAD;
+    MostPayIRR=equivalentIRR;
+
+    if(order_opration_type == "Sell")
     {
-        // Calculate total in IRR and its CAD equivalent
-        //var totalAmountIRR = finalAmount + amount;
-        var totalAmountIRR = amount;
-        // CORRECTED: Divide by the exchange rate to get CAD
-        var equivalentCAD = Math.round(totalAmountIRR * CAD_VALUE);
-        console.log(equivalentCAD);
+        NewOrderDialogCommissionBottomFinalText.innerText = "You must pay " + finalAmount + " CAD in commission. \nFinal total to pay: " + totalAmountCAD + " CAD";
+        NewOrderDialogCommissionBottomFinalTextRep_top.innerText = "Payable Amount: "+totalAmountCAD+".00 CAD";
+        NewOrderDialogCommissionBottomFinalTextRep.innerText = "PiEx Commission: " + ((COMMISSION_CAD > 100) ? COMMISSION_CAD + ".00" : (COMMISSION_CAD + "%")) + " - " + commission+".00" + " CAD";
 
-        NewOrderDialogCommissionBottomFinalText.innerText = "You must pay " + formatNumberWithCommas(finalAmount) + " IRR in commission. \nFinal total to pay: " + formatNumberWithCommas(totalAmountIRR) + " IRR (Equivalent: " + equivalentCAD + " CAD)";
-        NewOrderDialogCommissionBottomFinalTextRep.innerText = "Please pay " + formatNumberWithCommas(totalAmountIRR) + " IRR (" + equivalentCAD + " CAD) to the account below and upload the receipt.";
-
-        //Set public commission
-        LastCommission = finalAmount;
-        LastValueForPay = equivalentCAD;
-
-        if(currencyType==="IRR") {
-            propose_title.innerText = "At what price do you want to sell/buy? (By CAD)";
-            currency_propose.value = equivalentCAD;
-        }else{
-            propose_title.innerText = "At what price do you want to sell/buy? (By IRR)";
-            currency_propose.value = totalAmountIRR;
-        }
-
-        MostPayCAD=equivalentCAD;
-        MostPayIRR=totalAmountIRR;
-
-        if(order_opration_type == "Buy")
-        {
-            BankAccountAddress.innerText = IRBank;
-        }
-        else
-        {
-            BankAccountAddress.innerText = CABank;
-        }
+        BankAccountAddress.innerText = CABank;
+        window.document.getElementById("NewOrderDialogCommissionBottomFinalPAY").innerText="You Must Pay : "+(amount + commission)+".00 CAD";
     }
+    else
+    {
+        NewOrderDialogCommissionBottomFinalText.innerText = "You must pay " + finalAmount + " CAD in commission. \nFinal total to pay: " + totalAmountCAD + " CAD";
+        NewOrderDialogCommissionBottomFinalTextRep_top.innerText = "Payable Amount: "+totalAmountCAD+".00 CAD";
+        NewOrderDialogCommissionBottomFinalTextRep.innerText = "PiEx Commission: " + ((COMMISSION_CAD > 100) ? COMMISSION_CAD + ".00" : (COMMISSION_CAD + "%")) + " - " + commission+".00" + " CAD";
+
+        BankAccountAddress.innerText = IRBank;
+        window.document.getElementById("NewOrderDialogCommissionBottomFinalPAY").innerText="You Must Pay : "+formatNumberWithCommas(equivalentIRR + commission)+" IRR";
+    }
+
+    /*********************************************************************/
+    // if (order_opration_type === "Sell")
+    // {
+    //     // Calculate total in CAD and its IRR equivalent
+    //     //var totalAmountCAD = finalAmount + amount;
+    //     var totalAmountCAD = amount;
+    //     var equivalentIRR = Math.round(totalAmountCAD * IRR_VALUE);
+    //     // console.log(totalAmountCAD);
+    //
+    //     NewOrderDialogCommissionBottomFinalText.innerText = "You must pay " + finalAmount + " CAD in commission. \nFinal total to pay: " + totalAmountCAD + " CAD (Equivalent: " + formatNumberWithCommas(equivalentIRR) + " IRR)";
+    //     //NewOrderDialogCommissionBottomFinalTextRep.innerText = "Please pay " + totalAmountCAD + " CAD (" + formatNumberWithCommas(equivalentIRR) + " IRR) to the account below and upload the receipt.";
+    //     NewOrderDialogCommissionBottomFinalTextRep_top.innerText = "Payable Amount: "+totalAmountCAD+".00 CAD (" + formatNumberWithCommas(equivalentIRR) + " IRR)";
+    //     // NewOrderDialogCommissionBottomFinalTextRep.innerText = "PiEx Commission: "+ (COMMISSION_CAD > 100)?COMMISSION_CAD:(COMMISSION_CAD+"%") + " - " +commission +" CAD";
+    //     NewOrderDialogCommissionBottomFinalTextRep.innerText = "PiEx Commission: " + ((COMMISSION_CAD > 100) ? COMMISSION_CAD + ".00" : (COMMISSION_CAD + "%")) + " - " + commission+".00" + " CAD";
+    //
+    //     //Set public commission
+    //     LastCommission = finalAmount;
+    //     LastValueForPay = equivalentIRR;
+    //
+    //     if(currencyType==="IRR") {
+    //         propose_title.innerText = "At what price do you want to sell/buy? (By CAD)";
+    //         currency_propose.value = totalAmountCAD;
+    //     }else{
+    //         propose_title.innerText = "At what price do you want to sell/buy? (By IRR)";
+    //         currency_propose.value = equivalentIRR;
+    //     }
+    //
+    //
+    //     MostPayCAD=totalAmountCAD;
+    //     MostPayIRR=equivalentIRR;
+    //
+    //     // if(order_opration_type == "Sell")
+    //     // {
+    //     //     BankAccountAddress.innerText = CABank;
+    //     // }
+    //     // else
+    //     // {
+    //     //     BankAccountAddress.innerText = IRBank;
+    //     // }
+    //
+    //     BankAccountAddress.innerText = CABank;
+    // }
+    // else if (currencyType === "Buy")
+    // {
+    //     // Calculate total in IRR and its CAD equivalent
+    //     //var totalAmountIRR = finalAmount + amount;
+    //     var totalAmountIRR = amount;
+    //     // CORRECTED: Divide by the exchange rate to get CAD
+    //     var equivalentCAD = Math.round(totalAmountIRR * CAD_VALUE);
+    //     // console.log(equivalentCAD);
+    //
+    //     NewOrderDialogCommissionBottomFinalText.innerText = "You must pay " + formatNumberWithCommas(finalAmount) + " IRR in commission. \nFinal total to pay: " + formatNumberWithCommas(totalAmountIRR) + " IRR (Equivalent: " + equivalentCAD + " CAD)";
+    //     // NewOrderDialogCommissionBottomFinalTextRep.innerText = "Please pay " + formatNumberWithCommas(totalAmountIRR) + " IRR (" + equivalentCAD + " CAD) to the account below and upload the receipt.";
+    //     NewOrderDialogCommissionBottomFinalTextRep_top.innerText = "Payable Amount: "+ formatNumberWithCommas(totalAmountIRR) +" IRR (" + equivalentCAD + ".00 CAD)";
+    //     // NewOrderDialogCommissionBottomFinalTextRep.innerText = "PiEx Commission: "+ (COMMISSION_IRR > 100)?COMMISSION_IRR:(COMMISSION_IRR+"%") +" - "+ formatNumberWithCommas(commission) + "IRR";
+    //     NewOrderDialogCommissionBottomFinalTextRep.innerText = "PiEx Commission: " + ((COMMISSION_IRR > 100) ? COMMISSION_IRR : (COMMISSION_IRR + "%")) + " - " + commission + " IRR";
+    //
+    //     //Set public commission
+    //     LastCommission = finalAmount;
+    //     LastValueForPay = equivalentCAD;
+    //
+    //     if(currencyType==="IRR") {
+    //         propose_title.innerText = "At what price do you want to sell/buy? (By CAD)";
+    //         currency_propose.value = equivalentCAD;
+    //     }else{
+    //         propose_title.innerText = "At what price do you want to sell/buy? (By IRR)";
+    //         currency_propose.value = totalAmountIRR;
+    //     }
+    //
+    //     MostPayCAD=equivalentCAD;
+    //     MostPayIRR=totalAmountIRR;
+    //
+    //     // if(order_opration_type == "Sell")
+    //     // {
+    //     //
+    //     // }
+    //     // else
+    //     // {
+    //     //
+    //     // }
+    //     BankAccountAddress.innerText = IRBank;
+    // }
 }
 
 function CalculateCommission2(e)
@@ -363,13 +436,13 @@ function CalculateCommission2(e)
     if(currency_type == "CAD")
     {
         MostPayIRR = currency_propose_input.value;
-        console.log("Please pay "+MostPayCAD+" CAD ("+formatNumberWithCommas(currency_propose_input.value)+" IRR) to the account below and upload the receipt.");
+        // console.log("Please pay "+MostPayCAD+" CAD ("+formatNumberWithCommas(currency_propose_input.value)+" IRR) to the account below and upload the receipt.");
         NewOrderDialogCommissionBottomFinalTextRep.innerText = "Please pay "+MostPayCAD+" CAD ("+formatNumberWithCommas(currency_propose_input.value)+" IRR) to the account below and upload the receipt.";
     }
     else if(currency_type == "IRR")
     {
         MostPayCAD = currency_propose_input.value;
-        console.log("Please pay "+currency_propose_input.value+" CAD ("+formatNumberWithCommas(MostPayIRR)+" IRR) to the account below and upload the receipt.");
+        // console.log("Please pay "+currency_propose_input.value+" CAD ("+formatNumberWithCommas(MostPayIRR)+" IRR) to the account below and upload the receipt.");
         NewOrderDialogCommissionBottomFinalTextRep.innerText = "Please pay "+currency_propose_input.value+" CAD ("+formatNumberWithCommas(MostPayIRR)+" IRR) to the account below and upload the receipt.";
     }
     NewOrderDialogCommissionBottomFinalText.style.display="none";
@@ -506,93 +579,95 @@ function GetAddNewBankAccount(e)
     aj_dialog_new_edit_bank_account.style.display="block";
 }
 
-
+var BankAccountFilled = false;
 async function GetAddNewBankAccountHandle(e)
 {
+    if(NextButtonInCreateBankAccountClickPay)
+    {
+        window.document.getElementById("aj_dialog_new_order").style.display = "none";
+        window.document.getElementById("aj_dialog_new_edit_bank_account").style.display = "none";
+        window.document.getElementById("accept_commission_dialog").style.display = "block";
 
-    try {
-        // Collect data from form
-        const formData = new FormData();
+        NextButtonInCreateBankAccountClickPay=false;
+        BankAccountFilled=true;
+    }
+    else
+    {
+        try {
+            // Collect data from form
+            const formData = new FormData();
 
-        if(InUpdateMode)
-        {
-            formData.append('id', UpdateItemId);
-        }
-
-        formData.append('account_title', document.getElementById('account_title').value.trim());
-        formData.append('account_e_transfer', document.getElementById('account_number').value.trim());
-        formData.append('account_shaba', document.getElementById('account_clear_code').value.trim());
-
-        if(document.getElementById('account_currency_type').value == "CAD") {
-            formData.append('account_location', "CA");
-        }
-        else if(document.getElementById('account_currency_type').value == "IRR") {
-            formData.append('account_location', "IR");
-        }
-
-        formData.append('aacount_user_name', document.getElementById('account_user_name').value.trim());
-        formData.append('account_status', document.getElementById('account_status').value);
-        formData.append('account_currency_type', document.getElementById('account_currency_type').value);
-        // formData.append('account_balace', document.getElementById('account_balance').value);
-
-        // Validate form
-        if (!validateForm(formData)) {
-            return;
-        }
-
-        // Show loading state
-        // const originalText = saveButton.textContent;
-        // saveButton = window.document.getElementById("exchange_bank_account_save_button");
-        // saveButton.textContent = 'Saving...';
-        // saveButton.disabled = true;
-
-        // Send to API
-        const response = await sendBankAccountDataToAPI(formData);
-
-        // Restore button state
-        // saveButton.textContent = originalText;
-        // saveButton.disabled = false;
-
-        if (response.status === '200')
-        {
-            if(NextButtonInCreateBankAccountClickPay)
+            if(InUpdateMode)
             {
-                // console.log("1111");
-                console.log(response);
-                // console.log("22222");
-                // console.log(result.data);
-                // console.log("33333");
-                // console.log(result.data.id);
-                // console.log("44444");
-                NewBankAccountId = JSON.parse(response.data).id;
-                // console.log(NewBankAccountId);
+                formData.append('id', UpdateItemId);
+            }
 
-                window.document.getElementById("aj_dialog_new_order").style.display = "none";
-                window.document.getElementById("aj_dialog_new_edit_bank_account").style.display = "none";
-                window.document.getElementById("accept_commission_dialog").style.display = "block";
+            formData.append('account_title', document.getElementById('account_title').value.trim());
+            formData.append('account_e_transfer', document.getElementById('account_number').value.trim());
+            formData.append('account_shaba', document.getElementById('account_clear_code').value.trim());
+            formData.append('account_b', document.getElementById('currency_value').value.trim());
+
+            if(document.getElementById('account_currency_type').value == "CAD") {
+                formData.append('account_location', "CA");
+            }
+            else if(document.getElementById('account_currency_type').value == "IRR") {
+                formData.append('account_location', "IR");
+            }
+
+            formData.append('aacount_user_name', document.getElementById('account_user_name').value.trim());
+            formData.append('account_status', document.getElementById('account_status').value);
+            formData.append('account_currency_type', document.getElementById('account_currency_type').value);
+            // formData.append('account_balace', document.getElementById('account_balance').value);
+
+            // Validate form
+            if (!validateForm(formData)) {
+                return;
+            }
+
+            // Show loading state
+            // const originalText = saveButton.textContent;
+            // saveButton = window.document.getElementById("exchange_bank_account_save_button");
+            // saveButton.textContent = 'Saving...';
+            // saveButton.disabled = true;
+
+            // Send to API
+            const response = await sendBankAccountDataToAPI(formData);
+
+            // Restore button state
+            // saveButton.textContent = originalText;
+            // saveButton.disabled = false;
+
+            if (response.status === '200')
+            {
+                if(BankAccountFilled)
+                {
+                    NewBankAccountId = JSON.parse(response.data).id;
+                    console.log(NewBankAccountId);
+
+                    return;
+                }
+                else
+                {
+                    // Redirect with success message
+                    const currentUrl = window.location.href.split('?')[0]; // Remove existing query params
+                    const newUrl = `${currentUrl}?message=Operation is Successful.`;
+                    window.location.href = newUrl;
+                }
             }
             else
             {
-                // Redirect with success message
-                const currentUrl = window.location.href.split('?')[0]; // Remove existing query params
-                const newUrl = `${currentUrl}?message=Operation is Successful.`;
-                window.location.href = newUrl;
+                throw new Error(response.status_message || 'Failed to save account information,Check KYC');
             }
-        }
-        else
-        {
-            throw new Error(response.status_message || 'Failed to save account information,Check KYC');
-        }
 
-    } catch (error) {
-        console.error('Error:', error);
-        alert('Error: ' + (error.message || 'An error occurred while saving data'));
+        } catch (error) {
+            console.error('Error:', error);
+            alert('Error: ' + (error.message || 'An error occurred while saving data'));
 
-        // Restore button state on error
-        saveButton.textContent = 'Save Bank Account';
-        saveButton.disabled = false;
+            // Restore button state on error
+            saveButton.textContent = 'Save Bank Account';
+            saveButton.disabled = false;
+        }
     }
-
 }
 
 
@@ -608,10 +683,10 @@ async function GetBankAccountDitalesDialog(e,id)
         // Check if response has data property or is the data itself
         const accountData = response.data || response;
 
-        console.log("ok");
+        // console.log("ok");
         // Fill the form with the data
         fillEditForm(JSON.parse(response.data));
-        console.log("yes");
+        // console.log("yes");
 
         var aj_dialog_new_edit_bank_account = window.document.getElementById("aj_dialog_new_edit_bank_account");
         aj_dialog_new_edit_bank_account.style.display = "block";

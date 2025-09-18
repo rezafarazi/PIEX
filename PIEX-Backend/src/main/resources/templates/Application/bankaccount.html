@@ -31,12 +31,12 @@
                                     <td th:text="${Account.getAccount_user_name()}"/>
                                     <td th:text="${Account.getAccount_currency_type()}"/>
                                     <td th:text="${Account.getAccount_balance()}"/>
-                                    <td th:if='${!Account.getAccount_status().equals("InactiveFromAdmin")}'>
-                                        <div th:if='${Account.getAccount_status().equals("Active")}' class="badge badge-outline-success">Active</div>
-                                        <div th:unless='${Account.getAccount_status().equals("Active")}' class="badge badge-outline-danger">Inactive</div>
-                                    </td>
-                                    <td th:unless='${!Account.getAccount_status().equals("InactiveFromAdmin")}'>
-                                        <div class="badge badge-outline-danger">InactiveFromAdmin</div>
+                                    <td th:switch="${Account?.getAccount_status}">
+                                        <div th:case="'Active'" class="badge badge-outline-success">Active</div>
+                                        <div th:case="'Inactive'" class="badge badge-outline-warning">Inactive</div>
+                                        <div th:case="'InactiveFromAdmin'" class="badge badge-outline-danger">InactiveFromAdmin</div>
+                                        <div th:case="'WaitForAdminCheck'" class="badge badge-outline-info">WaitForAdminCheck</div>
+                                        <div th:case="*" class="badge badge-outline-secondary">Unknown</div>
                                     </td>
                                     <td>
                                         <div class="dropdown">

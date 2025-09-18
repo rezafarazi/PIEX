@@ -65,12 +65,18 @@ public class exchange_orders_tbl
     file_tbl seller_receipt_id;
 
     @Nullable
+    String seller_receipt_number;
+
+    @Nullable
     boolean seller_receipt_status;
 
     @ManyToOne
     @Nullable
     @JoinColumn(name = "user_receipt_id")
     file_tbl user_receipt_id;
+
+    @Nullable
+    String user_receipt_number;
 
     @Nullable
     boolean user_receipt_status;
@@ -120,6 +126,7 @@ public class exchange_orders_tbl
         this.mostpay_cad = mostpay_cad;
         this.mostpay_irr = mostpay_irr;
     }
+
 
     public exchange_orders_tbl(String opration, String currency_type, float total_value, String payment_status, String submit_datetime, String edit_datetime, users_tbl user_id, exchange_account_tbl account_id,String value_when_sell,boolean transaction_status,exchange_account_tbl seller_account_id) {
         this.opration = opration;

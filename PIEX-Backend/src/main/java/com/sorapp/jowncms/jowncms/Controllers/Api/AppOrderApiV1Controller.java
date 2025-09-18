@@ -20,7 +20,7 @@ public class AppOrderApiV1Controller
     @Autowired
     ExchangeOrders_Service ExchangeOrdersService;
 
-    @PostMapping("/GetAddNewOrder")
+    @PostMapping("/GetAddNewOrderByImage")
     public ResponseEntity<?> GetAddNewOrder(HttpServletRequest request, HttpServletResponse response,@RequestParam String opration,
                                             @RequestParam String currency_value, @RequestParam String currency_type,
                                             @RequestParam String currency_account_name, MultipartFile receiptimage,
@@ -28,7 +28,36 @@ public class AppOrderApiV1Controller
     {
 
         //Get add new user
-        boolean result = ExchangeOrdersService.AddNewOrder(request,opration,currency_value,currency_type,currency_account_name,receiptimage,mostpay_cad,mostpay_irr);
+        boolean result = ExchangeOrdersService.AddNewOrder(request,opration,currency_value,currency_type,currency_account_name,receiptimage,"",mostpay_cad,mostpay_irr);
+
+        if(result)
+        {
+            Map<String,String> Result=new HashMap<>();
+            Result.put("status","200");
+            Result.put("status_message","OK");
+            return ResponseEntity.status(HttpStatus.OK).body(Result);
+        }
+        else
+        {
+            Map<String,String> Result=new HashMap<>();
+            Result.put("status","500");
+            Result.put("status_message","Unable to add a new account.");
+            return ResponseEntity.status(HttpStatus.OK).body(Result);
+        }
+
+    }
+
+
+
+    @PostMapping("/GetAddNewOrder")
+    public ResponseEntity<?> GetAddNewOrder(HttpServletRequest request, HttpServletResponse response,@RequestParam String opration,
+                                            @RequestParam String currency_value, @RequestParam String currency_type,
+                                            @RequestParam String currency_account_name, String receiptnumber,
+                                            @RequestParam String mostpay_cad, @RequestParam String mostpay_irr)
+    {
+
+        //Get add new user
+        boolean result = ExchangeOrdersService.AddNewOrder(request,opration,currency_value,currency_type,currency_account_name,null,receiptnumber,mostpay_cad,mostpay_irr);
 
         if(result)
         {
