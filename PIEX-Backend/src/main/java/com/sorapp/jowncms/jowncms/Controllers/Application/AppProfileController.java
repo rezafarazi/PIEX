@@ -30,6 +30,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.servlet.ModelAndView;
 
+import javax.annotation.Nullable;
 import javax.servlet.ServletOutputStream;
 import javax.servlet.http.Cookie;
 import javax.servlet.http.HttpServletRequest;
@@ -158,7 +159,7 @@ public class AppProfileController
 
 
     @PostMapping("/Profile")
-    public String ProfileChange(HttpServletRequest request,HttpServletResponse response,MultipartFile profileImage,@RequestParam String name,@RequestParam String family,@RequestParam String phone,@RequestParam String newPassword,@RequestParam String rnewPassword) throws Exception
+    public String ProfileChange(HttpServletRequest request, HttpServletResponse response, @Nullable MultipartFile profileImage, @RequestParam String name, @RequestParam String family, @RequestParam String phone, @RequestParam String newPassword, @RequestParam String rnewPassword) throws Exception
     {
         //Check password and confirm password
         if(!newPassword.equals(rnewPassword))
@@ -166,7 +167,7 @@ public class AppProfileController
             return "redirect:/User/Panel/Profile?message=Your new password and confirmation password do not match.";
         }
 
-        if(profileImage!=null)
+        if(!profileImage.isEmpty())
         {
             file_tbl profile_image=FileUploadRepo.UploadFile_Repo(profileImage);
 

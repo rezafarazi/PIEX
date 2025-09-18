@@ -127,14 +127,20 @@
           </div>
 
           <div class="row" style="display: flex;justify-content: center;align-items: center;">
-            <a th:href="@{/Admin/Panel/BankAccount/Active/}+${bankditales.getId()}" class="col-md-3 btn-success" style="border-radius: 10px;display: flex;justify-content: center;align-items: center;margin: 10px;padding: 14px;">
-              Active
+<!--            <a th:href="@{/Admin/Panel/BankAccount/Active/}+${bankditales.getId()}" class="col-md-3 btn-success" style="border-radius: 10px;display: flex;justify-content: center;align-items: center;margin: 10px;padding: 14px;">-->
+<!--              Active-->
+<!--            </a>-->
+<!--            <a th:href="@{/Admin/Panel/BankAccount/InActive/}+${bankditales.getId()}" class="col-md-3 btn-danger" style="border-radius: 10px;display: flex;justify-content: center;align-items: center;margin: 10px;padding: 14px;">-->
+<!--              Inactive-->
+<!--            </a>-->
+<!--            <a th:href="@{/Admin/Panel/BankAccount/InActiveFromAdmin/}+${bankditales.getId()}" class="col-md-3 btn-danger" style="border-radius: 10px;display: flex;justify-content: center;align-items: center;margin: 10px;padding: 14px;">-->
+<!--              Inactive From Admin-->
+<!--            </a>-->
+            <a th:href="@{/Admin/Panel/BankAccount/Check/}+${bankditales.getId()}" class="col-md-3 btn-success" style="border-radius: 10px;display: flex;justify-content: center;align-items: center;margin: 10px;padding: 14px;">
+              Check
             </a>
-            <a th:href="@{/Admin/Panel/BankAccount/InActive/}+${bankditales.getId()}" class="col-md-3 btn-danger" style="border-radius: 10px;display: flex;justify-content: center;align-items: center;margin: 10px;padding: 14px;">
-              Inactive
-            </a>
-            <a th:href="@{/Admin/Panel/BankAccount/InActiveFromAdmin/}+${bankditales.getId()}" class="col-md-3 btn-danger" style="border-radius: 10px;display: flex;justify-content: center;align-items: center;margin: 10px;padding: 14px;">
-              Inactive From Admin
+            <a th:href="@{/Admin/Panel/BankAccount/Reject/}+${bankditales.getId()}" class="col-md-3 btn-danger" style="border-radius: 10px;display: flex;justify-content: center;align-items: center;margin: 10px;padding: 14px;">
+              Reject
             </a>
           </div>
 

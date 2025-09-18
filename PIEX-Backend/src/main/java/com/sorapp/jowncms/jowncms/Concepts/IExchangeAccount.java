@@ -20,6 +20,8 @@ public interface IExchangeAccount
 
     public List<exchange_account_tbl> GetSearchAccountFromAdmin(String Search);
 
+    public List<exchange_account_tbl> GetWaitForCheckAccountFromAdmin();
+
     public exchange_account_tbl GetUpdateExchangeAccount(exchange_account_tbl NExchangeAccount);
 
     public Float GetTopBalance(int user_id);
@@ -40,5 +42,7 @@ public interface IExchangeAccount
     public float GetTotalBalanceByUserAndCurrencyForDate(long userId, String currencyType, String Month);
 
     public float GetUserSumBankBalanceByCurrency(int user_id,String Currency);
+
+    public boolean CheckVerifedBankBalance(int user_id,String Currency);
 
 }

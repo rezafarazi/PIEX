@@ -29,8 +29,10 @@ public class AdminBankAccountController
     {
         ModelAndView result=new ModelAndView();
 
-        result.setViewName("Admin/bankaccount");
+        result.setViewName("Admin/bankaccountresult");
         result.addObject("user_data", AdminAuthCheckMiddleware.user_data);
+
+        result.addObject("UserBankAccounts",ExchangeAccountService.GetWaitForCheckAccountsFromAdmin());
 
         return result;
     }
@@ -101,5 +103,21 @@ public class AdminBankAccountController
         ExchangeAccountService.GetChangeStatus(Long.parseLong(id),"Active");
         return "redirect:/Admin/Panel/BankAccount/"+id+"?message=Operation completed successfully.";
     }
+
+
+    @GetMapping("/BankAccount/Check/{id}")
+    public String CheckAccount(@PathVariable String id)
+    {
+        ExchangeAccountService.GetChangeStatus(Long.parseLong(id),"Check");
+        return "redirect:/Admin/Panel/BankAccount/"+id+"?message=Operation completed successfully.";
+    }
+
+    @GetMapping("/BankAccount/Reject/{id}")
+    public String RejectAccount(@PathVariable String id)
+    {
+        ExchangeAccountService.GetChangeStatus(Long.parseLong(id),"Reject");
+        return "redirect:/Admin/Panel/BankAccount/"+id+"?message=Operation completed successfully.";
+    }
+
 
 }

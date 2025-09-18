@@ -300,6 +300,11 @@ public class ExchangeAccount_Service
     }
 
 
+    public List<exchange_account_tbl> GetWaitForCheckAccountsFromAdmin()
+    {
+        return ExchangeAccount.GetWaitForCheckAccountFromAdmin();
+    }
+
 
     public String GetTopBalance(HttpServletRequest request)
     {

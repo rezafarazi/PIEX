@@ -3,6 +3,7 @@ package com.sorapp.jowncms.jowncms.Controllers.Application;
 import com.sorapp.jowncms.jowncms.APISettings.CurreneciesModel;
 import com.sorapp.jowncms.jowncms.Middleware.UserAuthCheckMiddleware;
 import com.sorapp.jowncms.jowncms.Models.users_tbl;
+import com.sorapp.jowncms.jowncms.Repository.ExchangeAccount_Repo;
 import com.sorapp.jowncms.jowncms.Repository.ExchangeOrders_Repo;
 import com.sorapp.jowncms.jowncms.Service.ExchangeAccount.ExchangeAccount_Service;
 import com.sorapp.jowncms.jowncms.Service.ExchangeCurrencyHistory.ExchangeCurrencyHistory_Service;
@@ -45,6 +46,9 @@ public class AppDashboardController
 
     @Autowired
     ExchangeAccount_Service AccountService;
+
+    @Autowired
+    ExchangeAccount_Repo ExchangeAccountRepo;
 
 
     @GetMapping("/Dashboard")
@@ -105,14 +109,16 @@ public class AppDashboardController
         // Card 1: Credit Balance
         float CADBalance=AccountService.GetUserSumCadBalance(request);
         result.addObject("cad_balance", String.format("%.2f", CADBalance));
-        result.addObject("cad_balance_in_check", String.format("%.2f", ExchangeTransactionService.GetAllInCheckTransactions(UserAuthCheckMiddleware.getAuthenticatedUser(request),"CAD")));
+        //result.addObject("cad_balance_in_check", String.format("%.2f", ExchangeTransactionService.GetAllInCheckTransactions(UserAuthCheckMiddleware.getAuthenticatedUser(request),"CAD")));
+        result.addObject("cad_verifed_check", ExchangeAccountRepo.CheckVerifedBankBalance(UserAuthCheckMiddleware.getAuthenticatedUser(request).getId(),"CAD"));
         result.addObject("cad_balance_avalable", String.format("%.2f", CADBalance));
 
 
         // Card 2: Credit Balance
         float IRRBalance=AccountService.GetUserSumIrrBalance(request);
         result.addObject("irr_balance", Spliter_Service.formatNumberWithCommas(IRRBalance));
-        result.addObject("irr_balance_in_check", Spliter_Service.formatNumberWithCommas( ExchangeTransactionService.GetAllInCheckTransactions(UserAuthCheckMiddleware.getAuthenticatedUser(request),"IRR")));
+//        result.addObject("irr_balance_in_check", Spliter_Service.formatNumberWithCommas( ExchangeTransactionService.GetAllInCheckTransactions(UserAuthCheckMiddleware.getAuthenticatedUser(request),"IRR")));
+        result.addObject("irr_verifed_check", ExchangeAccountRepo.CheckVerifedBankBalance(UserAuthCheckMiddleware.getAuthenticatedUser(request).getId(),"IRR"));
         result.addObject("irr_balance_avalable", Spliter_Service.formatNumberWithCommas( IRRBalance));
 
 

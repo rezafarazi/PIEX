@@ -8,6 +8,7 @@ import org.hibernate.SessionFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Component
@@ -69,6 +70,15 @@ public class ExchangeAccount_Repo implements IExchangeAccount
         try(Session session=sessionFactory.openSession())
         {
             return session.createQuery("FROM exchange_account_tbl Account WHERE Account.account_title LIKE :Search OR Account.shaba LIKE :Search OR Account.e_transfer LIKE :Search OR Account.account_user_name LIKE :Search").setParameter("Search","%"+Search+"%").list();
+        }
+    }
+
+    @Override
+    public List<exchange_account_tbl> GetWaitForCheckAccountFromAdmin()
+    {
+        try(Session session=sessionFactory.openSession())
+        {
+            return session.createQuery("FROM exchange_account_tbl Account WHERE Account.account_status LIKE 'WaitForAdminCheck'").list();
         }
     }
 
@@ -247,6 +257,21 @@ public class ExchangeAccount_Repo implements IExchangeAccount
 
         }
         return 0.0f;
+    }
+
+    @Override
+    public boolean CheckVerifedBankBalance(int user_id, String Currency)
+    {
+        try(Session session=sessionFactory.openSession())
+        {
+            List<exchange_account_tbl> all_unverifed_accounts=
+                    session.createQuery("FROM exchange_account_tbl Exchange WHERE Exchange.user_id.id = :user_id AND Exchange.account_currency_type LIKE :currency AND NOT Exchange.account_status LIKE 'Check' AND NOT Exchange.account_status LIKE 'Active' AND Exchange.account_balance != 0")
+                            .setParameter("currency",Currency)
+                            .setParameter("user_id",user_id)
+                            .list();
+
+            return (all_unverifed_accounts.size()>0)?true:false;
+        }
     }
 
 

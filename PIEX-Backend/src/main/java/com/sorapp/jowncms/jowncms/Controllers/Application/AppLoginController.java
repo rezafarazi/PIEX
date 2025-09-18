@@ -69,6 +69,7 @@ public class AppLoginController
         ModelAndView response=new ModelAndView();
         if(CheckLogin(request))
         {
+            System.out.println("Login Error : @@@@");
             response.setViewName("redirect:/User/Panel/Dashboard");
             return response;
         }
@@ -204,6 +205,7 @@ public class AppLoginController
                         }
                         else
                         {
+                            System.out.println("Login Error : ###########");
                             response.setViewName("redirect:/Login");
                             return response;
                         }
@@ -219,12 +221,14 @@ public class AppLoginController
             }
             else
             {
+                System.out.println("Login Error : ****************");
                 response.setViewName("redirect:/Login");
                 return response;
             }
         }
         catch (Exception e)
         {
+            System.out.println("Login Error : "+e.getMessage());
             response.setViewName("redirect:/Login");
             return response;
         }
