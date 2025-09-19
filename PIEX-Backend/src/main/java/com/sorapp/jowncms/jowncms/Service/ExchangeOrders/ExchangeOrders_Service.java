@@ -72,7 +72,7 @@ public class ExchangeOrders_Service
             }
 
             //Get account
-            System.out.println(currency_account_name);
+//            System.out.println(currency_account_name);
             exchange_account_tbl account = ExchangeAccountRepo.GetExchangeAccountById(Long.parseLong(currency_account_name));
 
             //Get value when sell
