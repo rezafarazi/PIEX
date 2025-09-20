@@ -59,7 +59,7 @@ public class ExchangeTransaction_Service implements IExchangeTransaction
     public List<exchange_transactions_tbl> GetTransactions4LatestFromUserSide(int user_id) {
         try(Session session=sessionFactory.openSession())
         {
-            return session.createQuery("FROM exchange_transactions_tbl EXCHANGE WHERE EXCHANGE.user_id.id=:id")
+            return session.createQuery("FROM exchange_transactions_tbl EXCHANGE WHERE EXCHANGE.user_id.id=:id ORDER BY EXCHANGE.id desc ")
                     .setMaxResults(4)
                     .setParameter("id",user_id)
                     .list();

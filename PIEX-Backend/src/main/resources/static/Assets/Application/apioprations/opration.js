@@ -15,6 +15,7 @@ var LastValueForPay = 0.0;
 
 var NextButtonInCreateBankAccountClickPay=false;
 var NewBankAccountId="";
+var NewBankAccountLocation="CAD";
 
 
 function close_dialog(e)
@@ -162,7 +163,7 @@ async function GetOnClickOnSubmitNewOrder(e)
 
         const formData = new FormData();
         formData.append('opration', document.getElementById('order_opration_type').value.trim());
-        formData.append('currency_value', document.getElementById('currency_value').value.trim());
+        formData.append('currency_value', document.getElementById('currency_value').value.replace(",","").trim());
         formData.append('currency_type', document.getElementById('currency_type').value.trim());
 
         if(BankAccountFilled)
@@ -242,8 +243,10 @@ function CalculateCommission(e)
     var currency_propose = window.document.getElementById("currency_propose_input");
     var propose_title = window.document.getElementById("currency_propose_title");
 
-    const amount = parseFloat(amountInput.value);
-    const currencyType = currencyTypeSelect.value;
+    amountInput.value = amountInput.value+".00";
+
+    const amount = parseFloat(amountInput.value.replace(",",""));
+    const currencyType = currencyTypeSelect.value.replace(",","");
 
     // Validate input
     if (isNaN(amount) || amount <= 0) {
@@ -299,7 +302,7 @@ function CalculateCommission(e)
     var NewOrderDialogCommissionBottomFinalTextRep=window.document.getElementById("NewOrderDialogCommissionBottomFinalTextRep");
     var NewOrderDialogCommissionBottomFinalTextRep_top = window.document.getElementById("NewOrderDialogCommissionBottomFinalTextRep_top");
 
-    var order_opration_type= window.document.getElementById("order_opration_type").value;
+    var order_opration_type= window.document.getElementById("order_opration_type").value.replace(",","");
 
     // Calculate total in CAD and its IRR equivalent
     //var totalAmountCAD = finalAmount + amount;
@@ -314,10 +317,10 @@ function CalculateCommission(e)
 
     if(currencyType==="IRR") {
         propose_title.innerText = "At what price do you want to sell/buy? (By CAD)";
-        currency_propose.value = totalAmountCAD;
+        currency_propose.value = formatNumberWithCommas(totalAmountCAD);
     }else{
         propose_title.innerText = "At what price do you want to sell/buy? (By IRR)";
-        currency_propose.value = equivalentIRR;
+        currency_propose.value = formatNumberWithCommas(equivalentIRR);
     }
 
     MostPayCAD=totalAmountCAD;
@@ -329,6 +332,12 @@ function CalculateCommission(e)
         NewOrderDialogCommissionBottomFinalTextRep_top.innerText = "Payable Amount: "+totalAmountCAD+".00 CAD";
         NewOrderDialogCommissionBottomFinalTextRep.innerText = "PiEx Commission: " + ((COMMISSION_CAD > 100) ? COMMISSION_CAD + ".00" : (COMMISSION_CAD + "%")) + " - " + commission+".00" + " CAD";
 
+        NewBankAccountLocation = "CAD";
+        window.document.getElementById("account_clear_code").value="-";
+        window.document.getElementById("account_clear_code").disabled=true;
+        window.document.getElementById("account_number").value="";
+        window.document.getElementById("account_number").disabled=false;
+
         BankAccountAddress.innerText = CABank;
         window.document.getElementById("NewOrderDialogCommissionBottomFinalPAY").innerText="You Must Pay : "+(amount + commission)+".00 CAD";
     }
@@ -337,6 +346,12 @@ function CalculateCommission(e)
         NewOrderDialogCommissionBottomFinalText.innerText = "You must pay " + finalAmount + " CAD in commission. \nFinal total to pay: " + totalAmountCAD + " CAD";
         NewOrderDialogCommissionBottomFinalTextRep_top.innerText = "Payable Amount: "+totalAmountCAD+".00 CAD";
         NewOrderDialogCommissionBottomFinalTextRep.innerText = "PiEx Commission: " + ((COMMISSION_CAD > 100) ? COMMISSION_CAD + ".00" : (COMMISSION_CAD + "%")) + " - " + commission+".00" + " CAD";
+
+        NewBankAccountLocation = "IRR";
+        window.document.getElementById("account_clear_code").value="";
+        window.document.getElementById("account_clear_code").disabled=false;
+        window.document.getElementById("account_number").value="-";
+        window.document.getElementById("account_number").disabled=true;
 
         BankAccountAddress.innerText = IRBank;
         window.document.getElementById("NewOrderDialogCommissionBottomFinalPAY").innerText="You Must Pay : "+formatNumberWithCommas(equivalentIRR + commission)+" IRR";
@@ -602,21 +617,32 @@ async function GetAddNewBankAccountHandle(e)
                 formData.append('id', UpdateItemId);
             }
 
-            formData.append('account_title', document.getElementById('account_title').value.trim());
-            formData.append('account_e_transfer', document.getElementById('account_number').value.trim());
-            formData.append('account_shaba', document.getElementById('account_clear_code').value.trim());
-            formData.append('account_b', document.getElementById('currency_value').value.trim());
+            formData.append('account_title', document.getElementById('account_title').value.replace(",","").trim());
+            formData.append('account_e_transfer', document.getElementById('account_number').value.replace(",","").trim());
+            formData.append('account_shaba', document.getElementById('account_clear_code').value.replace(",","").trim());
+            formData.append('account_b', document.getElementById('currency_value').value.replace(",","").trim());
 
-            if(document.getElementById('account_currency_type').value == "CAD") {
-                formData.append('account_location', "CA");
+            if(NewBankAccountLocation != "")
+            {
+                if (NewBankAccountLocation == "CAD")
+                    formData.append('account_location', "CA");
+                else if (NewBankAccountLocation == "IRR")
+                    formData.append('account_location', "IR");
+
+                formData.append('account_currency_type', NewBankAccountLocation);
             }
-            else if(document.getElementById('account_currency_type').value == "IRR") {
-                formData.append('account_location', "IR");
+            else
+            {
+                if (document.getElementById('account_currency_type').value == "CAD") {
+                    formData.append('account_location', "CA");
+                } else if (document.getElementById('account_currency_type').value == "IRR") {
+                    formData.append('account_location', "IR");
+                }
             }
 
             formData.append('aacount_user_name', document.getElementById('account_user_name').value.trim());
             formData.append('account_status', document.getElementById('account_status').value);
-            formData.append('account_currency_type', document.getElementById('account_currency_type').value);
+            // formData.append('account_currency_type', document.getElementById('account_currency_type').value);
             // formData.append('account_balace', document.getElementById('account_balance').value);
 
             // Validate form

@@ -77,8 +77,8 @@ public class ExchangeOrders_Repo implements IExchangeOrder
     {
         try(Session session=sessionFactory.openSession())
         {
-            return session.createQuery("FROM exchange_orders_tbl Order WHERE Order.user_id.id=:user_id ORDER BY Order.id desc ")
-                    .setMaxResults(4)
+            return session.createQuery("FROM exchange_orders_tbl Order WHERE Order.user_id.id=:user_id OR Order.seller_user_id.id=:user_id ORDER BY Order.id desc ")
+                    .setMaxResults(5)
                     .setParameter("user_id",user_id)
                     .list();
         }

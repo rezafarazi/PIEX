@@ -1079,3 +1079,19 @@ marquee
 {
     object-fit: cover;
 }
+
+/*.table > :not(:last-child) > :last-child > *, .jsgrid .jsgrid-table > :not(:last-child) > :last-child > *, .jsgrid .jsgrid-table > :not(:last-child) > :last-child > **/
+/*{*/
+/*    text-align: center;*/
+/*}*/
+
+/*.table th, .jsgrid .jsgrid-table th, .table td, .jsgrid .jsgrid-table td*/
+/*{*/
+/*    text-align: center;*/
+/*}*/
+
+
+.table th .badge, .jsgrid .jsgrid-table th .badge, .table td .badge, .jsgrid .jsgrid-table td .badge
+{
+    width: 100px;
+}

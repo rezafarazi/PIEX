@@ -11,7 +11,9 @@
                 <div class="card-body">
                     <h4 class="card-title">Exchange Orders</h4>
                     <div class="table-responsive">
-                        <table th:if="${Orders.size()>0}" class="table">
+
+<!--                        <table th:if="${Orders.size()>0}" class="table">-->
+                        <table class="table">
                             <thead>
                             <tr>
                                 <th> Order ID </th>
@@ -34,6 +36,8 @@
                                     <td th:text="${Order.getTotal_value()}"/>
                                     <td th:switch="true">
                                         <div th:case='${Order.getPayment_status().equals("Pending")}' class="badge badge-outline-warning">Pending</div>
+                                        <div th:case='${Order.getPayment_status().equals("Reject")}' class="badge badge-outline-reject">Reject</div>
+                                        <div th:case='${Order.getPayment_status().equals("Check")}' class="badge badge-outline-success">Check</div>
                                         <div th:case='${Order.getPayment_status().equals("Matched")}' class="badge badge-outline-success">Matched</div>
                                         <div th:case='${Order.getPayment_status().equals("Over")}' class="badge badge-outline-success">Done</div>
                                         <div th:case='${Order.getPayment_status().equals("Cancel")}' class="badge badge-outline-danger">Cancel</div>
@@ -60,16 +64,16 @@
                             </tbody>
                         </table>
 
-                        <div th:unless="${Orders.size()>0}">
-                            <div style="display: flex;justify-content:center;align-items: center;height: 300px;">
-                                <div style="width: 320px;">
-                                    <img style="display: block;width: 140px;margin: 10px auto;" th:src="@{/Assets/Application/images/task.png}"/>
-                                    <p style="margin: 0px auto;text-align: center;font-size: 15px;">Empty yet</p>
-                                    <p style="margin: 15px auto;text-align: center;font-size: 12px;">You don't have any Order view at this time. When we have important information to share with you, it will appear here.</p>
-                                    <a onclick="GetOpenNewOrderDialog(this)" class="nav-link btn btn-success create-new-button" aria-expanded="false">+ Create New Order</a>
-                                </div>
-                            </div>
-                        </div>
+<!--                        <div th:unless="${Orders.size()>0}">-->
+<!--                            <div style="display: flex;justify-content:center;align-items: center;height: 300px;">-->
+<!--                                <div style="width: 320px;">-->
+<!--                                    <img style="display: block;width: 140px;margin: 10px auto;" th:src="@{/Assets/Application/images/task.png}"/>-->
+<!--                                    <p style="margin: 0px auto;text-align: center;font-size: 15px;">Empty yet</p>-->
+<!--                                    <p style="margin: 15px auto;text-align: center;font-size: 12px;">You don't have any Order view at this time. When we have important information to share with you, it will appear here.</p>-->
+<!--                                    <a onclick="GetOpenNewOrderDialog(this)" class="nav-link btn btn-success create-new-button" aria-expanded="false">+ Create New Order</a>-->
+<!--                                </div>-->
+<!--                            </div>-->
+<!--                        </div>-->
 
                     </div>
                 </div>

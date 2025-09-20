@@ -122,13 +122,15 @@
                                         <tbody>
                                             <tr th:if="${Order.getSeller_user_id() != null}" th:each="Order:${Orders}">
                                                 <td>
-                                                    <img th:title="${Order.getSeller_user_id().getName()}+' '+${Order.getSeller_user_id().getFamily()}" th:src="@{/File/}+${Order.getSeller_user_id().getProfile_image_id().getFile_hash()}" alt="image" />
+                                                    <img th:title="${Order.getSeller_user_id().getName()}+' '+${Order.getSeller_user_id().getFamily()}" th:src="@{/Files/}+${Order.getSeller_user_id().getProfile_image_id().getFile_hash()}" alt="image" />
                                                 </td>
                                                 <td th:text="${Order.getId()}"/>
                                                 <td th:text="${Order.getCurrency_type()}"/>
                                                 <td th:text="${Order.getSubmit_datetime()}"/>
                                                 <td th:switch="true">
                                                     <div th:case='${Order.getPayment_status().equals("Pending")}' class="badge badge-outline-warning">Pending</div>
+                                                    <div th:case='${Order.getPayment_status().equals("Reject")}' class="badge badge-outline-reject">Reject</div>
+                                                    <div th:case='${Order.getPayment_status().equals("Check")}' class="badge badge-outline-success">Check</div>
                                                     <div th:case='${Order.getPayment_status().equals("Matched")}' class="badge badge-outline-success">Matched</div>
                                                     <div th:case='${Order.getPayment_status().equals("Over")}' class="badge badge-outline-success">Done</div>
                                                     <div th:case='${Order.getPayment_status().equals("Cancel")}' class="badge badge-outline-danger">Cancel</div>
