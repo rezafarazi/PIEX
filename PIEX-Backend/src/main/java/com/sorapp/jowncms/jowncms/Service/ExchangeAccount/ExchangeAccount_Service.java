@@ -47,6 +47,11 @@ public class ExchangeAccount_Service
     {
         try {
 
+            if(account_balace.equals(""))
+            {
+                account_balace="0";
+            }
+
             //Get user data
             users_tbl UserData = UserAuthApiCheckMiddleware.UserAuth(request);
 
@@ -75,7 +80,7 @@ public class ExchangeAccount_Service
         }
         catch (Exception e)
         {
-
+            System.out.println("New Bank Account Error : "+e.getMessage());
         }
 
         return null;

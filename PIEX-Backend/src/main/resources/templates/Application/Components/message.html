@@ -2,7 +2,7 @@
     <nav aria-label="breadcrumb" role="navigation">
         <div th:switch="true">
             <!-- Success case -->
-            <ol th:case="${message.contains('Success') || message.contains('successfully') || message.contains('accept') || message.contains('Accept')}" class="breadcrumb bg-success">
+            <ol th:case="${message.contains('Success') || message.contains('successfully') || message.contains('accept') || message.contains('Accept') || message.contains('Done')}" class="breadcrumb bg-success">
                 <li style="color: #FFF;" class="breadcrumb-item active" aria-current="page" th:text="${message}"/>
             </ol>
 

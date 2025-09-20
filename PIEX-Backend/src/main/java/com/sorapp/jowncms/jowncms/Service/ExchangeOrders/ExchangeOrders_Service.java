@@ -439,6 +439,96 @@ public class ExchangeOrders_Service
     }
 
 
+
+    public boolean GetTackOrderReceipt(HttpServletRequest request,long OrderId,long BankAccountId,String receipt_code) {
+        //Get Order
+        exchange_orders_tbl Order = ExchangeOrderRepo.GetOrder(OrderId);
+
+        //Get User
+        users_tbl UserData = UserAuthApiCheckMiddleware.UserAuth(request);
+
+        //Get KYC
+        kyc_tbl KYCData = KYC.GetKYCByUserId(UserData.getId());
+
+        //Get check user
+        if (!UserData.getStatus().equals("1") && !KYCData.getStatus().equals("1")) {
+            return false;
+        }
+
+        /******************************************************************/
+        float NewTotalValue = Order.getTotal_value();
+
+        if (Order.getOpration().equals("Sell")) {
+            Order.setUser_id(UserData);
+            Order.setUser_receipt_number(receipt_code);
+            Order.setPayment_status("Matched");
+            Order.setEdit_datetime(DateTime.GetCurrentDateTime());
+            Order.setAccount_id(ExchangeAccountRepo.GetExchangeAccountById(BankAccountId));
+
+            ExchangeOrderRepo.UpdateOrder(Order);
+        } else {
+            Order.setSeller_user_id(UserData);
+            Order.setSeller_receipt_number(receipt_code);
+            Order.setPayment_status("Matched");
+            Order.setEdit_datetime(DateTime.GetCurrentDateTime());
+            Order.setSeller_account_id(ExchangeAccountRepo.GetExchangeAccountById(BankAccountId));
+
+            ExchangeOrderRepo.UpdateOrder(Order);
+        }
+
+        /******************************************************************/
+
+        //Account
+        exchange_account_tbl Account = ExchangeAccountRepo.GetExchangeAccountById(BankAccountId);
+
+        if (Order.getOpration().equals("Sell")) {
+            Account.setAccount_balance(Float.parseFloat(Order.getMostpay_irr()));
+            Account.setAccount_location("IR");
+            Account.setAccount_currency_type("IRR");
+        }
+        else {
+            Account.setAccount_balance(Float.parseFloat(Order.getMostpay_cad()));
+            Account.setAccount_location("CA");
+            Account.setAccount_currency_type("CAD");
+        }
+
+        ExchangeAccountRepo.GetUpdateExchangeAccount(Account);
+
+
+
+        //Get Transaction
+        exchange_transactions_tbl MainTransaction=new exchange_transactions_tbl();
+        MainTransaction.setDatetime(DateTime.GetCurrentDateTime());
+        MainTransaction.setSubmit_datetime(DateTime.GetCurrentDateTime());
+        MainTransaction.setExchange_rate(0);
+        MainTransaction.setStatus("0");
+        MainTransaction.setUser_id(UserData);
+        MainTransaction.setOrder_id(Order);
+
+        if(Order.getOpration().equals("Sell"))
+        {
+            MainTransaction.setTotal_value(Float.parseFloat(Order.getMostpay_irr()));
+            MainTransaction.setCurrency("IRR");
+            MainTransaction.setPayment_method("Shaba");
+        }
+        else if(Order.getOpration().equals("Buy"))
+        {
+            MainTransaction.setTotal_value(Float.parseFloat(Order.getMostpay_cad()));
+            MainTransaction.setCurrency("CAD");
+            MainTransaction.setPayment_method("E-Transfer");
+        }
+
+        TransactionService.AddNewTransaction(MainTransaction);
+
+
+
+        return true;
+
+    }
+
+
+
+
     public List<exchange_orders_tbl> GetSearch(String order_id)
     {
         return ExchangeOrderRepo.GetSearch(order_id);

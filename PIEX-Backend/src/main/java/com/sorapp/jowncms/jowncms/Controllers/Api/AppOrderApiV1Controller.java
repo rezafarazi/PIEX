@@ -55,7 +55,6 @@ public class AppOrderApiV1Controller
                                             @RequestParam String currency_account_name, String receiptnumber,
                                             @RequestParam String mostpay_cad, @RequestParam String mostpay_irr)
     {
-
         //Get add new user
         boolean result = ExchangeOrdersService.AddNewOrder(request,opration,currency_value,currency_type,currency_account_name,null,receiptnumber,mostpay_cad,mostpay_irr);
 
@@ -84,6 +83,32 @@ public class AppOrderApiV1Controller
 
         //Get add new user
         boolean result = ExchangeOrdersService.GetTackOrder(request,Long.parseLong(order_id),Long.parseLong(account_id),take_value);
+
+        if(result)
+        {
+            Map<String,String> Result=new HashMap<>();
+            Result.put("status","200");
+            Result.put("status_message","OK");
+            return ResponseEntity.status(HttpStatus.OK).body(Result);
+        }
+        else
+        {
+            Map<String,String> Result=new HashMap<>();
+            Result.put("status","500");
+            Result.put("status_message","Unable to add a new account.");
+            return ResponseEntity.status(HttpStatus.OK).body(Result);
+        }
+    }
+
+
+
+    @PostMapping("/GetTakeOrderByReceipt")
+    public ResponseEntity<?> GetTakeOrderByReceipt(HttpServletRequest request, HttpServletResponse response,
+                                          @RequestParam String order_id,@RequestParam String account_id,@RequestParam String receipt_code)
+    {
+
+        //Get add new user
+        boolean result = ExchangeOrdersService.GetTackOrderReceipt(request,Long.parseLong(order_id),Long.parseLong(account_id),receipt_code);
 
         if(result)
         {
