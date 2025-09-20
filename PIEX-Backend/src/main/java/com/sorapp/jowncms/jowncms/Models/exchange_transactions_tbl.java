@@ -32,6 +32,9 @@ public class exchange_transactions_tbl
 
     String payment_method;
 
+    @Nullable
+    String discription;
+
     @ManyToOne
     @JoinColumn(name = "user_id")
     users_tbl user_id;

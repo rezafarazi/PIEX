@@ -143,8 +143,59 @@ public class ExchangeOrders_Service
             //Get Add new Order
             ExchangeOrderRepo.AddNewOrder(NOrder);
 
-            //Get backup
-//            ExchangeOrderRepo.AddNewOrder(BackupOrder);
+
+
+            //Get add Transactions
+            /*********************************Main Transaction****************************************/
+            exchange_transactions_tbl MainTransaction=new exchange_transactions_tbl();
+            MainTransaction.setDatetime(DateTime.GetCurrentDateTime());
+            MainTransaction.setSubmit_datetime(DateTime.GetCurrentDateTime());
+            MainTransaction.setTotal_value(NOrder.getTotal_value());
+            MainTransaction.setExchange_rate(0);
+            MainTransaction.setStatus("0");
+            MainTransaction.setUser_id(UserData);
+            MainTransaction.setOrder_id(NOrder);
+
+            if(opration.equals("Sell"))
+            {
+                MainTransaction.setCurrency("CAD");
+                MainTransaction.setPayment_method("E-Transfer");
+            }
+            else if(opration.equals("Buy"))
+            {
+                MainTransaction.setCurrency("IRR");
+                MainTransaction.setPayment_method("Shaba");
+            }
+
+            TransactionService.AddNewTransaction(MainTransaction);
+            /*********************************Main Transaction****************************************/
+
+            /*********************************Commisson Transaction****************************************/
+            exchange_transactions_tbl CommissionTransaction=new exchange_transactions_tbl();
+            CommissionTransaction.setDatetime(DateTime.GetCurrentDateTime());
+            CommissionTransaction.setSubmit_datetime(DateTime.GetCurrentDateTime());
+            CommissionTransaction.setTotal_value(commission_value);
+            CommissionTransaction.setExchange_rate(0);
+            CommissionTransaction.setStatus("0");
+            CommissionTransaction.setUser_id(UserData);
+            CommissionTransaction.setOrder_id(NOrder);
+            CommissionTransaction.setDiscription("Commission");
+
+            if(opration.equals("Sell"))
+            {
+                CommissionTransaction.setCurrency("CAD");
+                CommissionTransaction.setPayment_method("E-Transfer");
+            }
+            else if(opration.equals("Buy"))
+            {
+                CommissionTransaction.setCurrency("IRR");
+                CommissionTransaction.setPayment_method("Shaba");
+            }
+
+            TransactionService.AddNewTransaction(CommissionTransaction);
+            /*********************************Main Transaction****************************************/
+
+
 
             return true;
         }

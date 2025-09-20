@@ -168,17 +168,17 @@ public class ExchangeAccount_Service
 
 
             //Get submit transactions
-            exchange_transactions_tbl NTransaction=new exchange_transactions_tbl(
-                    DateTime.GetCurrentDateTime(),DateTime.GetCurrentDateTime(),
-                    NAccount.getAccount_currency_type(), ExchangeRate,
-                    NewBalance,"1",
-                    "OFFLINE",NAccount.getUser_id(),
-                    AdminAuthCheckMiddleware.user_data
-            );
-
-
-            //Get submit transaction
-            ExchangeTransactionService.AddNewTransaction(NTransaction);
+//            exchange_transactions_tbl NTransaction=new exchange_transactions_tbl(
+//                    DateTime.GetCurrentDateTime(),DateTime.GetCurrentDateTime(),
+//                    NAccount.getAccount_currency_type(), ExchangeRate,
+//                    NewBalance,"1",
+//                    "OFFLINE",NAccount.getUser_id(),
+//                    AdminAuthCheckMiddleware.user_data
+//            );
+//
+//
+//            //Get submit transaction
+//            ExchangeTransactionService.AddNewTransaction(NTransaction);
 
 
             return true;
