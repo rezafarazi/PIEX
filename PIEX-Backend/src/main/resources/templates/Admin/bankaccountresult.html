@@ -52,7 +52,7 @@
                   <td th:text="${Account.getId()}"/>
                   <td th:text="${Account.getAccount_user_name()}"/>
                   <td th:text="${Account.getAccount_currency_type()}"/>
-                  <td th:text="${Account.getAccount_balance()}"/>
+                  <td th:text="${Account.getAccount_balance_string()}"/>
                   <td th:text="${Account.getAccount_status()}"/>
                   <td>
                     <i th:onclick="Open_Link_Dialog(this, window.location.protocol + '//' + window.location.host + '/Admin/Panel/BankAccount/[[${Account.getId()}]]')"><i class="mdi mdi-table-edit" style="font-size: 20px;cursor: pointer;"></i></i>

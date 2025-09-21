@@ -108,8 +108,15 @@ public class AdminBankAccountController
     @GetMapping("/BankAccount/Check/{id}")
     public String CheckAccount(@PathVariable String id)
     {
-        ExchangeAccountService.GetChangeStatus(Long.parseLong(id),"Check");
-        return "redirect:/Admin/Panel/BankAccount/"+id+"?message=Operation completed successfully.";
+        boolean result = ExchangeAccountService.GetChangeStatus(Long.parseLong(id),"Check");
+        if (result)
+        {
+            return "redirect:/Admin/Panel/BankAccount/" + id + "?message=Operation completed successfully.";
+        }
+        else
+        {
+            return "redirect:/Admin/Panel/BankAccount/" + id + "?message=Error When Submit Check.";
+        }
     }
 
     @GetMapping("/BankAccount/Reject/{id}")

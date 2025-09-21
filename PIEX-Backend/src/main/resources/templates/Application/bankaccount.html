@@ -41,7 +41,7 @@
                                         <div th:case="'WaitForAdminCheck'" class="badge badge-outline-info">WaitForAdminCheck</div>
                                         <div th:case="*" class="badge badge-outline-secondary">Unknown</div>
                                     </td>
-                                    <td th:text="${Account.getAccount_balance()}"/>
+                                    <td th:text="${Account.getAccount_balance_string()}"/>
                                     <td th:text='${Account.getAccount_submit_datetime().split(" ")[0]}'/>
 <!--                                    <td>-->
 <!--                                        <div class="dropdown">-->

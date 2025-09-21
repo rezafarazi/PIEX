@@ -109,6 +109,15 @@ public class ExchangeOrders_Repo implements IExchangeOrder
     }
 
     @Override
+    public exchange_orders_tbl GetOrderByBankAccountId(long exchange_account_id)
+    {
+        try(Session session=sessionFactory.openSession())
+        {
+            return (exchange_orders_tbl) session.createQuery("FROM exchange_orders_tbl Order WHERE Order.account_id.id=:exchange_account_id OR Order.seller_account_id.id=:exchange_account_id").setParameter("exchange_account_id",exchange_account_id).list().get(0);
+        }
+    }
+
+    @Override
     public float GetSumBuyAllOrdersByCurrency(users_tbl user_id, String currency) {
         try (Session session = sessionFactory.openSession()) {
             if(currency.equals("CAD")) {

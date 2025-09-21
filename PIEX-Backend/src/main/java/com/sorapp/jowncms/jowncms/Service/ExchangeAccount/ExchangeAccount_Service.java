@@ -5,14 +5,13 @@ import com.sorapp.jowncms.jowncms.DTO.ExchnageBankAccountDTO;
 import com.sorapp.jowncms.jowncms.Middleware.AdminAuthCheckMiddleware;
 import com.sorapp.jowncms.jowncms.Middleware.UserAuthApiCheckMiddleware;
 import com.sorapp.jowncms.jowncms.Middleware.UserAuthCheckMiddleware;
-import com.sorapp.jowncms.jowncms.Models.exchange_account_tbl;
+import com.sorapp.jowncms.jowncms.Models.*;
 import com.sorapp.jowncms.jowncms.Concepts.IExchangeAccount;
-import com.sorapp.jowncms.jowncms.Models.exchange_transactions_tbl;
-import com.sorapp.jowncms.jowncms.Models.kyc_tbl;
-import com.sorapp.jowncms.jowncms.Models.users_tbl;
 import com.sorapp.jowncms.jowncms.Repository.ExchangeAccount_Repo;
+import com.sorapp.jowncms.jowncms.Repository.ExchangeOrders_Repo;
 import com.sorapp.jowncms.jowncms.Service.DateTime.DateTime;
 import com.sorapp.jowncms.jowncms.Service.ExchangeCurrencyHistory.ExchangeCurrencyHistory_Service;
+import com.sorapp.jowncms.jowncms.Service.ExchangeOrders.ExchangeOrders_Service;
 import com.sorapp.jowncms.jowncms.Service.ExchangeTransaction.ExchangeTransaction_Service;
 import com.sorapp.jowncms.jowncms.Service.KYC.KYC_Service;
 import com.sorapp.jowncms.jowncms.Service.Setting.Setting_Service;
@@ -37,7 +36,13 @@ public class ExchangeAccount_Service
     ExchangeAccount_Repo ExchangeAccount;
 
     @Autowired
-    ExchangeTransaction_Service ExchangeTransactionService;
+    ExchangeOrders_Repo ExchangeOrdersRepo;
+
+    @Autowired
+    ExchangeOrders_Service ExchangeOrderService;
+
+    @Autowired
+    ExchangeTransaction_Service ExchnageTransaction;
 
     @Autowired
     KYC_Service KYC;
@@ -135,6 +140,26 @@ public class ExchangeAccount_Service
             NAccount.setAccount_status(Status);
             NAccount.setAccount_last_edit_datetime(DateTime.GetCurrentDateTime());
 
+            if(Status.equals("Reject"))
+            {
+                NAccount.setAccount_balance(0);
+            }
+
+
+            if(Status.equals("Check"))
+            {
+                exchange_orders_tbl Order = ExchangeOrdersRepo.GetOrderByBankAccountId(id);
+
+                List<exchange_transactions_tbl> Transactions = ExchnageTransaction.GetTransactionsByOrderId(Order.getId());
+
+                for (int i = 0; i < Transactions.size(); i++) {
+                    exchange_transactions_tbl UTransaction=Transactions.get(i);
+                    UTransaction.setStatus("1");
+                    ExchnageTransaction.GetSubmitTransaction(UTransaction);
+                }
+            }
+
+
             //get add new done
             ExchangeAccount.GetUpdateExchangeAccount(NAccount);
 
@@ -143,7 +168,7 @@ public class ExchangeAccount_Service
         }
         catch (Exception e)
         {
-
+            System.out.println("Error When Check BankPayment : "+e.getMessage());
         }
 
         return false;

@@ -171,7 +171,7 @@
                                         <tbody>
                                             <tr th:each="Exchange:${Transactions}">
                                                 <td th:text="${Exchange.getId()}"/>
-                                                <td th:text="${Exchange.getTotal_value()}"/>
+                                                <td th:text="${Exchange.gettotalvalue()}"/>
                                                 <td th:text="${Exchange.getDatetimeSPL()}"/>
                                                 <td th:switch="true">
                                                     <div th:case='${Exchange.getStatus().equals("1")}' class="badge badge-outline-success">Approved</div>

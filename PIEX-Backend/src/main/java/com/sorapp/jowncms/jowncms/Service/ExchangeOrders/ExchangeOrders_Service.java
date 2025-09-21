@@ -72,8 +72,10 @@ public class ExchangeOrders_Service
             }
 
             //Get account
-//            System.out.println(currency_account_name);
             exchange_account_tbl account = ExchangeAccountRepo.GetExchangeAccountById(Long.parseLong(currency_account_name));
+            account.setReceipt_code(receiptnumber);
+            ExchangeAccountRepo.GetUpdateExchangeAccount(account);
+
 
             //Get value when sell
             String ValueWhenSell="";
@@ -273,6 +275,11 @@ public class ExchangeOrders_Service
             //Get order
             exchange_orders_tbl Order = ExchangeOrderRepo.GetOrder(Long.parseLong(OrderId));
 
+            if(!Order.getSeller_account_id().getAccount_status().equals("Check") || !Order.getAccount_id().getAccount_status().equals("Check"))
+            {
+                return false;
+            }
+
             if(UserData.getUser_type().equals("ADMIN"))
             {
                 //Get update user Bank account
@@ -311,6 +318,45 @@ public class ExchangeOrders_Service
 
                 //Get submit
                 ExchangeOrderRepo.UpdateOrder(Order);
+
+
+                //Get Transfer money
+                exchange_account_tbl SellerBank = Order.getSeller_account_id();
+                exchange_account_tbl BuyerBank = Order.getAccount_id();
+
+                if(SellerBank.getAccount_currency_type().equals("CAD"))
+                {
+                    SellerBank.setAccount_currency_type("IRR");
+                    BuyerBank.setAccount_currency_type("CAD");
+
+                    SellerBank.setAccount_location("IR");
+                    BuyerBank.setAccount_location("CA");
+
+                    float SellerValue=SellerBank.getAccount_balance();
+                    float BuyerValue=BuyerBank.getAccount_balance();
+
+                    SellerBank.setAccount_balance(BuyerValue);
+                    BuyerBank.setAccount_balance(SellerValue);
+
+                }
+                else if(SellerBank.getAccount_currency_type().equals("IRR"))
+                {
+                    SellerBank.setAccount_currency_type("CAD");
+                    BuyerBank.setAccount_currency_type("IRR");
+
+                    SellerBank.setAccount_location("CA");
+                    BuyerBank.setAccount_location("IR");
+
+                    float SellerValue=SellerBank.getAccount_balance();
+                    float BuyerValue=BuyerBank.getAccount_balance();
+
+                    SellerBank.setAccount_balance(BuyerValue);
+                    BuyerBank.setAccount_balance(SellerValue);
+                }
+
+                ExchangeAccountRepo.GetUpdateExchangeAccount(SellerBank);
+                ExchangeAccountRepo.GetUpdateExchangeAccount(BuyerBank);
+
 
                 return true;
             }
@@ -441,6 +487,8 @@ public class ExchangeOrders_Service
 
 
     public boolean GetTackOrderReceipt(HttpServletRequest request,long OrderId,long BankAccountId,String receipt_code) {
+
+        System.out.println("OID : "+OrderId);
         //Get Order
         exchange_orders_tbl Order = ExchangeOrderRepo.GetOrder(OrderId);
 

@@ -1,5 +1,6 @@
 package com.sorapp.jowncms.jowncms.Models;
 
+import com.sorapp.jowncms.jowncms.Service.Spliter.Spliter_Service;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -96,5 +97,17 @@ public class exchange_transactions_tbl
 
     public String getDatetimeSPL() {
         return datetime.split(" ")[0];
+    }
+
+    public String gettotalvalue()
+    {
+        if(getCurrency().equals("CAD"))
+        {
+            return Spliter_Service.formatNumberWithCommas(total_value)+".00";
+        }
+        else
+        {
+            return Spliter_Service.formatNumberWithCommas(total_value);
+        }
     }
 }

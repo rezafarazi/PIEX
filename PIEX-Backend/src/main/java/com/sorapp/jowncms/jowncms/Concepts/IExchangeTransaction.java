@@ -20,5 +20,7 @@ public interface IExchangeTransaction
 
     public List<exchange_transactions_tbl> GetTransactionsFromAdminSide(int admin_id);
 
+    public List<exchange_transactions_tbl> GetTransactionsByOrderId(long order_id);
+
     public float GetAllInCheckTransactions(users_tbl user_id, String Currency);
 }

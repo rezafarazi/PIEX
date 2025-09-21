@@ -1,8 +1,10 @@
 package com.sorapp.jowncms.jowncms.Models;
 
+import com.sorapp.jowncms.jowncms.Service.Spliter.Spliter_Service;
 import lombok.Getter;
 import lombok.Setter;
 
+import javax.annotation.Nullable;
 import javax.persistence.*;
 
 @Entity
@@ -46,6 +48,9 @@ public class exchange_account_tbl
     @Column(name = "account_balance")
     float account_balance;
 
+    @Nullable
+    String receipt_code;
+
     @ManyToOne
     @JoinColumn(name = "user_id")
     users_tbl user_id;
@@ -80,5 +85,18 @@ public class exchange_account_tbl
         this.account_last_edit_datetime = account_last_edit_datetime;
         this.account_balance = account_balance;
         this.user_id = user_id;
+    }
+
+
+    public String getAccount_balance_string()
+    {
+        if(getAccount_currency_type().equals("CAD"))
+        {
+            return Spliter_Service.formatNumberWithCommas(account_balance)+".00";
+        }
+        else
+        {
+            return Spliter_Service.formatNumberWithCommas(account_balance);
+        }
     }
 }

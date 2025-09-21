@@ -15,6 +15,7 @@ var LastValueForPay = 0.0;
 
 var NextButtonInCreateBankAccountClickPay=false;
 var NextButtonInCreateBankAccountClickPayTakeOrder=false;
+var GetOnClickOnSubmitNewOrderr=false;
 var NewBankAccountId="";
 var NewBankAccountLocation="CAD";
 
@@ -148,7 +149,7 @@ async function GetOnClickOnSubmitNewOrder(e)
 
     try
     {
-        if(GetOnClickOnSubmitNewOrder)
+        if(GetOnClickOnSubmitNewOrderr)
         {
             const formData = new FormData();
             formData.append('order_id', MachingOrderId+"");
@@ -963,6 +964,7 @@ async function OpenTakeCurrencyDialog(e,order_id,value,opration,most_cad,most_ir
 
     NextButtonInCreateBankAccountClickPay=true;
     NextButtonInCreateBankAccountClickPayTakeOrder=true;
+    GetOnClickOnSubmitNewOrderr=true;
 
     window.document.getElementById("dialog_background_size").style.display="flex";
     window.document.getElementById("aj_dialog_new_order").style.display = "none";
