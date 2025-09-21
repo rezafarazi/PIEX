@@ -23,6 +23,7 @@ import org.springframework.web.multipart.MultipartFile;
 
 import javax.annotation.Nullable;
 import javax.servlet.http.HttpServletRequest;
+import java.math.BigDecimal;
 import java.util.List;
 
 @Component
@@ -319,44 +320,22 @@ public class ExchangeOrders_Service
                 //Get submit
                 ExchangeOrderRepo.UpdateOrder(Order);
 
-
-                //Get Transfer money
+                //********************************* Get Transfer money********************************/
                 exchange_account_tbl SellerBank = Order.getSeller_account_id();
                 exchange_account_tbl BuyerBank = Order.getAccount_id();
 
-                if(SellerBank.getAccount_currency_type().equals("CAD"))
-                {
-                    SellerBank.setAccount_currency_type("IRR");
-                    BuyerBank.setAccount_currency_type("CAD");
+                SellerBank.setAccount_location("IR");
+                SellerBank.setAccount_currency_type("IRR");
 
-                    SellerBank.setAccount_location("IR");
-                    BuyerBank.setAccount_location("CA");
+                BuyerBank.setAccount_location("CA");
+                BuyerBank.setAccount_currency_type("CAD");
 
-                    float SellerValue=SellerBank.getAccount_balance();
-                    float BuyerValue=BuyerBank.getAccount_balance();
-
-                    SellerBank.setAccount_balance(BuyerValue);
-                    BuyerBank.setAccount_balance(SellerValue);
-
-                }
-                else if(SellerBank.getAccount_currency_type().equals("IRR"))
-                {
-                    SellerBank.setAccount_currency_type("CAD");
-                    BuyerBank.setAccount_currency_type("IRR");
-
-                    SellerBank.setAccount_location("CA");
-                    BuyerBank.setAccount_location("IR");
-
-                    float SellerValue=SellerBank.getAccount_balance();
-                    float BuyerValue=BuyerBank.getAccount_balance();
-
-                    SellerBank.setAccount_balance(BuyerValue);
-                    BuyerBank.setAccount_balance(SellerValue);
-                }
+                SellerBank.setAccount_balance(Float.parseFloat(Order.getMostpay_irr()));
+                BuyerBank.setAccount_balance(Float.parseFloat(Order.getMostpay_cad()));
 
                 ExchangeAccountRepo.GetUpdateExchangeAccount(SellerBank);
                 ExchangeAccountRepo.GetUpdateExchangeAccount(BuyerBank);
-
+                //********************************* Get Transfer money********************************/
 
                 return true;
             }
