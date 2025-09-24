@@ -52,10 +52,10 @@ public class CurrencyHistorySchedule
                 CurreneciesModel Cmod=new CurreneciesModel(ResponseJson.toString());
 
                 JSONObject Rates=new JSONObject();
-                Rates.put("IRR",Cmod.getCad().getSell());
-                Rates.put("USD",Cmod.getUsd().getSell());
-                Rates.put("TRY",Cmod.getTryy().getSell());
-                Rates.put("AED",Cmod.getAed().getSell());
+                Rates.put("IRR",Cmod.getCad().getSell().toString().replace(",",""));
+                Rates.put("USD",Cmod.getUsd().getSell().toString().replace(",",""));
+                Rates.put("TRY",Cmod.getTryy().getSell().toString().replace(",",""));
+                Rates.put("AED",Cmod.getAed().getSell().toString().replace(",",""));
 //                Rates.put("CAD",Cmod.getCad().getSell());
 
                 ExchangeCurrencyHistoryService.GetAddNewHistory(Rates.toString(),ResponseJson.toString());
