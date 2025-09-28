@@ -110,4 +110,23 @@ public class exchange_transactions_tbl
             return Spliter_Service.formatNumberWithCommas(total_value);
         }
     }
+
+
+    @Nullable
+    public String getDiscription() {
+
+        if(discription==null)
+        {
+            return "-";
+        }
+        else if(discription.isEmpty())
+        {
+            return "-";
+        }
+        else
+        {
+            return discription;
+        }
+
+    }
 }

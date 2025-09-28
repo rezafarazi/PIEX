@@ -14,7 +14,7 @@
                 <th> Transaction ID </th>
                 <th> Date & Time </th>
                 <th> Currency </th>
-                <th> Exchnage Rate </th>
+                <th> Details </th>
                 <th> Total Value </th>
                 <th> Status </th>
                 <th> Payment Method </th>
@@ -25,8 +25,8 @@
                 <td th:text="${Exchange.getId()}"/>
                 <td th:text="${Exchange.getDatetime()}"/>
                 <td th:text="${Exchange.getCurrency()}"/>
-                <td th:text="'$'+${Exchange.getExchange_rate()}"/>
-                <td th:text="'$'+${Exchange.getTotal_value()}"/>
+                <td th:text="${Exchange.getDiscription()}"/>
+                <td th:text="'$'+${Exchange.gettotalvalue()}"/>
 
                 <td th:switch="true">
                   <div th:case='${Exchange.getStatus().equals("1")}' class="badge badge-outline-success">Approved</div>

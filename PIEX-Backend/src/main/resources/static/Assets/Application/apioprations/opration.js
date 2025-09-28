@@ -72,6 +72,44 @@ function getAuthCookie(name) {
 }
 
 /******************************Order start***************************/
+var AllBankAccount = "";
+function GetChangeOrderOprationEvent(e)
+{
+    var order_opration_type = window.document.getElementById("order_opration_type");
+    var currency_account_name = window.document.getElementById("currency_account_name");
+
+    if(AllBankAccount == "")
+    {
+        AllBankAccount = currency_account_name.innerHTML;
+    }
+
+    var AllBankAccountSPLIT = AllBankAccount.split("</option>")
+
+    currency_account_name.innerHTML = "";
+    currency_account_name.innerHTML+="<option value='AddNewBankAccount'>Add New Bank Account</option>";
+
+    if(order_opration_type.value=="Sell")
+    {
+        for (var i = 0; i < AllBankAccountSPLIT.length; i++)
+        {
+            if(AllBankAccountSPLIT[i].includes("-IR"))
+            {
+                currency_account_name.innerHTML +=AllBankAccountSPLIT[i];
+            }
+        }
+    }
+    else if(order_opration_type.value=="Buy")
+    {
+        for (var i = 0; i < AllBankAccountSPLIT.length; i++)
+        {
+            if(AllBankAccountSPLIT[i].includes("-CA"))
+            {
+                currency_account_name.innerHTML +=AllBankAccountSPLIT[i];
+            }
+        }
+    }
+}
+
 
 async function GetOpenNewOrderDialog(e)
 {
@@ -88,6 +126,10 @@ async function GetOpenNewOrderDialog(e)
     {
         currency_account_name.innerHTML+="<option value='"+BankAccountsData[i].id+"'>"+BankAccountsData[i].account_title+"-"+BankAccountsData[i].account_location+"</option>";
     }
+
+
+    AllBankAccount = currency_account_name.innerHTML;
+    GetChangeOrderOprationEvent(this);
 
 
     //Get Commissions
@@ -140,91 +182,98 @@ async function GetOpenNewOrderDialog(e)
 
 async function GetOnClickOnSubmitNewOrder(e)
 {
-    //Get wait mode
-    window.document.getElementById("accept_commission_dialog").style.display="none";
+    if(window.document.getElementById("receipt_input") != "") {
 
-    //Get create Bankaccount
-    await GetAddNewBankAccountHandle(e);
+        //Get wait mode
+        window.document.getElementById("accept_commission_dialog").style.display = "none";
 
+        //Get create Bankaccount
+        await GetAddNewBankAccountHandle(e);
 
-    try
-    {
-        if(GetOnClickOnSubmitNewOrderr)
-        {
-            const formData = new FormData();
-            formData.append('order_id', MachingOrderId+"");
-            formData.append('receipt_code', window.document.getElementById("receipt_input").value);
-            formData.append('account_id', NewBankAccountId);
+        try {
+            if (GetOnClickOnSubmitNewOrderr) {
+                const formData = new FormData();
+                formData.append('order_id', MachingOrderId + "");
+                formData.append('receipt_code', window.document.getElementById("receipt_input").value);
+                formData.append('account_id', NewBankAccountId);
 
-            const response = await SendTakeDitalesApiByReceipt(formData);
+                const response = await SendTakeDitalesApiByReceipt(formData);
 
-            if (response.status === '200') {
-                // Redirect with success message
-                const currentUrl = window.location.href.split('?')[0]; // Remove existing query params
-                const newUrl = `${currentUrl}?message=Opration is Done.`;
-                window.location.href = newUrl;
+                if (response.status === '200') {
+                    // Redirect with success message
+                    const currentUrl = window.location.href.split('?')[0]; // Remove existing query params
+                    const newUrl = `${currentUrl}?message=Opration is Done.`;
+                    window.location.href = newUrl;
+                } else {
+                    // console.log("sss");
+                    throw new Error(response.status_message || 'Failed to save account information. Check KYC');
+                }
             } else {
-                // console.log("sss");
-                throw new Error(response.status_message || 'Failed to save account information. Check KYC');
+                var order_opration_type = window.document.getElementById("order_opration_type");
+                var ReceiptImage = window.document.getElementById("ReceiptImage");
+                var currency_value = window.document.getElementById("currency_value");
+                var currency_type = window.document.getElementById("currency_type");
+                var currency_account_name = window.document.getElementById("currency_account_name");
+                var receipt_input = window.document.getElementById("receipt_input");
+
+                if (currency_value.value == "" || currency_type.value == "" || currency_account_name == "") {
+                    alert("Please Fill All Inputs")
+                    return;
+                }
+
+                const formData = new FormData();
+                if (document.getElementById('order_opration_type').value.trim() != "") {
+                    formData.append('opration', document.getElementById('order_opration_type').value.trim());
+                } else {
+                    alert("Please ");
+                    return;
+                }
+
+                formData.append('currency_value', document.getElementById('currency_value').value.replaceAll(",", "").trim());
+
+                formData.append('currency_type', document.getElementById('currency_type').value.trim());
+
+                if (BankAccountFilled) {
+                    formData.append('currency_account_name', NewBankAccountId);
+                } else {
+                    formData.append('currency_account_name', document.getElementById('currency_account_name').value.trim());
+                }
+
+
+                // formData.append('mostpay_cad', MostPayCAD);
+                // formData.append('mostpay_irr', MostPayIRR);
+                if (order_opration_type.value == "Sell") {
+                    formData.append('mostpay_cad', MostPayCAD);
+                    formData.append('mostpay_irr', window.document.getElementById("currency_propose_input").value.replaceAll(",", "").trim());
+                } else if (order_opration_type.value == "Buy") {
+                    formData.append('mostpay_cad', window.document.getElementById("currency_propose_input").value.replaceAll(",", "").trim().replaceAll(".00"));
+                    formData.append('mostpay_irr', MostPayIRR);
+                }
+
+                formData.append('receiptnumber', receipt_input.value);
+                // formData.append('receiptimage', ReceiptImage.files[0]);
+
+
+                // Send to API
+                const response = await GetSendNewOrderToServer(formData);
+
+                if (response.status === '200') {
+                    // Redirect with success message
+                    const currentUrl = window.location.href.split('?')[0]; // Remove existing query params
+                    const newUrl = `${currentUrl}?message=Your order has been successfully placed.`;
+                    window.location.href = newUrl;
+                } else {
+                    // console.log("sss");
+                    throw new Error(response.status_message || 'Failed to save account information. Check KYC');
+                }
             }
-        }
-        else
-        {
-            var order_opration_type = window.document.getElementById("order_opration_type");
-            var ReceiptImage = window.document.getElementById("ReceiptImage");
-            var currency_value = window.document.getElementById("currency_value");
-            var currency_type = window.document.getElementById("currency_type");
-            var currency_account_name = window.document.getElementById("currency_account_name");
-            var receipt_input = window.document.getElementById("receipt_input");
+        } catch (e) {
 
-            if (currency_value.value == "" || currency_type.value == "" || currency_account_name == "") {
-                alert("Please Fill All Inputs")
-                return;
-            }
-
-            const formData = new FormData();
-            formData.append('opration', document.getElementById('order_opration_type').value.trim());
-            formData.append('currency_value', document.getElementById('currency_value').value.replaceAll(",", "").trim());
-            formData.append('currency_type', document.getElementById('currency_type').value.trim());
-
-            if (BankAccountFilled) {
-                formData.append('currency_account_name', NewBankAccountId);
-            } else {
-                formData.append('currency_account_name', document.getElementById('currency_account_name').value.trim());
-            }
-
-
-            // formData.append('mostpay_cad', MostPayCAD);
-            // formData.append('mostpay_irr', MostPayIRR);
-            if (order_opration_type.value == "Sell") {
-                formData.append('mostpay_cad', MostPayCAD);
-                formData.append('mostpay_irr', window.document.getElementById("currency_propose_input").value.replaceAll(",", "").trim());
-            } else if (order_opration_type.value == "Buy") {
-                formData.append('mostpay_cad', window.document.getElementById("currency_propose_input").value.replaceAll(",", "").trim().replaceAll(".00"));
-                formData.append('mostpay_irr', MostPayIRR);
-            }
-
-            formData.append('receiptnumber', receipt_input.value);
-            // formData.append('receiptimage', ReceiptImage.files[0]);
-
-
-            // Send to API
-            const response = await GetSendNewOrderToServer(formData);
-
-            if (response.status === '200') {
-                // Redirect with success message
-                const currentUrl = window.location.href.split('?')[0]; // Remove existing query params
-                const newUrl = `${currentUrl}?message=Your order has been successfully placed.`;
-                window.location.href = newUrl;
-            } else {
-                // console.log("sss");
-                throw new Error(response.status_message || 'Failed to save account information. Check KYC');
-            }
         }
     }
-    catch (e)
+    else
     {
-
+        alert("Please fill in the required fields carefully.");
     }
 }
 
@@ -361,11 +410,11 @@ function CalculateCommission(e)
         NewOrderDialogCommissionBottomFinalTextRep_top.innerText = "Payable Amount: "+totalAmountCAD+".00 CAD";
         NewOrderDialogCommissionBottomFinalTextRep.innerText = "PiEx Commission: " + ((COMMISSION_CAD > 100) ? COMMISSION_CAD + ".00" : (COMMISSION_CAD + "%")) + " - " + commission+".00" + " CAD";
 
-        NewBankAccountLocation = "CAD";
-        window.document.getElementById("account_clear_code").value="-";
-        window.document.getElementById("account_clear_code").disabled=true;
-        window.document.getElementById("account_number").value="";
-        window.document.getElementById("account_number").disabled=false;
+        NewBankAccountLocation = "IRR";
+        window.document.getElementById("account_clear_code").value="";
+        window.document.getElementById("account_clear_code").disabled=false;
+        window.document.getElementById("account_number").value="-";
+        window.document.getElementById("account_number").disabled=true;
 
         BankAccountAddress.innerText = CABank;
         window.document.getElementById("NewOrderDialogCommissionBottomFinalPAY").innerText="You Must Pay : "+(amount + commission)+".00 CAD";
@@ -376,11 +425,11 @@ function CalculateCommission(e)
         NewOrderDialogCommissionBottomFinalTextRep_top.innerText = "Payable Amount: "+totalAmountCAD+".00 CAD";
         NewOrderDialogCommissionBottomFinalTextRep.innerText = "PiEx Commission: " + ((COMMISSION_CAD > 100) ? COMMISSION_CAD + ".00" : (COMMISSION_CAD + "%")) + " - " + commission+".00" + " CAD";
 
-        NewBankAccountLocation = "IRR";
-        window.document.getElementById("account_clear_code").value="";
-        window.document.getElementById("account_clear_code").disabled=false;
-        window.document.getElementById("account_number").value="-";
-        window.document.getElementById("account_number").disabled=true;
+        NewBankAccountLocation = "CAD";
+        window.document.getElementById("account_clear_code").value="-";
+        window.document.getElementById("account_clear_code").disabled=true;
+        window.document.getElementById("account_number").value="";
+        window.document.getElementById("account_number").disabled=false;
 
         BankAccountAddress.innerText = IRBank;
         window.document.getElementById("NewOrderDialogCommissionBottomFinalPAY").innerText="You Must Pay : "+formatNumberWithCommas(equivalentIRR + commission)+" IRR";
@@ -495,21 +544,28 @@ function CalculateCommission2(e)
 
 function GetOpenCommissionAcceptDialog()
 {
-    var currency_account_name = window.document.getElementById("currency_account_name").value;
-
-    if(currency_account_name == "AddNewBankAccount")
+    if(window.document.getElementById("currency_value").value != "" && window.document.getElementById("currency_propose_input").value != "")
     {
-        NextButtonInCreateBankAccountClickPay=true;
-        window.document.getElementById("exchange_bank_account_cancel_button").innerText="Back";
-        window.document.getElementById("aj_dialog_new_order").style.display = "none";
-        window.document.getElementById("aj_dialog_new_edit_bank_account").style.display = "block";
+        var currency_account_name = window.document.getElementById("currency_account_name").value;
+
+        if (currency_account_name == "AddNewBankAccount")
+        {
+            NextButtonInCreateBankAccountClickPay = true;
+            window.document.getElementById("exchange_bank_account_cancel_button").innerText = "Back";
+            window.document.getElementById("aj_dialog_new_order").style.display = "none";
+            window.document.getElementById("aj_dialog_new_edit_bank_account").style.display = "block";
+        }
+        else
+        {
+            NextButtonInCreateBankAccountClickPay = false;
+            window.document.getElementById("exchange_bank_account_cancel_button").innerText = "Cancel";
+            window.document.getElementById("aj_dialog_new_order").style.display = "none";
+            window.document.getElementById("accept_commission_dialog").style.display = "block";
+        }
     }
     else
     {
-        NextButtonInCreateBankAccountClickPay=false;
-        window.document.getElementById("exchange_bank_account_cancel_button").innerText="Cancel";
-        window.document.getElementById("aj_dialog_new_order").style.display = "none";
-        window.document.getElementById("accept_commission_dialog").style.display = "block";
+        alert("Please fill in the required fields carefully.");
     }
 }
 
@@ -626,102 +682,97 @@ function GetAddNewBankAccount(e)
 var BankAccountFilled = false;
 async function GetAddNewBankAccountHandle(e)
 {
-    if(NextButtonInCreateBankAccountClickPay)
+    if(window.document.getElementById("account_title").value != "" && window.document.getElementById("account_number").value != "" &&
+        window.document.getElementById("account_user_name").value != "" && window.document.getElementById("account_clear_code").value != "")
     {
-        window.document.getElementById("aj_dialog_new_order").style.display = "none";
-        window.document.getElementById("aj_dialog_new_edit_bank_account").style.display = "none";
-        window.document.getElementById("accept_commission_dialog").style.display = "block";
+        if (NextButtonInCreateBankAccountClickPay) {
+            window.document.getElementById("aj_dialog_new_order").style.display = "none";
+            window.document.getElementById("aj_dialog_new_edit_bank_account").style.display = "none";
+            window.document.getElementById("accept_commission_dialog").style.display = "block";
 
-        NextButtonInCreateBankAccountClickPay=false;
-        BankAccountFilled=true;
+            NextButtonInCreateBankAccountClickPay = false;
+            BankAccountFilled = true;
+        } else {
+            try {
+                // Collect data from form
+                const formData = new FormData();
+
+                if (InUpdateMode) {
+                    formData.append('id', UpdateItemId);
+                }
+
+                formData.append('account_title', document.getElementById('account_title').value.replaceAll(",", "").trim());
+                formData.append('account_e_transfer', document.getElementById('account_number').value.replaceAll(",", "").trim());
+                formData.append('account_shaba', document.getElementById('account_clear_code').value.replaceAll(",", "").trim());
+                formData.append('account_b', document.getElementById('currency_value').value.replaceAll(",", "").trim());
+
+                if (NewBankAccountLocation != "") {
+                    if (NewBankAccountLocation == "CAD")
+                        formData.append('account_location', "CA");
+                    else if (NewBankAccountLocation == "IRR")
+                        formData.append('account_location', "IR");
+
+                    formData.append('account_currency_type', NewBankAccountLocation);
+                } else {
+                    if (document.getElementById('account_currency_type').value == "CAD") {
+                        formData.append('account_location', "CA");
+                    } else if (document.getElementById('account_currency_type').value == "IRR") {
+                        formData.append('account_location', "IR");
+                    }
+                }
+
+                formData.append('aacount_user_name', document.getElementById('account_user_name').value.trim());
+                formData.append('account_status', document.getElementById('account_status').value);
+                // formData.append('account_currency_type', document.getElementById('account_currency_type').value);
+                // formData.append('account_balace', document.getElementById('account_balance').value);
+
+                // Validate form
+                if (!validateForm(formData)) {
+                    return;
+                }
+
+                // Show loading state
+                // const originalText = saveButton.textContent;
+                // saveButton = window.document.getElementById("exchange_bank_account_save_button");
+                // saveButton.textContent = 'Saving...';
+                // saveButton.disabled = true;
+
+                // Send to API
+                const response = await sendBankAccountDataToAPI(formData);
+
+                // Restore button state
+                // saveButton.textContent = originalText;
+                // saveButton.disabled = false;
+
+                if (response.status === '200') {
+                    if (BankAccountFilled) {
+                        NewBankAccountId = JSON.parse(response.data).id;
+                        //console.log(NewBankAccountId);
+
+                        return;
+                    } else {
+                        // Redirect with success message
+                        const currentUrl = window.location.href.split('?')[0]; // Remove existing query params
+                        const newUrl = `${currentUrl}?message=Operation is Successful.`;
+                        window.location.href = newUrl;
+                    }
+                } else {
+                    throw new Error(response.status_message || 'Failed to save account information,Check KYC');
+                }
+
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Error: ' + (error.message || 'An error occurred while saving data'));
+
+                // Restore button state on error
+                saveButton.textContent = 'Save Bank Account';
+                saveButton.disabled = false;
+            }
+        }
     }
     else
     {
-        try {
-            // Collect data from form
-            const formData = new FormData();
-
-            if(InUpdateMode)
-            {
-                formData.append('id', UpdateItemId);
-            }
-
-            formData.append('account_title', document.getElementById('account_title').value.replaceAll(",","").trim());
-            formData.append('account_e_transfer', document.getElementById('account_number').value.replaceAll(",","").trim());
-            formData.append('account_shaba', document.getElementById('account_clear_code').value.replaceAll(",","").trim());
-            formData.append('account_b', document.getElementById('currency_value').value.replaceAll(",","").trim());
-
-            if(NewBankAccountLocation != "")
-            {
-                if (NewBankAccountLocation == "CAD")
-                    formData.append('account_location', "CA");
-                else if (NewBankAccountLocation == "IRR")
-                    formData.append('account_location', "IR");
-
-                formData.append('account_currency_type', NewBankAccountLocation);
-            }
-            else
-            {
-                if (document.getElementById('account_currency_type').value == "CAD") {
-                    formData.append('account_location', "CA");
-                } else if (document.getElementById('account_currency_type').value == "IRR") {
-                    formData.append('account_location', "IR");
-                }
-            }
-
-            formData.append('aacount_user_name', document.getElementById('account_user_name').value.trim());
-            formData.append('account_status', document.getElementById('account_status').value);
-            // formData.append('account_currency_type', document.getElementById('account_currency_type').value);
-            // formData.append('account_balace', document.getElementById('account_balance').value);
-
-            // Validate form
-            if (!validateForm(formData)) {
-                return;
-            }
-
-            // Show loading state
-            // const originalText = saveButton.textContent;
-            // saveButton = window.document.getElementById("exchange_bank_account_save_button");
-            // saveButton.textContent = 'Saving...';
-            // saveButton.disabled = true;
-
-            // Send to API
-            const response = await sendBankAccountDataToAPI(formData);
-
-            // Restore button state
-            // saveButton.textContent = originalText;
-            // saveButton.disabled = false;
-
-            if (response.status === '200')
-            {
-                if(BankAccountFilled)
-                {
-                    NewBankAccountId = JSON.parse(response.data).id;
-                    //console.log(NewBankAccountId);
-
-                    return;
-                }
-                else
-                {
-                    // Redirect with success message
-                    const currentUrl = window.location.href.split('?')[0]; // Remove existing query params
-                    const newUrl = `${currentUrl}?message=Operation is Successful.`;
-                    window.location.href = newUrl;
-                }
-            }
-            else
-            {
-                throw new Error(response.status_message || 'Failed to save account information,Check KYC');
-            }
-
-        } catch (error) {
-            console.error('Error:', error);
-            alert('Error: ' + (error.message || 'An error occurred while saving data'));
-
-            // Restore button state on error
-            saveButton.textContent = 'Save Bank Account';
-            saveButton.disabled = false;
-        }
+        alert("Please fill in the required fields carefully.");
     }
 }
 

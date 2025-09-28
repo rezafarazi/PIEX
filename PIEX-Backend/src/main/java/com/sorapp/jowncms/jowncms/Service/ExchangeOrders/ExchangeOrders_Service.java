@@ -330,8 +330,10 @@ public class ExchangeOrders_Service
                 BuyerBank.setAccount_location("CA");
                 BuyerBank.setAccount_currency_type("CAD");
 
-                SellerBank.setAccount_balance(Float.parseFloat(Order.getMostpay_irr()));
-                BuyerBank.setAccount_balance(Float.parseFloat(Order.getMostpay_cad()));
+//                SellerBank.setAccount_balance(Float.parseFloat(Order.getMostpay_irr()));
+//                BuyerBank.setAccount_balance(Float.parseFloat(Order.getMostpay_cad()));
+                SellerBank.setAccount_balance(SellerBank.getAccount_balance() - Float.parseFloat(Order.getMostpay_cad()));
+                BuyerBank.setAccount_balance(BuyerBank.getAccount_balance() - Float.parseFloat(Order.getMostpay_irr()));
 
                 ExchangeAccountRepo.GetUpdateExchangeAccount(SellerBank);
                 ExchangeAccountRepo.GetUpdateExchangeAccount(BuyerBank);

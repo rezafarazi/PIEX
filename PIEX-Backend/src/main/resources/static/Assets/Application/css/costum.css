@@ -1095,3 +1095,8 @@ marquee
 {
     width: 100px;
 }
+
+.d-md-flex
+{
+    display: flow !important;
+}

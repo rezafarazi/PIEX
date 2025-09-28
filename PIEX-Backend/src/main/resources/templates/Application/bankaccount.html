@@ -23,7 +23,7 @@
                                 <th> Status </th>
                                 <th> Balance </th>
                                 <th> Submit Date $ Time </th>
-<!--                                <th> Action </th>-->
+                                <th> Action </th>
                             </tr>
                             </thead>
                             <tbody>
@@ -43,23 +43,23 @@
                                     </td>
                                     <td th:text="${Account.getAccount_balance_string()}"/>
                                     <td th:text='${Account.getAccount_submit_datetime().split(" ")[0]}'/>
-<!--                                    <td>-->
-<!--                                        <div class="dropdown">-->
-<!--                                            <button type="button" class="btn p-0 hide-arrow" data-bs-toggle="dropdown">-->
-<!--                                                <i class="mdi mdi-dots-vertical"></i>-->
-<!--                                            </button>-->
-<!--                                            <div class="dropdown-menu">-->
-<!--                                                <a th:attr="data-dialog-text=${Account.getId()}" onclick="GetBankAccountDitalesDialog(this, this.getAttribute('data-dialog-text'))" class="dropdown-item">-->
-<!--                                                    <i class="mdi mdi-table-edit action-menu-item-icon"></i>Edit-->
-<!--                                                </a>-->
-<!--                                                &lt;!&ndash; Fixed version &ndash;&gt;-->
-<!--                                                <a th:href="@{/User/Panel/BankAccount/ChangeStatus/} + ${Account.getId()}"-->
-<!--                                                   class="dropdown-item">-->
-<!--                                                    <i class="mdi mdi-gas-station action-menu-item-icon"></i>Active/Inactive Status-->
-<!--                                                </a>-->
-<!--                                            </div>-->
-<!--                                        </div>-->
-<!--                                    </td>-->
+                                    <td>
+                                        <div class="dropdown">
+                                            <button type="button" class="btn p-0 hide-arrow" data-bs-toggle="dropdown">
+                                                <i class="mdi mdi-dots-vertical"></i>
+                                            </button>
+                                            <div class="dropdown-menu">
+                                                <a th:attr="data-dialog-text=${Account.getId()}" onclick="GetBankAccountDitalesDialog(this, this.getAttribute('data-dialog-text'))" class="dropdown-item">
+                                                    <i class="mdi mdi-table-edit action-menu-item-icon"></i>Edit
+                                                </a>
+                                                <!-- Fixed version -->
+                                                <a th:href="@{/User/Panel/BankAccount/ChangeStatus/} + ${Account.getId()}"
+                                                   class="dropdown-item">
+                                                    <i class="mdi mdi-gas-station action-menu-item-icon"></i>Active/Inactive Status
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </td>
                                 </tr>
 
                             </tbody>
