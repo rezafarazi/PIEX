@@ -7,6 +7,7 @@ import com.sorapp.jowncms.jowncms.Service.City.City_Service;
 import com.sorapp.jowncms.jowncms.Service.DateTime.DateTime;
 import com.sorapp.jowncms.jowncms.Service.File.File_Service;
 import com.sorapp.jowncms.jowncms.Service.KYC.KYC_Service;
+import com.sorapp.jowncms.jowncms.Service.SMTP.Mail;
 import com.sorapp.jowncms.jowncms.Service.UserType.UserType_Service;
 import com.sorapp.jowncms.jowncms.Service.UserVerify.UserVerify_Service;
 import org.hibernate.Session;
@@ -26,6 +27,11 @@ public class Users_Service implements IUser
     //Global variables
     @Autowired
     private SessionFactory sessionFactory;
+
+
+    @Autowired
+    Mail MailSender;
+
 
     public static Logger LOGGER= LoggerFactory.getLogger(Users_Service.class);
 
@@ -134,6 +140,7 @@ public class Users_Service implements IUser
 
         //Send verify email
         System.out.println("VVVV : "+VerifyCode);
+        MailSender.SendSimpleEmail(UserData.getEmail(),"Verify","PIEX Verify Code is : "+VerifyCode);
 
         //Add verify code to database
         new UserVerify_Service(sessionFactory).NewUserVerifyCode(
@@ -286,6 +293,8 @@ public class Users_Service implements IUser
 
         //Send verify email
         System.out.println("VVVV : "+VerifyCode);
+        MailSender.SendSimpleEmail(UserData.getEmail(),"Verify","PIEX Verify Code is : "+VerifyCode);
+
 
         //Add verify code to database
         new UserVerify_Service(sessionFactory).NewUserVerifyCode(

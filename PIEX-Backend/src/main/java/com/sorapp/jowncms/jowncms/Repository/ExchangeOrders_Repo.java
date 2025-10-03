@@ -60,7 +60,9 @@ public class ExchangeOrders_Repo implements IExchangeOrder
     {
         try(Session session=sessionFactory.openSession())
         {
-            return session.createQuery("FROM exchange_orders_tbl Order WHERE Order.payment_status LIKE 'Pending' AND Order.seller_user_id.id!=:user_id").setParameter("user_id",user_id).list();
+            return session.createQuery("FROM exchange_orders_tbl WHERE payment_status LIKE 'Pending' AND (seller_user_id.id != :user_id OR user_id.id != :user_id)")
+                    .setParameter("user_id", user_id)
+                    .list();
         }
     }
 

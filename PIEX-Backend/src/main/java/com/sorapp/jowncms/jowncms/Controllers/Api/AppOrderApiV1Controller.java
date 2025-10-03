@@ -107,6 +107,7 @@ public class AppOrderApiV1Controller
                                           @RequestParam String order_id,@RequestParam String account_id,@RequestParam String receipt_code)
     {
 
+        System.out.println("Take");
         //Get add new user
         boolean result = ExchangeOrdersService.GetTackOrderReceipt(request,Long.parseLong(order_id),Long.parseLong(account_id),receipt_code);
 

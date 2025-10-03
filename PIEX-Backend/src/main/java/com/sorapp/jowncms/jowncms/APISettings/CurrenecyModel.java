@@ -62,6 +62,10 @@ public class CurrenecyModel
         return Spliter_Service.formatNumberWithCommas(Long.parseLong(low));
     }
 
+    public String getBuy() {
+        return Spliter_Service.formatNumberWithCommas(Long.parseLong(buy));
+    }
+
     public String getUpdatedat()
     {
         return updated_at.split(" ")[1];

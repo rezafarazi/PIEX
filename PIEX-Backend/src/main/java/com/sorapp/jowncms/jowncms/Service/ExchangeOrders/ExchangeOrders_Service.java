@@ -287,28 +287,31 @@ public class ExchangeOrders_Service
                 if(Order.getUser_id() != null)
                 {
                     //Get Update seller Bank account
-                    exchange_account_tbl seller_bank_account=Order.getSeller_account_id();
-                    float NSellerBalance = seller_bank_account.getAccount_balance() + Order.getTotal_value();
-                    seller_bank_account.setAccount_balance(NSellerBalance);
-                    ExchangeAccountRepo.GetUpdateExchangeAccount(seller_bank_account);
+                    exchange_account_tbl user_bank_account=Order.getAccount_id();
+                    //float NSellerBalance = seller_bank_account.getAccount_balance() + Order.getTotal_value();
+                    //seller_bank_account.setAccount_balance(NSellerBalance);
+                    //ExchangeAccountRepo.GetUpdateExchangeAccount(seller_bank_account);
 
-                    exchange_account_tbl user_bank_account = Order.getAccount_id();
-                    float NBalance = seller_bank_account.getAccount_balance() - Order.getTotal_value();
-                    user_bank_account.setAccount_balance(NBalance);
+                    //exchange_account_tbl user_bank_account = Order.getAccount_id();
+                    //float NBalance = Order.getAccount_id().getAccount_balance() - Order.getTotal_value();
+                    //user_bank_account.setAccount_balance(NBalance);
+
+                    user_bank_account.setAccount_balance(user_bank_account.getAccount_balance() - Float.parseFloat(Order.getMostpay_cad()));
                     ExchangeAccountRepo.GetUpdateExchangeAccount(user_bank_account);
                 }
                 else if(Order.getSeller_user_id() != null)
                 {
                     //Get Update seller Bank account
-                    exchange_account_tbl seller_bank_account=Order.getAccount_id();
-                    float NSellerBalance = seller_bank_account.getAccount_balance() + Order.getTotal_value();
-                    seller_bank_account.setAccount_balance(NSellerBalance);
+                    exchange_account_tbl seller_bank_account=Order.getSeller_account_id();
+//                    float NSellerBalance = seller_bank_account.getAccount_balance() + Order.getTotal_value();
+//                    seller_bank_account.setAccount_balance(NSellerBalance);
+//                    ExchangeAccountRepo.GetUpdateExchangeAccount(seller_bank_account);
+//
+//                    exchange_account_tbl user_bank_account = Order.getSeller_account_id();
+//                    float NBalance = seller_bank_account.getAccount_balance() - Order.getTotal_value();
+//                    user_bank_account.setAccount_balance(NBalance);
+                    seller_bank_account.setAccount_balance(seller_bank_account.getAccount_balance() - Float.parseFloat(Order.getMostpay_cad()));
                     ExchangeAccountRepo.GetUpdateExchangeAccount(seller_bank_account);
-
-                    exchange_account_tbl user_bank_account = Order.getSeller_account_id();
-                    float NBalance = seller_bank_account.getAccount_balance() - Order.getTotal_value();
-                    user_bank_account.setAccount_balance(NBalance);
-                    ExchangeAccountRepo.GetUpdateExchangeAccount(user_bank_account);
                 }
 
                 Order.setPayment_status("1");
@@ -469,7 +472,7 @@ public class ExchangeOrders_Service
 
     public boolean GetTackOrderReceipt(HttpServletRequest request,long OrderId,long BankAccountId,String receipt_code) {
 
-        System.out.println("OID : "+OrderId);
+//        System.out.println("OID : "+OrderId);
         //Get Order
         exchange_orders_tbl Order = ExchangeOrderRepo.GetOrder(OrderId);
 
@@ -508,20 +511,20 @@ public class ExchangeOrders_Service
         /******************************************************************/
 
         //Account
-        exchange_account_tbl Account = ExchangeAccountRepo.GetExchangeAccountById(BankAccountId);
-
-        if (Order.getOpration().equals("Sell")) {
-            Account.setAccount_balance(Float.parseFloat(Order.getMostpay_irr()));
-            Account.setAccount_location("IR");
-            Account.setAccount_currency_type("IRR");
-        }
-        else {
-            Account.setAccount_balance(Float.parseFloat(Order.getMostpay_cad()));
-            Account.setAccount_location("CA");
-            Account.setAccount_currency_type("CAD");
-        }
-
-        ExchangeAccountRepo.GetUpdateExchangeAccount(Account);
+//        exchange_account_tbl Account = ExchangeAccountRepo.GetExchangeAccountById(BankAccountId);
+//
+//        if (Order.getOpration().equals("Sell")) {
+//            Account.setAccount_balance(Float.parseFloat(Order.getMostpay_irr()));
+//            Account.setAccount_location("IR");
+//            Account.setAccount_currency_type("IRR");
+//        }
+//        else {
+//            Account.setAccount_balance(Float.parseFloat(Order.getMostpay_cad()));
+//            Account.setAccount_location("CA");
+//            Account.setAccount_currency_type("CAD");
+//        }
+//
+//        ExchangeAccountRepo.GetUpdateExchangeAccount(Account);
 
 
 

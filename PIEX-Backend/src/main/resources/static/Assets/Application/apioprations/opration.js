@@ -188,7 +188,15 @@ async function GetOnClickOnSubmitNewOrder(e)
         window.document.getElementById("accept_commission_dialog").style.display = "none";
 
         //Get create Bankaccount
-        await GetAddNewBankAccountHandle(e);
+        if(InUpdateMode == false) {
+            await GetAddNewBankAccountHandle(e);
+        }
+        else {
+            await sendBankAccountDataToAPIBalance(e,
+                window.document.getElementById("currency_account_name").value,
+                window.document.getElementById('currency_value').value.replaceAll(",", "").trim()
+            );
+        }
 
         try {
             if (GetOnClickOnSubmitNewOrderr) {
@@ -307,6 +315,8 @@ function GetOnChangeUploadReceiptImageEvent2()
         document.getElementById("GetNextButtonOrderDone").disabled = true;
     }
 }
+
+var totalAmount="0";
 
 function CalculateCommission(e)
 {
@@ -690,9 +700,14 @@ async function GetAddNewBankAccountHandle(e)
             window.document.getElementById("aj_dialog_new_edit_bank_account").style.display = "none";
             window.document.getElementById("accept_commission_dialog").style.display = "block";
 
+            // console.log("salam");
+
             NextButtonInCreateBankAccountClickPay = false;
             BankAccountFilled = true;
         } else {
+
+            // console.log("salam2");
+
             try {
                 // Collect data from form
                 const formData = new FormData();
@@ -701,23 +716,42 @@ async function GetAddNewBankAccountHandle(e)
                     formData.append('id', UpdateItemId);
                 }
 
+                // console.log("salam3");
+
                 formData.append('account_title', document.getElementById('account_title').value.replaceAll(",", "").trim());
                 formData.append('account_e_transfer', document.getElementById('account_number').value.replaceAll(",", "").trim());
                 formData.append('account_shaba', document.getElementById('account_clear_code').value.replaceAll(",", "").trim());
-                formData.append('account_b', document.getElementById('currency_value').value.replaceAll(",", "").trim());
+                //formData.append('account_b', document.getElementById('currency_value').value.replaceAll(",", "").trim());
 
-                if (NewBankAccountLocation != "") {
+                // console.log("salam4");
+                // console.log("salam "+NewBankAccountLocation);
+
+                if (NewBankAccountLocation != "")
+                {
                     if (NewBankAccountLocation == "CAD")
+                    {
                         formData.append('account_location', "CA");
+                        formData.append('account_b', document.getElementById('currency_value').value.replaceAll(",", "").trim());
+                    }
                     else if (NewBankAccountLocation == "IRR")
+                    {
                         formData.append('account_location', "IR");
+                        formData.append('account_b', document.getElementById('currency_propose_input').value.replaceAll(",", "").trim());
+                    }
 
                     formData.append('account_currency_type', NewBankAccountLocation);
-                } else {
-                    if (document.getElementById('account_currency_type').value == "CAD") {
+                }
+                else
+                {
+                    if (document.getElementById('account_currency_type').value == "CAD")
+                    {
                         formData.append('account_location', "CA");
-                    } else if (document.getElementById('account_currency_type').value == "IRR") {
+                        formData.append('account_b', document.getElementById('currency_value').value.replaceAll(",", "").trim());
+                    }
+                    else if (document.getElementById('account_currency_type').value == "IRR")
+                    {
                         formData.append('account_location', "IR");
+                        formData.append('account_b', document.getElementById('currency_propose_input').value.replaceAll(",", "").trim());
                     }
                 }
 
@@ -772,7 +806,7 @@ async function GetAddNewBankAccountHandle(e)
     }
     else
     {
-        alert("Please fill in the required fields carefully.");
+        // alert("Please fill in the required fields carefully.");
     }
 }
 
@@ -867,6 +901,21 @@ function clearForm() {
     });
 }
 
+
+function OnChangeBankAccount(e)
+{
+    var currency_account_name = window.document.getElementById("currency_account_name");
+    if(currency_account_name.value == "AddNewBankAccount")
+    {
+        InUpdateMode=false;
+    }
+    else
+    {
+        InUpdateMode=true;
+    }
+}
+
+
 // Function to send data to API
 async function sendBankAccountDataToAPI(formData) {
 
@@ -908,6 +957,40 @@ async function sendBankAccountDataToAPI(formData) {
         return await response.json();
     }
 
+}
+
+
+async function sendBankAccountDataToAPIBalance(e,id,balance) {
+
+    const formData = new FormData();
+    formData.append("id",id);
+    if(window.document.getElementById("currency_account_name").innerText.includes("IR"))
+    {
+        formData.append("account_balace", window.document.getElementById("currency_propose_input").value.replaceAll(",","").replaceAll(".00",""));
+    }
+    else
+    {
+        formData.append("account_balace", window.document.getElementById("currency_value").value.replaceAll(",","").replaceAll(".00",""));
+    }
+
+    if(InUpdateMode==true) {
+        const API_URL = '/api/v1/GetUpdateBankAccountBalance';
+
+        const response = await fetch(API_URL, {
+            headers: {
+                "auth": getAuthCookie('auth')
+            },
+            method: 'POST',
+            body: formData
+        });
+
+        if (!response.ok) {
+            const errorData = await response.json().catch(() => ({}));
+            throw new Error(errorData.status_message || `HTTP error! status: ${response.status}`);
+        }
+
+        return await response.json();
+    }
 }
 
 async function ReadBankAccountDataToAPI(id)
@@ -1009,6 +1092,7 @@ var OrderHaveValue="";
 // }
 
 var MachingOrderId="0";
+var TakeBBLANCE="";
 async function OpenTakeCurrencyDialog(e,order_id,value,opration,most_cad,most_irr)
 {
     MachingOrderId=order_id;
@@ -1035,21 +1119,33 @@ async function OpenTakeCurrencyDialog(e,order_id,value,opration,most_cad,most_ir
 
     if(opration == "Sell") {
 
-        window.document.getElementById("account_number").disabled = true;
-        window.document.getElementById("account_clear_code").disabled = false;
+        window.document.getElementById("account_number").disabled = false;
+        window.document.getElementById("account_clear_code").disabled = true;
         window.document.getElementById("account_currency_type").value="IRR";
+        window.document.getElementById("account_clear_code").value="-";
+
+        document.getElementById('currency_propose_input').value = most_irr;
+        document.getElementById('currency_value').value = most_cad;
 
         window.document.getElementById("NewOrderDialogCommissionBottomFinalPAY").innerText="You Must Pay : "+formatNumberWithCommas(most_irr)+" IRR";
+
+        NewBankAccountLocation = "CAD";
 
         BankAccountAddress.innerText = IRBank;
     }
     else if(opration == "Buy")
     {
-        window.document.getElementById("account_number").disabled = false;
-        window.document.getElementById("account_clear_code").disabled = true;
+        window.document.getElementById("account_number").disabled = true;
+        window.document.getElementById("account_clear_code").disabled = false;
         window.document.getElementById("account_currency_type").value="CAD";
+        window.document.getElementById("account_number").value="-";
+
+        document.getElementById('currency_propose_input').value = most_irr;
+        document.getElementById('currency_value').value = most_cad;
 
         window.document.getElementById("NewOrderDialogCommissionBottomFinalPAY").innerText="You Must Pay : "+formatNumberWithCommas(most_cad)+".00 CAD";
+
+        NewBankAccountLocation = "IRR";
 
         BankAccountAddress.innerText = CABank;
     }

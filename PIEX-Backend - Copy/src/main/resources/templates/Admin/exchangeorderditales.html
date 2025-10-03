@@ -1,0 +1,258 @@
+<head class="insert" th:insert="@{/Admin/Components/empty_header}" />
+
+<!-- partial -->
+<div class="content-wrapper">
+  <div class="page-header">
+    <h3 class="page-title">
+                <span class="page-title-icon bg-gradient-primary text-white mr-2">
+                    <i class="mdi mdi-delta"></i>
+                </span><span th:text="#{label.exchangeorders}"/>
+    </h3>
+  </div>
+
+  <div class="row">
+
+    <!--Right Side Of Content Start-->
+    <div class="col-md-12 grid-margin stretch-card">
+      <div class="card">
+        <div class="card-body">
+
+          <message class="insert" th:insert="@{/Application/Components/message}"/>
+
+          <div class="row">
+            <!-- Account Title -->
+            <div class="col-md-6">
+              <div class="form-group">
+                <label>Order Id : </label>
+                <label th:text="${order.getId()}"/>
+              </div>
+            </div>
+
+            <!-- Account Number -->
+            <div class="col-md-6">
+              <div class="form-group">
+                <label>Datetime : </label>
+                <label th:text="${order.getSubmit_datetime()}"/>
+              </div>
+            </div>
+          </div>
+
+
+          <div class="row">
+            <!-- Account Title -->
+            <div class="col-md-6">
+              <div class="form-group">
+                <label>Opration : </label>
+                <label th:text="${order.getOpration()}"/>
+              </div>
+            </div>
+
+            <!-- Account Number -->
+            <div class="col-md-6">
+              <div class="form-group">
+                <label>Datetime : </label>
+                <label th:text="${order.getEdit_datetime()}"/>
+              </div>
+            </div>
+          </div>
+
+          <div class="row">
+            <!-- Account Title -->
+            <div class="col-md-6">
+              <div class="form-group">
+                <label>CAD Payment : </label>
+                <label th:text="${order.getMostpay_cad()}"/>
+              </div>
+            </div>
+
+            <!-- Account Number -->
+            <div class="col-md-6">
+              <div class="form-group">
+                <label>IRR Payment : </label>
+                <label th:text="${order.getMostpay_irr()}"/>
+              </div>
+            </div>
+          </div>
+
+          <div class="row">
+            <!-- Account Clear Code -->
+            <div class="col-md-6">
+              <div class="form-group">
+                <label>Currency Type : </label>
+                <label th:text="${order.getCurrency_type()}"/>
+              </div>
+            </div>
+
+            <!-- Account Location -->
+            <div class="col-md-6">
+              <div class="form-group">
+                <label>Value : </label>
+                <label th:text="${order.getTotal_value()}"/>
+              </div>
+            </div>
+          </div>
+
+          <div class="row">
+            <!-- Account User Name -->
+            <div class="col-md-6">
+              <div class="form-group">
+                <label>Status : </label>
+                <label th:text="${order.getPayment_status()}"/>
+              </div>
+            </div>
+            <!-- Account Status -->
+            <div class="col-md-6">
+              <div class="form-group">
+                <label>Commission : </label>
+                <label th:text="${order.getComission()}"/>
+              </div>
+            </div>
+          </div>
+
+          <div class="row">
+            <!-- Account User Name -->
+            <div class="col-md-6">
+              <div class="form-group">
+                <label>Seller Recepit Status : </label>
+                <label th:text="${order.isUser_receipt_status()}"/>
+              </div>
+            </div>
+            <!-- Account Status -->
+            <div class="col-md-6">
+              <div class="form-group">
+                <label>Buyer Recepit Status : </label>
+                <label th:text="${order.isSeller_receipt_status()}"/>
+              </div>
+            </div>
+          </div>
+
+          <hr>
+          <br>
+
+          <div class="row">
+            
+            <div class="col-md-6">
+              <div class="form-group">
+                <label>Seller name : </label>
+                <label th:if="${order.getSeller_user_id()!=null}" th:text="${order.getSeller_user_id().getName()}+' '+${order.getSeller_user_id().getFamily()}"/>
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <div class="form-group">
+                <label>Buyer name : </label>
+                <label th:if="${order.getUser_id()!=null}" th:text="${order.getUser_id().getName()}+' '+${order.getUser_id().getFamily()}"/>
+              </div>
+            </div>
+          </div>
+
+
+          <div class="row">
+            
+            <div class="col-md-6" th:if="${order.getSeller_account_id()!=null}">
+              <div class="form-group">
+                <label>Seller E transfer : </label>
+                <label th:text="${order.getSeller_account_id().getE_transfer()}"/>
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <div class="form-group">
+                <label>Buyer E transfer : </label>
+                <label th:if="${order.getAccount_id()!=null}" th:text="${order.getAccount_id().getE_transfer()}"/>
+              </div>
+            </div>
+          </div>
+
+          <div class="row">
+            
+            <div class="col-md-6">
+              <div class="form-group">
+                <label>Seller Phone Number : </label>
+                <label th:if="${order.getSeller_user_id()!=null}" th:text="${order.getSeller_user_id().getPhone()}"/>
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <div class="form-group">
+                <label>Buyer Phone Number : </label>
+                <label th:if="${order.getUser_id()!=null}" th:text="${order.getUser_id().getPhone()}"/>
+              </div>
+            </div>
+          </div>
+
+          <div class="row">
+            
+            <div class="col-md-6" th:if="${order.getSeller_account_id()!=null}" >
+              <div class="form-group">
+                <label>Seller IBAN Number : </label>
+                <label th:text="${order.getSeller_account_id().getShaba()}"/>
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <div class="form-group">
+                <label>Buyer IBAN Number : </label>
+                <label th:if="${order.getAccount_id()!=null}" th:text="${order.getAccount_id().getShaba()}"/>
+              </div>
+            </div>
+          </div>
+
+          <div class="row">
+            
+            <div class="col-md-6">
+              <div class="form-group">
+                <label>Seller Account Location : </label>
+                <label th:if="${order.getSeller_account_id()!=null}" th:text="${order.getSeller_account_id().getAccount_location()}"/>
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <div class="form-group">
+                <label>Buyer Account Location : </label>
+                <label th:if="${order.getAccount_id()!=null}" th:text="${order.getAccount_id().getAccount_location()}"/>
+              </div>
+            </div>
+          </div>
+
+          <hr>
+          <br>
+
+          <div class="row">
+            <div class="col-md-6">
+              <div class="form-group">
+                <img th:if="${order.getSeller_receipt_id() != null}" th:src="@{/Files/}+${order.getSeller_receipt_id().getFile_hash()}"/>
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <div class="form-group">
+                <img th:if="${order.getUser_receipt_id() != null}" th:src="@{/Files/}+${order.getUser_receipt_id().getFile_hash()}"/>
+              </div>
+            </div>
+          </div>
+
+
+
+          <div class="row" style="justify-content: center;">
+            <a th:href="@{/Admin/Panel/ExchangeOrders/CancelByAdmin/}+${order.getId()}" class="col-md-4 btn-danger" style="border-radius: 10px;display: flex;justify-content: center;align-items: center;margin: 0px;padding: 14px;margin: 0px 10px;">
+              Cancel From Admin
+            </a>
+            <a th:href="@{/Admin/Panel/ExchangeOrders/Over/}+${order.getId()}" class="col-md-4 btn-success" style="border-radius: 10px;display: flex;justify-content: center;align-items: center;margin: 0px;padding: 14px;margin: 0px 10px;">
+              Over
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </div>
+    <!--Right Side Of Content End-->
+  </div>
+
+</div>
+<!-- content-wrapper ends -->
+
+
+
+
+<ftr class="insert" th:insert="@{/Admin/Components/empty_footer}" />

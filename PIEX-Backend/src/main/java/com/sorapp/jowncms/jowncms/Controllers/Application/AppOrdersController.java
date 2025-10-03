@@ -39,6 +39,8 @@ public class AppOrdersController
         result.addObject("Orders",Orders);
         result.addObject("title","PIEX | Orders");
 
+        System.out.println("OK");
+
         return result;
     }
 

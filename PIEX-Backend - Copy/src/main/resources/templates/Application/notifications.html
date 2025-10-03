@@ -1,0 +1,64 @@
+<head class="insert" th:insert="@{/Application/Components/panel_header}" />
+
+<div class="content-wrapper">
+    <div class="row ">
+        <div class="col-md-12 grid-margin">
+            <div class="card">
+                <div class="card-body">
+                    <h4 class="card-title">Notifications</h4>
+                    <div class="table-responsive">
+                        <table th:if="${user_notifications.size()>0}" class="table">
+                            <thead>
+                            <tr>
+                                <th> No </th>
+                                <th> Title </th>
+                                <th> Content </th>
+                                <th> Status </th>
+                                <th> Date </th>
+                                <th> Action </th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                                <tr th:each="notification,status:${user_notifications}">
+                                <td th:text="${(status.index + 1 )}"/>
+                                <td th:text="${notification.getTitle()}"/>
+                                <td th:text="${notification.getContent()}"/>
+                                <td>
+                                    <div class="badge badge-outline-success">Seened</div>
+                                </td>
+                                <td th:text='${notification.getDatetime().split(" ")[0]}'/>
+                                <td>
+                                    <div class="dropdown">
+                                        <button type="button" class="btn p-0 hide-arrow" data-bs-toggle="dropdown">
+                                            <i class="mdi mdi-dots-vertical"></i>
+                                        </button>
+                                        <div class="dropdown-menu">
+                                            <a th:attr="data-dialog-text=${notification.getContent()}"  onclick="open_ajax_form_dialog(this, this.getAttribute('data-dialog-text'))" class="dropdown-item">
+                                                <i class="mdi mdi-eye action-menu-item-icon"></i>View
+                                            </a>
+                                            <a th:if="${(!notification.getLink().equals(''))}" class="dropdown-item" target="_blank" th:href="${notification.getLink()}">
+                                                <i class="mdi mdi-link action-menu-item-icon"></i>Link
+                                            </a>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                            </tbody>
+                        </table>
+                        <div th:unless="${user_notifications.size()>0}">
+                            <div style="display: flex;justify-content:center;align-items: center;height: 300px;">
+                                <div style="width: 320px;">
+                                    <img style="display: block;width: 140px;margin: 10px auto;" th:src="@{/Assets/Application/images/task.png}"/>
+                                    <p style="margin: 0px auto;text-align: center;font-size: 15px;">Empty yet</p>
+                                    <p style="margin: 15px auto;text-align: center;font-size: 12px;">You don't have any notifications at this time. When we have important information to share with you, it will appear here.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<ftr class="insert" th:insert="@{/Application/Components/panel_footer}" />

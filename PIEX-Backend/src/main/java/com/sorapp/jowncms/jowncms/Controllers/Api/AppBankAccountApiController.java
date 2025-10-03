@@ -88,6 +88,33 @@ public class AppBankAccountApiController
     }
 
 
+
+    @PostMapping("GetUpdateBankAccountBalance")
+    public ResponseEntity<?> GetAddNewOrder(HttpServletRequest request, HttpServletResponse response,
+                                            @RequestParam String id,@RequestParam String account_balace)
+    {
+
+        //Get add new user
+        boolean result = ExchangeAccountService.GetUpdateAccountBalance(request,Long.parseLong(id),account_balace);
+
+        if(result)
+        {
+            Map<String,String> Result=new HashMap<>();
+            Result.put("status","200");
+            Result.put("status_message","OK");
+            return ResponseEntity.status(HttpStatus.OK).body(Result);
+        }
+        else
+        {
+            Map<String,String> Result=new HashMap<>();
+            Result.put("status","500");
+            Result.put("status_message","Unable to add a new account.");
+            return ResponseEntity.status(HttpStatus.OK).body(Result);
+        }
+
+    }
+
+
     @GetMapping("/GetBankAccountData/{account_id}")
     public ResponseEntity<?> GetBankAccountData(HttpServletRequest request ,@PathVariable String account_id) throws Exception
     {

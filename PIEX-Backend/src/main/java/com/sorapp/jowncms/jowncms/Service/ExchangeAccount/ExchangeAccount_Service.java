@@ -112,7 +112,7 @@ public class ExchangeAccount_Service
                     NAccount.setAccount_status(account_status);
                     NAccount.setAccount_status(account_status);
                     NAccount.setAccount_currency_type(account_currency_type);
-                    NAccount.setAccount_balance(Float.parseFloat(account_balace));
+                    NAccount.setAccount_balance(NAccount.getAccount_balance() + Float.parseFloat(account_balace));
                     NAccount.setAccount_last_edit_datetime(DateTime.GetCurrentDateTime());
 
                     //get add new done
@@ -124,7 +124,42 @@ public class ExchangeAccount_Service
         }
         catch (Exception e)
         {
+            System.out.println("Error : "+e.getMessage());
+        }
 
+        return false;
+    }
+
+
+
+    public boolean GetUpdateAccountBalance(HttpServletRequest request,long id, String account_balace)
+    {
+        try {
+
+            users_tbl UserData = UserAuthApiCheckMiddleware.UserAuth(request);
+
+            if(UserData!=null)
+            {
+                if(!UserData.getStatus().equals("InactiveFromAdmin"))
+                {
+                    //Get create instance
+                    exchange_account_tbl NAccount = ExchangeAccount.GetExchangeAccountById(id);
+                    if(NAccount.getUser_id().getId() == UserData.getId())
+                    {
+                        NAccount.setAccount_balance(NAccount.getAccount_balance() + Float.parseFloat(account_balace));
+                        NAccount.setAccount_last_edit_datetime(DateTime.GetCurrentDateTime());
+
+                        //get add new done
+                        ExchangeAccount.GetUpdateExchangeAccount(NAccount);
+
+                        return true;
+                    }
+                }
+            }
+        }
+        catch (Exception e)
+        {
+            System.out.println("Error : "+e.getMessage());
         }
 
         return false;

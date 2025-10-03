@@ -1,0 +1,58 @@
+<?xml version='1.0' encoding='utf-8'?>
+<!DOCTYPE hibernate-configuration PUBLIC
+        "-//Hibernate/Hibernate Configuration DTD//EN"
+        "http://www.hibernate.org/dtd/hibernate-configuration-3.0.dtd">
+<hibernate-configuration>
+
+    <session-factory>
+        <!-- Database connection properties -->
+        <property name="connection.url">jdbc:mysql://localhost:3306/spring_db?useSSL=false&amp;allowPublicKeyRetrieval=true&amp;serverTimezone=UTC</property>
+        <property name="dialect">org.hibernate.dialect.MySQL8Dialect</property>
+        <property name="connection.username">root</property>
+        <property name="connection.password"></property>
+        <property name="connection.driver_class">com.mysql.cj.jdbc.Driver</property>
+
+        <!-- UTF-8 encoding -->
+        <property name="hibernate.connection.charSet">UTF-8</property>
+        <property name="hibernate.connection.characterEncoding">UTF-8</property>
+        <property name="hibernate.connection.useUnicode">true</property>
+
+        <!-- Hibernate settings -->
+        <property name="show_sql">false</property>
+        <property name="format_sql">true</property>
+        <property name="hbm2ddl.auto">update</property>
+
+        <!-- Connection pool settings -->
+        <property name="hibernate.c3p0.min_size">5</property>
+        <property name="hibernate.c3p0.max_size">20</property>
+        <property name="hibernate.c3p0.timeout">1800</property>
+        <property name="hibernate.c3p0.max_statements">50</property>
+
+        <!-- Entity mappings -->
+        <mapping class="com.sorapp.jowncms.jowncms.Models.users_tbl"/>
+        <mapping class="com.sorapp.jowncms.jowncms.Models.userstype_tbl"/>
+        <mapping class="com.sorapp.jowncms.jowncms.Models.user_verify_tbl"/>
+        <mapping class="com.sorapp.jowncms.jowncms.Models.categories_tbl"/>
+        <mapping class="com.sorapp.jowncms.jowncms.Models.posts_tbl"/>
+        <mapping class="com.sorapp.jowncms.jowncms.Models.store_categories_tbl"/>
+        <mapping class="com.sorapp.jowncms.jowncms.Models.store_tbl"/>
+        <mapping class="com.sorapp.jowncms.jowncms.Models.store_images_tbl"/>
+        <mapping class="com.sorapp.jowncms.jowncms.Models.report_tbl"/>
+        <mapping class="com.sorapp.jowncms.jowncms.Models.reports_tbl"/>
+        <mapping class="com.sorapp.jowncms.jowncms.Models.transcation_tbl"/>
+        <mapping class="com.sorapp.jowncms.jowncms.Models.notifications_tbl"/>
+        <mapping class="com.sorapp.jowncms.jowncms.Models.settings_tbl"/>
+        <mapping class="com.sorapp.jowncms.jowncms.Models.discount_code_tbl"/>
+        <mapping class="com.sorapp.jowncms.jowncms.Models.city_tbl"/>
+        <mapping class="com.sorapp.jowncms.jowncms.Models.file_tbl"/>
+        <mapping class="com.sorapp.jowncms.jowncms.Models.orders_tbl"/>
+        <mapping class="com.sorapp.jowncms.jowncms.Models.kyc_tbl"/>
+        <mapping class="com.sorapp.jowncms.jowncms.Models.exchange_transactions_tbl"/>
+        <mapping class="com.sorapp.jowncms.jowncms.Models.exchange_currency_history_tbl"/>
+        <mapping class="com.sorapp.jowncms.jowncms.Models.exchange_account_tbl"/>
+        <mapping class="com.sorapp.jowncms.jowncms.Models.exchange_orders_tbl"/>
+        <mapping class="com.sorapp.jowncms.jowncms.Models.exchange_orders_backups_tbl"/>
+
+    </session-factory>
+
+</hibernate-configuration>
