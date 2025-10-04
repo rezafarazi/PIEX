@@ -22,5 +22,7 @@ public interface IExchangeTransaction
 
     public List<exchange_transactions_tbl> GetTransactionsByOrderId(long order_id);
 
+    public List<exchange_transactions_tbl> GetInPendingTransactions();
+
     public float GetAllInCheckTransactions(users_tbl user_id, String Currency);
 }

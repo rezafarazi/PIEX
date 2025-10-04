@@ -20,19 +20,28 @@
                         <table th:if="${transactions.size()>0}" class="table">
                             <thead>
                             <tr>
-                                <th th:text="#{label.id}"/>
-                                <th th:text="#{label.name}"/>
-                                <th th:text="#{label.date}"/>
-                                <th th:text="#{label.value}"/>
+                                <th>Name</th>
+                                <th>Currency</th>
+                                <th>DateTime</th>
+                                <th>Status</th>
+                                <th>Value</th>
+                                <th>Description</th>
                             </tr>
                             </thead>
                             <tbody>
 
                             <tr th:each="tarnsaction : ${transactions}">
-                                <td th:text="${tarnsaction.getId()}"/>
-                                <td th:text="${tarnsaction.getUser_id().getName()} +' '+ ${tarnsaction.getUser_id().getFamily()}"/>
-                                <td th:text="${tarnsaction.getDate()}"/>
-                                <td th:text="${tarnsaction.getValue()}"/>
+                                <td th:text="${tarnsaction.getUser_id().getName() + ' ' + tarnsaction.getUser_id().getFamily()}"/>
+                                <td th:text="${tarnsaction.getCurrency()}"/>
+
+                                <td th:switch="${true}">
+                                    <div th:case='${tarnsaction.getStatus().equals("1")}' class="badge badge-outline-success">Approved</div>
+                                    <div th:case='${tarnsaction.getStatus().equals("0")}' class="badge badge-outline-warning">Pending</div>
+                                    <div th:case='${tarnsaction.getStatus().equals("2")}' class="badge badge-outline-danger">Reject</div>
+                                </td>
+
+                                <td th:text="${tarnsaction.gettotalvalue()}"/>
+                                <td th:text="${tarnsaction.getDiscription()}"/>
                             </tr>
 
                             </tbody>

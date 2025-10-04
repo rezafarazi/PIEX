@@ -5,6 +5,8 @@ import com.sorapp.jowncms.jowncms.Middleware.AdminAuthCheckMiddleware;
 import com.sorapp.jowncms.jowncms.Concepts.IFileUpload;
 import com.sorapp.jowncms.jowncms.Service.Category.Category_Service;
 import com.sorapp.jowncms.jowncms.Service.City.City_Service;
+import com.sorapp.jowncms.jowncms.Service.ExchangeAccount.ExchangeAccount_Service;
+import com.sorapp.jowncms.jowncms.Service.ExchangeTransaction.ExchangeTransaction_Service;
 import com.sorapp.jowncms.jowncms.Service.Notification.Notification_Service;
 import com.sorapp.jowncms.jowncms.Service.Post.Post_Service;
 import com.sorapp.jowncms.jowncms.Service.Report.Report_Service;
@@ -31,44 +33,7 @@ public class AdminTransactionsController
 {
 
     @Autowired
-    EncriptService Encription;
-
-    @Autowired
-    Users_Service User_Services;
-
-    @Autowired
-    Category_Service Category_Services;
-
-    @Autowired
-    Post_Service Posts_Services;
-
-    @Autowired
-    City_Service City_Services;
-
-    @Autowired
-    IFileUpload FileUploadRepo;
-
-    @Autowired
-    Setting_Service Setting_Services;
-
-    @Autowired
-    UserType_Service UserType_Services;
-
-    @Autowired
-    Notification_Service Notification_Services;
-
-    @Autowired
-    Transation_Service Transation_Services;
-
-    @Autowired
-    Report_Service Report_Services;
-
-    @Autowired
-    Reports_Service Reports_Services;
-
-    @Value("${FileManagerRoot}")
-    String FileManager;
-
+    ExchangeTransaction_Service ExchangeTransactionsService;
 
 
 
@@ -80,7 +45,8 @@ public class AdminTransactionsController
         ModelAndView response=new ModelAndView();
         response.setViewName("Admin/transactions");
         response.addObject("user_data", AdminAuthCheckMiddleware.user_data);
-        response.addObject("transactions",Transation_Services.GetAllTransations());
+        response.addObject("transactions",ExchangeTransactionsService.GetInPendingTransactions());
+
         return response;
     }
     /****************Transactions End****************/

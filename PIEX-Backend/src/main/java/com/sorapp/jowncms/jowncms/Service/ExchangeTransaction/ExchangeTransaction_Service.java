@@ -84,6 +84,15 @@ public class ExchangeTransaction_Service implements IExchangeTransaction
     }
 
     @Override
+    public List<exchange_transactions_tbl> GetInPendingTransactions()
+    {
+        try(Session session=sessionFactory.openSession())
+        {
+            return session.createQuery("FROM exchange_transactions_tbl EXCHANGE WHERE EXCHANGE.status LIKE '0'").list();
+        }
+    }
+
+    @Override
     public float GetAllInCheckTransactions(users_tbl user_id, String Currency) {
 
         try(Session session=sessionFactory.openSession())
