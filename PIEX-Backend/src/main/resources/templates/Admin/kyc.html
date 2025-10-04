@@ -1,4 +1,4 @@
-<head class="insert" th:insert="@{/Admin/Components/empty_header}" />
+<head class="insert" th:insert="@{Admin/Components/empty_header}" />
 
 
 <!--Send Notification To User Start-->
@@ -10,7 +10,7 @@
         <div class="card-body">
           <h4 class="card-title" style="text-align: center;" th:text="#{label.kyc}"/>
 
-          <message class="insert" th:insert="@{/Application/Components/message}"/>
+          <message class="insert" th:insert="@{Application/Components/message}"/>
 
           <div th:if="${KYC.getFull_name()!=null}">
             <div class="form-group">
@@ -90,6 +90,6 @@
 
 
 
-<hdr class="insert" th:insert="@{/Admin/Components/empty_footer}" />
+<hdr class="insert" th:insert="@{Admin/Components/empty_footer}" />
 
 

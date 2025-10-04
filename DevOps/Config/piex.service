@@ -1,0 +1,11 @@
+[Unit]
+Description= PIEX service
+After=network.target
+
+[Service]
+ExecStart=/usr/bin/java -jar /home/piex/PIEX/PIEX/PIEX-Backend/target/jowncms-0.0.1-SNAPSHOT.war
+Restart=always
+Type=simple
+
+[Install]
+WantedBy=multi-user.target

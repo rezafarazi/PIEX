@@ -1,4 +1,4 @@
-<head class="insert" th:insert="@{/Admin/Components/empty_header}" />
+<head class="insert" th:insert="@{Admin/Components/empty_header}" />
 
 <!--Send Notification To User Start-->
 <div class="content-wrapper" style="height: 100vh;">
@@ -9,7 +9,7 @@
                     <h4 class="card-title" style="text-align: center;" th:text="#{label.notification}"/>
                     <p class="card-description" style="text-align: center;" th:text="#{label.please_fill_under_data}"/>
 
-                    <message class="insert" th:insert="@{/Application/Components/message}"/>
+                    <message class="insert" th:insert="@{Application/Components/message}"/>
 
                     <form class="forms-sample" method="post" action="/Admin/Panel/UserManager/User/SendNotifications/Done">
                         <input type="hidden" th:value="${user_id}" name="user_id"/>
@@ -35,4 +35,4 @@
 <!--Send Notification To User End-->
 
 
-<ftr class="insert" th:insert="@{/Admin/Components/empty_footer}" />
+<ftr class="insert" th:insert="@{Admin/Components/empty_footer}" />
