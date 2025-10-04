@@ -1,0 +1,396 @@
+<head class="insert" th:insert="@{/Application/Components/panel_header}" />
+
+<div class="content-wrapper">
+
+    <message class="insert" th:insert="@{/Application/Components/message}"/>
+
+    <div class="row">
+        <div class="card">
+            <div class="card-body">
+                <h5>Currency Value</h5>
+
+                <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+                <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+                <br>
+
+                <div class="controls">
+                    <div class="form-group">
+                        <label for="currencySelect">Target Currency:</label>
+                        <select id="currencySelect" class="form-control">
+                            <option value="USD" selected>USD - US Dollar</option>
+                            <option value="EUR">EUR - Euro</option>
+                            <option value="GBP">GBP - British Pound</option>
+                            <option value="JPY">JPY - Japanese Yen</option>
+                            <option value="AUD">AUD - Australian Dollar</option>
+                            <option value="CHF">CHF - Swiss Franc</option>
+                            <option value="CNY">CNY - Chinese Yuan</option>
+                            <option value="INR">INR - Indian Rupee</option>
+                            <option value="KRW">KRW - South Korean Won</option>
+                            <option value="MXN">MXN - Mexican Peso</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="timeRange">Time Range:</label>
+                        <select id="timeRange" class="form-control">
+                            <option value="7">Last 7 Days</option>
+                            <option value="30" selected>Last 30 Days</option>
+                            <option value="90">Last 90 Days</option>
+                        </select>
+                    </div>
+                    <div class="form-group" style="display: none;">
+                        <label>&nbsp;</label>
+                        <button id="refreshBtn" class="btn form-control">🔄 Refresh Data</button>
+                    </div>
+                </div>
+
+<!--                <div class="api-info">-->
+<!--                    💡 This demo uses realistic simulated data. In production, connect to live APIs like exchangerate-api.com or fixer.io-->
+<!--                </div>-->
+
+                <div id="loading" class="loading">
+                    <div class="spinner"></div>
+                    <p>Loading exchange rate data...</p>
+                </div>
+
+                <div id="statsGrid" style="display: none;" class="stats-grid">
+                    <div class="stat-card">
+                        <div id="currentRate" class="stat-value">-</div>
+                        <div class="stat-label">Current Rate</div>
+                    </div>
+                    <div class="stat-card">
+                        <div id="highestRate" class="stat-value">-</div>
+                        <div class="stat-label">Period High</div>
+                    </div>
+                    <div class="stat-card">
+                        <div id="lowestRate" class="stat-value">-</div>
+                        <div class="stat-label">Period Low</div>
+                    </div>
+                    <div class="stat-card">
+                        <div id="changePercent" class="stat-value">-</div>
+                        <div class="stat-label">Period Change</div>
+                    </div>
+                    <div class="stat-card">
+                        <div id="avgRate" class="stat-value">-</div>
+                        <div class="stat-label">Average Rate</div>
+                    </div>
+                    <div class="stat-card">
+                        <div id="volatility" class="stat-value">-</div>
+                        <div class="stat-label">Volatility</div>
+                    </div>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="currencyChart"></canvas>
+                </div>
+
+                <script>
+                    // Global variables
+                    let exchangeChart = null;
+                    const elements = {
+                        currencySelect: document.getElementById('currencySelect'),
+                        timeRange: document.getElementById('timeRange'),
+                        refreshBtn: document.getElementById('refreshBtn'),
+                        currencyChart: document.getElementById('currencyChart'),
+                        loading: document.getElementById('loading'),
+                        statsGrid: document.getElementById('statsGrid')
+                    };
+
+                    // Realistic base exchange rates (updated regularly in real apps)
+                    const baseRates = {
+                        'USD': 0.7389,
+                        'EUR': 0.6751,
+                        'GBP': 0.5823,
+                        'JPY': 110.45,
+                        'AUD': 1.0234,
+                        'CHF': 0.6689,
+                        'CNY': 5.2567,
+                        'INR': 61.44,
+                        'KRW': 982.15,
+                        'MXN': 12.67
+                    };
+
+                    // Market volatility by currency (daily standard deviation %)
+                    const volatilityFactors = {
+                        'USD': 0.8, 'EUR': 0.9, 'GBP': 1.2, 'JPY': 0.7,
+                        'AUD': 1.1, 'CHF': 0.6, 'CNY': 0.3, 'INR': 1.0,
+                        'KRW': 0.9, 'MXN': 1.3
+                    };
+
+                    // Initialize
+                    document.addEventListener('DOMContentLoaded', function() {
+                        elements.currencySelect.addEventListener('change', loadExchangeData);
+                        elements.timeRange.addEventListener('change', loadExchangeData);
+                        elements.refreshBtn.addEventListener('click', loadExchangeData);
+                        loadExchangeData();
+                    });
+
+                    // Main data loading function
+                    async function loadExchangeData() {
+                        const currency = elements.currencySelect.value;
+                        const days = parseInt(elements.timeRange.value);
+
+                        showLoading(true);
+
+                        // Simulate API delay
+                        await new Promise(resolve => setTimeout(resolve, 800));
+
+                        try {
+                            const data = generateMarketData(currency, days);
+                            renderChart(data, currency);
+                            updateStatistics(data, currency);
+                            showLoading(false);
+                        } catch (error) {
+                            console.error('Error generating data:', error);
+                            showLoading(false);
+                        }
+                    }
+
+                    // Generate realistic market data
+                    function generateMarketData(currency, days) {
+                        const baseRate = baseRates[currency];
+                        const volatility = volatilityFactors[currency] / 100;
+                        const data = [];
+                        const labels = [];
+
+                        let currentRate = baseRate;
+                        const today = new Date();
+
+                        // Generate historical data
+                        for (let i = days - 1; i >= 0; i--) {
+                            const date = new Date(today);
+                            date.setDate(date.getDate() - i);
+
+                            // Market factors
+                            const randomWalk = (Math.random() - 0.5) * volatility * currentRate;
+                            const weekendEffect = date.getDay() === 0 || date.getDay() === 6 ? 0.3 : 1.0;
+                            const trendComponent = Math.sin(i / (days / 4)) * volatility * currentRate * 0.5;
+                            const meanReversion = (baseRate - currentRate) * 0.05;
+
+                            // Apply market dynamics
+                            const dailyChange = (randomWalk + trendComponent + meanReversion) * weekendEffect;
+                            currentRate = Math.max(currentRate + dailyChange, baseRate * 0.5);
+
+                            labels.push(formatDate(date, days));
+                            data.push({
+                                date: date.toISOString().split('T')[0],
+                                rate: parseFloat(currentRate.toFixed(currency === 'JPY' || currency === 'KRW' ? 2 : 4)),
+                                volume: Math.floor(Math.random() * 1000000) + 500000
+                            });
+                        }
+
+                        // Ensure realistic final rate
+                        data[data.length - 1].rate = baseRate;
+
+                        return { labels, rates: data };
+                    }
+
+                    // Format date based on time range
+                    function formatDate(date, days) {
+                        if (days <= 7) {
+                            return date.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+                        } else if (days <= 30) {
+                            return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+                        } else {
+                            return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+                        }
+                    }
+
+                    // Render chart
+                    function renderChart(data, currency) {
+                        const ctx = elements.currencyChart.getContext('2d');
+
+                        if (exchangeChart) {
+                            exchangeChart.destroy();
+                        }
+
+                        // Create gradients
+                        const gradient = ctx.createLinearGradient(0, 0, 0, 400);
+                        gradient.addColorStop(0, 'rgba(102, 126, 234, 0.4)');
+                        gradient.addColorStop(1, 'rgba(118, 75, 162, 0.05)');
+
+                        const rates = data.rates.map(d => d.rate);
+
+                        exchangeChart = new Chart(ctx, {
+                            type: 'line',
+                            data: {
+                                labels: data.labels,
+                                datasets: [{
+                                    label: `CAD → ${currency}`,
+                                    data: rates,
+                                    borderColor: 'rgba(102, 126, 234, 1)',
+                                    backgroundColor: gradient,
+                                    borderWidth: 3,
+                                    pointRadius: 4,
+                                    pointBackgroundColor: 'rgba(102, 126, 234, 1)',
+                                    pointBorderColor: '#ffffff',
+                                    pointBorderWidth: 2,
+                                    pointHoverRadius: 6,
+                                    pointHoverBorderWidth: 3,
+                                    fill: true,
+                                    tension: 0.35,
+                                    segment: {
+                                        borderColor: function(ctx) {
+                                            const current = ctx.p1.parsed.y;
+                                            const previous = ctx.p0.parsed.y;
+                                            return current > previous ? 'rgba(39, 174, 96, 1)' : 'rgba(231, 76, 60, 1)';
+                                        }
+                                    }
+                                }]
+                            },
+                            options: {
+                                responsive: true,
+                                maintainAspectRatio: false,
+                                animation: {
+                                    duration: 1200,
+                                    easing: 'easeInOutQuart'
+                                },
+                                plugins: {
+                                    title: {
+                                        display: true,
+                                        text: `CAD to ${getCurrencyName(currency)} Exchange Rate`,
+                                        font: { size: 18, weight: 'bold' },
+                                        color: '#2c3e50',
+                                        padding: { bottom: 20 }
+                                    },
+                                    tooltip: {
+                                        mode: 'index',
+                                        intersect: false,
+                                        backgroundColor: 'rgba(0, 0, 0, 0.8)',
+                                        titleColor: '#fff',
+                                        bodyColor: '#fff',
+                                        borderColor: 'rgba(102, 126, 234, 1)',
+                                        borderWidth: 1,
+                                        cornerRadius: 8,
+                                        displayColors: false,
+                                        callbacks: {
+                                            title: function(context) {
+                                                return `Date: ${context[0].label}`;
+                                            },
+                                            label: function(context) {
+                                                const decimals = currency === 'JPY' || currency === 'KRW' ? 2 : 4;
+                                                const rate = context.parsed.y;
+                                                const dataPoint = data.rates[context.dataIndex];
+                                                return [
+                                                    `Rate: 1 CAD = ${rate.toFixed(decimals)} ${currency}`,
+                                                    `Volume: ${dataPoint.volume.toLocaleString()}`
+                                                ];
+                                            }
+                                        }
+                                    },
+                                    legend: {
+                                        position: 'top',
+                                        labels: {
+                                            color: '#2c3e50',
+                                            font: { size: 14, weight: '500' },
+                                            usePointStyle: true,
+                                            pointStyle: 'circle'
+                                        }
+                                    }
+                                },
+                                scales: {
+                                    x: {
+                                        title: {
+                                            display: true,
+                                            text: 'Time Period',
+                                            color: '#7f8c8d',
+                                            font: { size: 14, weight: 'bold' }
+                                        },
+                                        grid: { display: false },
+                                        ticks: { color: '#7f8c8d', maxTicksLimit: 10 }
+                                    },
+                                    y: {
+                                        title: {
+                                            display: true,
+                                            text: `Exchange Rate (${currency})`,
+                                            color: '#7f8c8d',
+                                            font: { size: 14, weight: 'bold' }
+                                        },
+                                        grid: { color: 'rgba(0, 0, 0, 0.05)' },
+                                        ticks: {
+                                            color: '#7f8c8d',
+                                            callback: function(value) {
+                                                const decimals = currency === 'JPY' || currency === 'KRW' ? 2 : 4;
+                                                return value.toFixed(decimals);
+                                            }
+                                        }
+                                    }
+                                },
+                                interaction: {
+                                    mode: 'nearest',
+                                    axis: 'x',
+                                    intersect: false
+                                }
+                            }
+                        });
+                    }
+
+                    // Update statistics
+                    function updateStatistics(data, currency) {
+                        const rates = data.rates.map(d => d.rate);
+                        const current = rates[rates.length - 1];
+                        const first = rates[0];
+                        const highest = Math.max(...rates);
+                        const lowest = Math.min(...rates);
+                        const average = rates.reduce((a, b) => a + b, 0) / rates.length;
+                        const change = ((current - first) / first) * 100;
+
+                        // Calculate volatility (standard deviation)
+                        const variance = rates.reduce((acc, rate) => acc + Math.pow(rate - average, 2), 0) / rates.length;
+                        const volatility = Math.sqrt(variance);
+                        const volatilityPercent = (volatility / average) * 100;
+
+                        const decimals = currency === 'JPY' || currency === 'KRW' ? 2 : 4;
+
+                        // Update UI
+                        document.getElementById('currentRate').textContent = `${current.toFixed(decimals)} ${currency}`;
+                        document.getElementById('highestRate').textContent = `${highest.toFixed(decimals)} ${currency}`;
+                        document.getElementById('lowestRate').textContent = `${lowest.toFixed(decimals)} ${currency}`;
+                        document.getElementById('avgRate').textContent = `${average.toFixed(decimals)} ${currency}`;
+
+                        const changeElement = document.getElementById('changePercent');
+                        changeElement.textContent = `${change >= 0 ? '+' : ''}${change.toFixed(2)}%`;
+                        changeElement.style.color = change >= 0 ? '#27ae60' : '#e74c3c';
+
+                        document.getElementById('volatility').textContent = `${volatilityPercent.toFixed(2)}%`;
+                    }
+
+                    // Show/hide loading
+                    function showLoading(show) {
+                        elements.loading.style.display = show ? 'flex' : 'none';
+                        // elements.statsGrid.style.display = show ? 'none' : 'grid';
+                    }
+
+                    // Get currency name
+                    function getCurrencyName(code) {
+                        const names = {
+                            'USD': 'US Dollar', 'EUR': 'Euro', 'GBP': 'British Pound',
+                            'JPY': 'Japanese Yen', 'AUD': 'Australian Dollar', 'CHF': 'Swiss Franc',
+                            'CNY': 'Chinese Yuan', 'INR': 'Indian Rupee', 'KRW': 'South Korean Won',
+                            'MXN': 'Mexican Peso'
+                        };
+                        return names[code] || code;
+                    }
+
+                    // Add some nice effects
+                    document.addEventListener('DOMContentLoaded', function() {
+                        // Animate stat cards on load
+                        const statCards = document.querySelectorAll('.stat-card');
+                        statCards.forEach((card, index) => {
+                            card.style.opacity = '0';
+                            card.style.transform = 'translateY(20px)';
+                            setTimeout(() => {
+                                card.style.transition = 'all 0.6s ease';
+                                card.style.opacity = '1';
+                                card.style.transform = 'translateY(0)';
+                            }, index * 100);
+                        });
+                    });
+                </script>
+
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<ftr class="insert" th:insert="@{/Application/Components/panel_footer}" />

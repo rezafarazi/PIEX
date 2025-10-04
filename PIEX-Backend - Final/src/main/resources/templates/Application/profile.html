@@ -1,0 +1,139 @@
+<head class="insert" th:insert="@{/Application/Components/panel_header}" />
+
+<div class="content-wrapper">
+
+    <message class="insert" th:insert="@{/Application/Components/message}"/>
+
+    <div class="row">
+        <div class="col-md-6 grid-margin stretch-card">
+            <div class="card">
+                <div class="card-body">
+                    <h4 class="card-title text-center mb-4">Edit Profile</h4>
+                    <p class="card-description text-center">Please fill in account data</p>
+                    <form enctype="multipart/form-data" method="post" class="forms-sample" id="profileForm">
+                        <div class="form-group text-center">
+                            <label for="profileImage" class="d-block">Profile Photo</label>
+                            <img id="profileImagePreview" th:src="@{/Files/}+${profile.getProfile_image_id().getFile_hash()}" alt="Profile Image" class="img-lg rounded-circle mb-2" style="object-fit:cover;max-width:120px;max-height:120px;">
+                            <input type="file" class="form-control mt-2" id="profileImage" name="profileImage" accept="image/*">
+                        </div>
+                        <div class="form-group">
+                            <label for="firstName">First Name</label>
+                            <input th:value="${profile.getName()}" type="text" class="form-control" id="firstName" name="name" placeholder="First Name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="lastName">Last Name</label>
+                            <input th:value="${profile.getFamily()}" type="text" class="form-control" id="lastName" name="family" placeholder="Last Name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="username">Username</label>
+                            <input th:value="${profile.getUsername()}" type="text" class="form-control" id="username" name="username" placeholder="Username" required readonly>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone</label>
+                            <input th:value="${profile.getPhone()}" type="text" class="form-control" id="phone" name="phone" placeholder="Phone number" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input th:value="${profile.getEmail()}" type="email" class="form-control" id="email" name="email" placeholder="Email" required readonly>
+                        </div>
+                        <div class="form-group">
+                            <label for="newPassword">New Password</label>
+                            <input type="password" class="form-control" id="newPassword" name="newPassword" placeholder="New Password">
+                        </div>
+                        <div class="form-group">
+                            <label for="newPassword">Confirm New Password</label>
+                            <input type="password" class="form-control" id="newPassword" name="rnewPassword" placeholder="New Password">
+                        </div>
+                        <button type="submit" class="btn btn-primary me-2">Save Changes</button>
+                        <a href="/User/Panel/Profile/Active2AF" th:if='${profile.getGoogle_auth().equals("")}' type="button" class="btn btn-secondary" id="toggle2FA">Enable Google 2FA</a>
+                        <a href="/User/Panel/Profile/Deactive2AF" th:unless='${profile.getGoogle_auth().equals("")}' type="button" class="btn btn-secondary" id="toggle2FA">Disable Google 2FA</a>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 grid-margin stretch-card">
+            <div class="card">
+                <div class="card-body">
+                    <h4 class="card-title text-center mb-4">Canadian KYC Form</h4>
+                    <p class="card-description text-center">Please fill in your information and upload required documents</p>
+                    <form class="forms-sample" method="post" action="/User/Panel/KYCSubmit" enctype="multipart/form-data">
+                        <div class="form-group">
+                            <label for="kycFullName">Full Name</label>
+                            <input th:value="${KYC.getFull_name()}" type="text" class="form-control" id="kycFullName" name="full_name" placeholder="Full Name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="kycDOB">Date of Birth</label>
+                            <input th:value="${KYC.getBirth_date()}" type="date" class="form-control" id="kycDOB" name="brith_date" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="kycSIN">Social Insurance Number (SIN)</label>
+                            <input th:value="${KYC.getSin()}" type="text" class="form-control" id="kycSIN" name="sin" placeholder="SIN" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="kycAddress">Residential Address</label>
+                            <input th:value="${KYC.getResidential_address()}" type="text" class="form-control" id="kycAddress" name="ra" placeholder="Address" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="kycPhone">Phone Number</label>
+                            <input th:value="${KYC.getPhone()}" type="tel" class="form-control" id="kycPhone" name="phone" placeholder="Phone Number" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="kycEmail">Email</label>
+                            <input th:value="${KYC.getEmail()}" type="email" class="form-control" id="kycEmail" name="email" placeholder="Email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="kycGender">Gender</label>
+                            <select class="form-control" id="kycGender" name="sex" required>
+                                <option value="">Select</option>
+                                <option value="male" th:selected="${KYC.getGender() == 'male'}">Male</option>
+                                <option value="female" th:selected="${KYC.getGender() == 'female'}">Female</option>
+                                <option value="other" th:selected="${KYC.getGender() == 'other'}">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Upload Valid ID (Passport, Driver's License, or PR Card)</label>
+                            <input type="file" name="kycIdDoc" class="file-upload-default" id="kycIdDoc" accept="image/*,application/pdf" required>
+                            <div class="input-group col-xs-12">
+                                <input type="text" class="form-control file-upload-info" disabled placeholder="Upload ID Document">
+                                <span class="input-group-append">
+                            <button class="file-upload-browse btn btn-primary" type="button">Upload</button>
+                          </span>
+                            </div>
+                            <a th:if="${KYC.getUvi_file()!=null}" th:onclick="'open_ajax_form_dialog(this,\'' + @{|/Files/s/${KYC.getUvi_file().getFile_hash()}|} + '\',true)'" style="text-decoration: none; color: #0090e7;" href="javascript:void(0)">Show file ...</a>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Upload Proof of Address (Utility Bill, Bank Statement, etc.)</label>
+                            <input type="file" name="kycAddressDoc" class="file-upload-default" id="kycAddressDoc" accept="image/*,application/pdf" required>
+                            <div class="input-group col-xs-12">
+                                <input type="text" class="form-control file-upload-info" disabled placeholder="Upload Address Document">
+                                <span class="input-group-append">
+                            <button class="file-upload-browse btn btn-primary" type="button">Upload</button>
+                          </span>
+                            </div>
+                            <a th:if="${KYC.getUpoa_file()!=null}" th:onclick="'open_ajax_form_dialog(this,\'' + @{|/Files/s/${KYC.getUpoa_file().getFile_hash()}|} + '\',true)'" style="text-decoration: none; color: #0090e7;" href="javascript:void(0)">Show file ...</a>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Upload Selfie with ID</label>
+                            <input type="file" name="kycSelfie" class="file-upload-default" id="kycSelfie" accept="image/*" required>
+                            <div class="input-group col-xs-12">
+                                <input type="text" class="form-control file-upload-info" disabled placeholder="Upload Selfie">
+                                <span class="input-group-append">
+                            <button class="file-upload-browse btn btn-primary" type="button">Upload</button>
+                          </span>
+                            </div>
+                            <a th:if="${KYC.getuswi_file()!=null}" th:onclick="'open_ajax_form_dialog(this,\'' + @{|/Files/s/${KYC.getuswi_file().getFile_hash()}|} + '\',true)'" style="text-decoration: none; color: #0090e7;" href="javascript:void(0)">Show file ...</a>
+                        </div>
+
+
+                        <button th:if="${!KYC.getStatus().equals('1')}" type="submit" class="btn btn-primary me-2">Submit</button>
+                        <button th:if="${!KYC.getStatus().equals('1')}" type="reset" class="btn btn-dark">Cancel</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<ftr class="insert" th:insert="@{/Application/Components/panel_footer}" />

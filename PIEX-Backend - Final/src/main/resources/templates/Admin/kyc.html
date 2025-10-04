@@ -1,0 +1,95 @@
+<head class="insert" th:insert="@{/Admin/Components/empty_header}" />
+
+
+<!--Send Notification To User Start-->
+<div class="content-wrapper">
+
+  <div class="row">
+    <div class="col-md-11 grid-margin stretch-card" style="margin: 50px auto;">
+      <div class="card">
+        <div class="card-body">
+          <h4 class="card-title" style="text-align: center;" th:text="#{label.kyc}"/>
+
+          <message class="insert" th:insert="@{/Application/Components/message}"/>
+
+          <div th:if="${KYC.getFull_name()!=null}">
+            <div class="form-group">
+              <label for="kycFullName">Full Name</label>
+              <input th:value="${KYC.getFull_name()}" type="text" class="form-control" id="kycFullName" name="full_name" placeholder="Full Name" required readonly>
+            </div>
+            <div class="form-group">
+              <label for="kycDOB">Date of Birth</label>
+              <input th:value="${KYC.getBirth_date()}" type="date" class="form-control" id="kycDOB" name="brith_date" required readonly>
+            </div>
+            <div class="form-group">
+              <label for="kycSIN">Social Insurance Number (SIN)</label>
+              <input th:value="${KYC.getSin()}" type="text" class="form-control" id="kycSIN" name="sin" placeholder="SIN" required readonly>
+            </div>
+            <div class="form-group">
+              <label for="kycAddress">Residential Address</label>
+              <input th:value="${KYC.getResidential_address()}" type="text" class="form-control" id="kycAddress" name="ra" placeholder="Address" required readonly>
+            </div>
+            <div class="form-group">
+              <label for="kycPhone">Phone Number</label>
+              <input th:value="${KYC.getPhone()}" type="tel" class="form-control" id="kycPhone" name="phone" placeholder="Phone Number" required readonly>
+            </div>
+            <div class="form-group">
+              <label for="kycEmail">Email</label>
+              <input th:value="${KYC.getEmail()}" type="email" class="form-control" id="kycEmail" name="email" placeholder="Email" required readonly>
+            </div>
+            <div class="form-group">
+              <label for="kycGender">Gender</label>
+              <select class="form-control" id="kycGender" name="sex" required readonly>
+                <option value="">Select</option>
+                <option value="male" th:selected="${KYC.getGender() == 'male'}">Male</option>
+                <option value="female" th:selected="${KYC.getGender() == 'female'}">Female</option>
+                <option value="other" th:selected="${KYC.getGender() == 'other'}">Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Upload Valid ID (Passport, Driver's License, or PR Card)</label>
+              <iframe th:src="@{|/Files/s/${KYC.getUvi_file().getFile_hash()}|}" style="width: 100%;height: 400px;border:none;outline:none;"></iframe>
+            </div>
+
+            <div class="form-group">
+              <label>Upload Proof of Address (Utility Bill, Bank Statement, etc.)</label>
+              <iframe th:src="@{|/Files/s/${KYC.getUpoa_file().getFile_hash()}|}" style="width: 100%;height: 400px;border:none;outline:none;"></iframe>
+            </div>
+
+            <div class="form-group">
+              <label>Upload Selfie with ID</label>
+              <iframe th:src="@{|/Files/s/${KYC.getuswi_file().getFile_hash()}|}" style="width: 100%;height: 400px;border:none;outline:none;"></iframe>
+            </div>
+
+            <a th:href="@{/Admin/Panel/UserManager/User/KYC/Accept/}+${KYC.getId()}" style="width: 100%;margin: 10px 0px;" class="btn btn-success mr-2" th:text="#{label.accept}"/>
+            <br>
+            <a th:href="@{/Admin/Panel/UserManager/User/KYC/Reject/}+${KYC.getId()}" style="width: 100%;" class="btn btn-danger mr-2" th:text="#{label.reject}"/>
+
+          </div>
+          <div th:unless="${KYC.getFull_name()!=null}">
+            <div style="display: flex;justify-content:center;align-items: center;height: 300px;">
+              <div style="width: 320px;">
+                <img style="display: block;width: 140px;margin: 10px auto;" th:src="@{/Assets/Admin/images/icons/empty.png}"/>
+                <p style="margin: 0px auto;text-align: center;font-size: 15px;">Empty yet</p>
+                <p style="margin: 15px auto;text-align: center;font-size: 12px;">You don't have any KYC at this time. When we have important information to share with you, it will appear here.</p>
+              </div>
+            </div>
+          </div>
+
+
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+<!--Send Notification To User End-->
+
+
+
+
+
+<hdr class="insert" th:insert="@{/Admin/Components/empty_footer}" />
+
+

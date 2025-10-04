@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8" />
+    <title>PIEX Receipt</title>
+    <style type="text/css">
+        body {
+            font-family: Arial, sans-serif;
+            background: white;
+            padding: 0;
+            margin: 0;
+            font-size: 12px;
+        }
+
+        .receipt-container {
+            background: white;
+            width: 280px;
+            border: 1px solid #e0e0e0;
+            margin: 0 auto;
+        }
+
+        .receipt-header {
+            text-align: center;
+            padding: 20px 15px 15px 15px;
+            border-bottom: 2px solid #333;
+        }
+
+        .receipt-header h1 {
+            font-size: 24px;
+            font-weight: bold;
+            color: #333;
+            letter-spacing: 3px;
+            margin: 0 0 4px 0;
+        }
+
+        .subtitle {
+            font-size: 10px;
+            color: #666;
+            font-weight: normal;
+        }
+
+        .receipt-info {
+            padding: 20px 15px 15px 15px;
+        }
+
+        .info-section {
+            margin-bottom: 18px;
+        }
+
+        .section-title {
+            font-size: 11px;
+            font-weight: bold;
+            text-transform: uppercase;
+            color: #333;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 3px;
+        }
+
+        .info-row {
+            margin: 6px 0;
+            font-size: 11px;
+        }
+
+        .info-row table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .info-row td {
+            padding: 3px 0;
+            vertical-align: top;
+        }
+
+        .info-label {
+            font-weight: bold;
+            color: #555;
+            width: 40%;
+        }
+
+        .info-value {
+            font-weight: bold;
+            color: #222;
+            text-align: right;
+            width: 60%;
+        }
+
+        .amount-highlight {
+            font-weight: bold;
+            font-size: 14px;
+            color: #000;
+            border: 1px solid #333;
+            padding: 2px 6px;
+            background: #f9f9f9;
+            display: inline-block;
+        }
+
+        .status-success {
+            background: #000;
+            color: white;
+            padding: 2px 8px;
+            font-size: 10px;
+            font-weight: bold;
+            display: inline-block;
+        }
+
+        .status-pending {
+            background: #666;
+            color: white;
+            padding: 2px 8px;
+            font-size: 10px;
+            font-weight: bold;
+            display: inline-block;
+        }
+
+        .divider {
+            border-top: 1px dashed #999;
+            margin: 15px 0;
+            height: 1px;
+        }
+
+        .footer {
+            padding: 15px;
+            text-align: center;
+            background: #fafafa;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .thank-you {
+            font-size: 14px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .generated-date {
+            font-size: 10px;
+            color: #666;
+            margin-bottom: 6px;
+        }
+
+        .official-receipt {
+            font-size: 9px;
+            color: #999;
+            font-weight: normal;
+        }
+
+        .qr-placeholder {
+            width: 50px;
+            height: 50px;
+            border: 2px solid #333;
+            margin: 10px auto 8px auto;
+            color: #333;
+            font-weight: bold;
+            font-size: 10px;
+            background: white;
+            line-height: 46px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+<div class="receipt-container">
+    <div class="receipt-header">
+        <h1>PIEX</h1>
+        <div class="subtitle">Digital Payment Solution</div>
+    </div>
+
+    <div class="receipt-info">
+        <div class="info-section">
+            <div class="section-title">Transaction Details</div>
+
+            <div class="info-row">
+                <table>
+                    <tr>
+                        <td class="info-label">Order ID:</td>
+                        <td class="info-value" th:text="${orderId}">PIX-001234</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="info-row">
+                <table>
+                    <tr>
+                        <td class="info-label">Name:</td>
+                        <td class="info-value">
+                            <span th:text="${name}">Ahmad</span> <span th:text="${family}">Mohammadi</span>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="info-row">
+                <table>
+                    <tr>
+                        <td class="info-label">Date:</td>
+                        <td class="info-value" th:text="${dateTime}">2024-08-30 14:30</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <div class="info-section">
+            <div class="section-title">Payment Information</div>
+
+            <div class="info-row">
+                <table>
+                    <tr>
+                        <td class="info-label">Amount:</td>
+                        <td class="info-value">
+                            <span class="amount-highlight" th:text="${value}">$1,250.00</span>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="info-row">
+                <table>
+                    <tr>
+                        <td class="info-label">Currency:</td>
+                        <td class="info-value" th:text="${currencyType}">USD</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="info-row">
+                <table>
+                    <tr>
+                        <td class="info-label">Commission:</td>
+                        <td class="info-value" th:text="${commission}">$12.50</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="info-row">
+                <table>
+                    <tr>
+                        <td class="info-label">Equivalent:</td>
+                        <td class="info-value" th:text="${currencyEquivalent}">52,500,000 IRR</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="info-row">
+                <table>
+                    <tr>
+                        <td class="info-label">Status:</td>
+                        <td class="info-value">
+                            <span class="status-success" th:text="${status}">SUCCESS</span>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="footer">
+        <div class="qr-placeholder">QR</div>
+        <div class="thank-you">Thank you!</div>
+        <div class="generated-date">Generated: <span th:text="${generatedDate}">Aug 30, 2024</span></div>
+        <div class="official-receipt">Official Receipt</div>
+    </div>
+</div>
+</body>
+</html>

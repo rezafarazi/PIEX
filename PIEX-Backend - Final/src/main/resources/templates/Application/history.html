@@ -1,0 +1,92 @@
+<head class="insert" th:insert="@{/Application/Components/panel_header}" />
+
+<div class="content-wrapper">
+
+    <message class="insert" th:insert="@{/Application/Components/message}"/>
+
+
+    <div class="row ">
+        <div class="col-md-12 grid-margin">
+            <div class="card">
+                <div class="card-body">
+                    <h4 class="card-title">History</h4>
+                    <div class="table-responsive">
+<!--                        <table th:if="${Orders.size()>0}" class="table">-->
+                        <table class="table">
+                            <thead>
+                            <tr>
+                                <th> Order ID </th>
+                                <th> Date &amp; Time </th>
+                                <th> Type </th>
+                                <th> Currency Pair </th>
+                                <th> Total Value </th>
+                                <th> Status </th>
+                                <th> Commission Fee</th>
+<!--                                <th> Counterparty </th>-->
+<!--                                <th> Action </th>-->
+                            </tr>
+                            </thead>
+                            <tbody>
+
+                                <tr th:each="Order:${Orders}">
+                                    <td th:text="${Order.getId()}"/>
+                                    <td th:text='${Order.getEdit_datetime().split(":")[0]}'/>
+                                    <td th:text="${Order.getOpration()}"/>
+                                    <td th:text="${Order.getCurrency_type()}"/>
+                                    <td th:text="${Order.getTotal_value()}"/>
+                                    <td th:switch="true">
+                                        <div th:case='${Order.getPayment_status().equals("Pending")}' class="badge badge-outline-warning">Pending</div>
+                                        <div th:case='${Order.getPayment_status().equals("Reject")}' class="badge badge-outline-reject">Reject</div>
+                                        <div th:case='${Order.getPayment_status().equals("Check")}' class="badge badge-outline-success">Check</div>
+                                        <div th:case='${Order.getPayment_status().equals("Matched")}' class="badge badge-outline-success">Matched</div>
+                                        <div th:case='${Order.getPayment_status().equals("Over")}' class="badge badge-outline-success">Done</div>
+                                        <div th:case='${Order.getPayment_status().equals("Cancel")}' class="badge badge-outline-danger">Cancel</div>
+                                        <div th:case='${Order.getPayment_status().equals("CancelFromAdmin")}' class="badge badge-outline-danger">Cancel From Adminside</div>
+                                    </td>
+                                    <td th:text="${Order.getComission()}"/>
+<!--                                    <td>-->
+<!--                                        <img th:if="${Order.getSeller_user_id()!=null}" th:title="${Order.getSeller_user_id().getName()}+' '+${Order.getSeller_user_id().getFamily()}" th:src="@{/Files/}+${Order.getSeller_user_id().getProfile_image_id().getFile_hash()}" alt="image">-->
+<!--                                        <img th:if="${Order.getUser_id()!=null}" th:title="${Order.getUser_id().getName()}+' '+${Order.getUser_id().getFamily()}" th:src="@{/Files/}+${Order.getUser_id().getProfile_image_id().getFile_hash()}" alt="image">-->
+<!--                                    </td>-->
+<!--                                    <td>-->
+<!--                                        <div class="dropdown">-->
+<!--                                            <button type="button" class="btn p-0 hide-arrow" data-bs-toggle="dropdown" aria-expanded="false">-->
+<!--                                                <i class="mdi mdi-dots-vertical"></i>-->
+<!--                                            </button>-->
+<!--                                            <div class="dropdown-menu" style="">-->
+<!--                                                <div th:switch="true">-->
+<!--                                                    <a th:case='${Order.getPayment_status().equals("Pending")}' class="dropdown-item" th:href="@{/User/Panel/History/GetPDF/}+${Order.getId()}">-->
+<!--                                                        <i class="mdi mdi-cancel action-menu-item-icon"></i>Cancel-->
+<!--                                                    </a>-->
+<!--                                                    <a th:href="@{/User/Panel/History/GetPDF/}+${Order.getId()}" class="dropdown-item">-->
+<!--                                                        <i class="mdi mdi-pdf-box action-menu-item-icon"></i>Get PDF-->
+<!--                                                    </a>-->
+<!--                                                </div>-->
+<!--                                            </div>-->
+<!--                                        </div>-->
+<!--                                    </td>-->
+                                </tr>
+
+                            </tbody>
+                        </table>
+
+<!--                        <div th:unless="${Orders.size()>0}">-->
+<!--                            <div style="display: flex;justify-content:center;align-items: center;height: 300px;">-->
+<!--                                <div style="width: 320px;">-->
+<!--                                    <img style="display: block;width: 140px;margin: 10px auto;" th:src="@{/Assets/Application/images/task.png}"/>-->
+<!--                                    <p style="margin: 0px auto;text-align: center;font-size: 15px;">Empty yet</p>-->
+<!--                                    <p style="margin: 15px auto;text-align: center;font-size: 12px;">You don't have any History view at this time. When we have important information to share with you, it will appear here.</p>-->
+<!--                                    <a onclick="GetOpenNewOrderDialog(this)" class="nav-link btn btn-success create-new-button" aria-expanded="false">+ Create New Order</a>-->
+<!--                                </div>-->
+<!--                            </div>-->
+<!--                        </div>-->
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<ftr class="insert" th:insert="@{/Application/Components/panel_footer}" />

@@ -1,0 +1,195 @@
+<head class="insert" th:insert="@{/Admin/Components/empty_header}" />
+
+<!-- partial -->
+<div class="content-wrapper">
+  <div class="page-header">
+    <h3 class="page-title">
+                <span class="page-title-icon bg-gradient-primary text-white mr-2">
+                    <i class="mdi mdi-bank"></i>
+                </span><span th:text="#{label.bankaccount}"/>
+    </h3>
+  </div>
+
+  <div class="row">
+    <div class="col-md-12 grid-margin stretch-card">
+      <div class="card">
+        <div class="card-body">
+
+          <message class="insert" th:insert="@{/Application/Components/message}"/>
+
+          <div class="row">
+            <!-- Account Title -->
+            <div class="col-md-6">
+              <div class="form-group">
+                <label>Name : </label>
+                <label th:text="${bankditales.getUser_id().getName()}"/>
+              </div>
+            </div>
+
+            <!-- Account Number -->
+            <div class="col-md-6">
+              <div class="form-group">
+                <label>Last Name : </label>
+                <label th:text="${bankditales.getUser_id().getFamily()}"/>
+              </div>
+            </div>
+          </div>
+
+          <div class="row">
+            <!-- Account Title -->
+            <div class="col-md-6">
+              <div class="form-group">
+                <label>Username : </label>
+                <label th:text="${bankditales.getUser_id().getUsername()}"/>
+              </div>
+            </div>
+
+            <!-- Account Number -->
+            <div class="col-md-6">
+              <div class="form-group">
+                <label>Phone : </label>
+                <label th:text="${bankditales.getUser_id().getPhone()}"/>
+              </div>
+            </div>
+          </div>
+
+          <div class="row">
+            <!-- Account Title -->
+            <div class="col-md-6">
+              <div class="form-group">
+                <label>Account Title : </label>
+                <label th:text="${bankditales.getAccount_title()}"/>
+              </div>
+            </div>
+
+            <!-- Account Number -->
+            <div class="col-md-6">
+              <div class="form-group">
+                <label>E-Transfer : </label>
+                <label th:text="${bankditales.getE_transfer()}"/>
+              </div>
+            </div>
+          </div>
+
+          <div class="row">
+            <!-- Account Clear Code -->
+            <div class="col-md-6">
+              <div class="form-group">
+                <label>IBAN Number : </label>
+                <label th:text="${bankditales.getShaba()}"/>
+              </div>
+            </div>
+
+            <!-- Account Location -->
+            <div class="col-md-6">
+              <div class="form-group">
+                <label>Account Location : </label>
+                <label th:text="${bankditales.getAccount_location()}"/>
+              </div>
+            </div>
+          </div>
+
+          <div class="row">
+            <!-- Account User Name -->
+            <div class="col-md-6">
+              <div class="form-group">
+                <label>Account User Name : </label>
+                <label th:text="${bankditales.getAccount_user_name()}"/>
+              </div>
+            </div>
+
+            <!-- Account Status -->
+            <div class="col-md-6">
+              <div class="form-group">
+                <label>Account Status : </label>
+                <label th:text="${bankditales.getAccount_status()}"/>
+              </div>
+            </div>
+          </div>
+
+          <div class="row">
+            <!-- Account Currency Type -->
+            <div class="col-md-6">
+              <div class="form-group">
+                <label>Currency Type : </label>
+                <label th:text="${bankditales.getAccount_currency_type()}"/>
+              </div>
+            </div>
+
+            <!-- Account Balance -->
+            <div class="col-md-6">
+              <div class="form-group">
+                <label>Account Balance : </label>
+                <label th:text="${bankditales.getAccount_balance_string()}"/>
+              </div>
+            </div>
+          </div>
+
+
+          <div class="row">
+            <div class="col-md-12">
+              <div class="form-group">
+                <label>Receipt Code : </label>
+                <label th:text="${bankditales.getReceipt_code()}"/>
+              </div>
+            </div>
+          </div>
+
+
+          <div class="row" style="display: flex;justify-content: center;align-items: center;">
+<!--            <a th:href="@{/Admin/Panel/BankAccount/Active/}+${bankditales.getId()}" class="col-md-3 btn-success" style="border-radius: 10px;display: flex;justify-content: center;align-items: center;margin: 10px;padding: 14px;">-->
+<!--              Active-->
+<!--            </a>-->
+<!--            <a th:href="@{/Admin/Panel/BankAccount/InActive/}+${bankditales.getId()}" class="col-md-3 btn-danger" style="border-radius: 10px;display: flex;justify-content: center;align-items: center;margin: 10px;padding: 14px;">-->
+<!--              Inactive-->
+<!--            </a>-->
+<!--            <a th:href="@{/Admin/Panel/BankAccount/InActiveFromAdmin/}+${bankditales.getId()}" class="col-md-3 btn-danger" style="border-radius: 10px;display: flex;justify-content: center;align-items: center;margin: 10px;padding: 14px;">-->
+<!--              Inactive From Admin-->
+<!--            </a>-->
+            <a th:href="@{/Admin/Panel/BankAccount/Reject/}+${bankditales.getId()}" class="col-md-3 btn-danger" style="border-radius: 10px;display: flex;justify-content: center;align-items: center;margin: 10px;padding: 14px;">
+              Reject
+            </a>
+            <a th:href="@{/Admin/Panel/BankAccount/Check/}+${bankditales.getId()}" class="col-md-3 btn-success" style="border-radius: 10px;display: flex;justify-content: center;align-items: center;margin: 10px;padding: 14px;">
+              Check
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-md-12 grid-margin stretch-card">
+      <div class="card">
+        <div class="card-body">
+          <form method="post" action="/Admin/Panel/BankAccount/ChnageBalance">
+            <div class="row">
+              <!-- Account Title -->
+              <div class="col-md-12">
+                <div class="form-group">
+                  <input type="hidden" name="account_id" th:value="${bankditales.getId()}">
+                  <label>Account Balance : </label>
+                  <input th:value="${bankditales.getAccount_balance()}" type="number" class="form-control" id="exampleInputUsername1" placeholder="Account Balance" name="balance">
+                </div>
+              </div>
+
+              <div class="col-md-12">
+                <div class="form-group">
+                  <button style="width: 100%;" type="submit" class="btn btn-gradient-primary mr-2" th:text="#{label.edit}"/>
+                </div>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+<!-- content-wrapper ends -->
+
+
+
+
+<ftr class="insert" th:insert="@{/Admin/Components/empty_footer}" />

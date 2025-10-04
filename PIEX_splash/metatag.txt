@@ -1,0 +1,71 @@
+<!-- Language and Content Type -->
+<meta http-equiv="Content-Language" content="en-US"/>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+
+<!-- Viewport settings for mobile responsiveness -->
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"/>
+
+<!-- Favicon settings -->
+<link rel="shortcut icon" type="image/x-icon" href="favicon.ico"/>
+<link rel="icon" type="image/png" href="img/32.png" sizes="32x32"/>
+<link rel="icon" type="image/png" href="img/192.png" sizes="192x192"/>
+
+<!-- SEO Meta Info -->
+<meta name="description" content="PiEx - Innovative online currency exchange platform for secure trading between Canadian Dollar (CAD) and Iranian Rial (IRR)."/>
+<meta name="keywords" content="PiEx, Currency Exchange, CAD IRR, Online Trading, Forex, Secure Transactions, Digital Wallet, Money Transfer, VAYA Media"/>
+<meta name="copyright" content="2025 PiEx - All rights reserved."/>
+<meta itemprop="name" content="PiEx"/>
+<meta itemprop="description" content="PiEx - A secure and user-friendly online platform for currency exchange, powered by VAYA Media."/>
+<meta itemprop="image" content="img/logo.png"/>
+
+<!-- Twitter Meta Tags -->
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="PiEx - Online Currency Exchange"/>
+<meta name="twitter:description" content="Trade Canadian Dollar and Iranian Rial securely with PiEx. Transparent, fast, and reliable exchange platform."/>
+<meta name="twitter:image:src" content="img/logo.png"/>
+<meta name="twitter:image:alt" content="PiEx Logo"/>
+<meta name="twitter:domain" content="https://www.piex.io"/>
+
+<!-- Open Graph Meta Tags -->
+<meta property="og:title" content="PiEx - Secure Online Currency Exchange"/>
+<meta property="og:type" content="website"/>
+<meta property="og:url" content="https://www.piex.io"/>
+<meta property="og:image" content="img/logo.png"/>
+<meta property="og:image:width" content="500"/>
+<meta property="og:image:height" content="500"/>
+<meta property="og:description" content="PiEx is an innovative platform for exchanging Canadian Dollar and Iranian Rial with advanced security, transparent processes, and real-time rates."/>
+<meta property="og:site_name" content="PiEx"/>
+<meta property="og:locale" content="en_US"/>
+<meta property="og:article:author" content="VAYA Media Development Team"/>
+
+<!-- SEO/Generator -->
+<meta name="generator" content="VAYABox CMS by VAYA Media"/>
+<meta name="robots" content="INDEX,FOLLOW"/>
+<meta name="publisher" content="VAYA Media"/>
+<meta name="author" content="VAYA Media Development Team"/>
+
+<!-- Mobile App Configurations -->
+<meta name="theme-color" content="#0a1f44"/>
+<meta name="mobile-web-app-capable" content="yes"/>
+<meta name="apple-touch-fullscreen" content="yes"/>
+<meta name="apple-mobile-web-app-title" content="PiEx"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<link rel="apple-touch-icon" href="img/logo.png" sizes="180x180"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="default"/>
+
+*****************************************************************************************
+
+Other Pages
+<meta name="description" content="[Page Title] - PiEx: Secure online currency exchange between CAD and IRR"/>
+<meta name="keywords" content="[Page Keywords]"/>
+<meta itemprop="description" content="[Page Description]"/>
+<meta itemprop="image" content="[Page Image URL]"/>
+
+<meta name="twitter:description" content="[Page Title] - PiEx"/>
+<meta name="twitter:image:src" content="[Page Image URL]"/>
+<meta name="twitter:image:alt" content="[Page Title]"/>
+
+<meta property="og:title" content="[Page Title] - PiEx"/>
+<meta property="og:url" content="https://www.piex.io/[slug]"/>
+<meta property="og:image" content="[Page Image URL]"/>
+<meta property="og:description" content="[Page Description]"/>
