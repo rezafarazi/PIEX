@@ -33,6 +33,7 @@
                             <tr th:each="tarnsaction : ${transactions}">
                                 <td th:text="${tarnsaction.getUser_id().getName() + ' ' + tarnsaction.getUser_id().getFamily()}"/>
                                 <td th:text="${tarnsaction.getCurrency()}"/>
+                                <td th:text="${tarnsaction.getDatetime()}"/>
 
                                 <td th:switch="${true}">
                                     <div th:case='${tarnsaction.getStatus().equals("1")}' class="badge badge-outline-success">Approved</div>
