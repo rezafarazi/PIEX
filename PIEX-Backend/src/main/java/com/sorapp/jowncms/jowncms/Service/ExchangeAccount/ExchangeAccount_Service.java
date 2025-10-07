@@ -17,12 +17,14 @@ import com.sorapp.jowncms.jowncms.Service.KYC.KYC_Service;
 import com.sorapp.jowncms.jowncms.Service.Setting.Setting_Service;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.json.JSONArray;
 import org.json.JSONObject;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 import org.springframework.web.bind.annotation.RequestParam;
 
 import javax.servlet.http.HttpServletRequest;
+import java.security.AllPermission;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -110,7 +112,6 @@ public class ExchangeAccount_Service
                     NAccount.setAccount_location(account_location);
                     NAccount.setAccount_user_name(aacount_user_name);
                     NAccount.setAccount_status(account_status);
-                    NAccount.setAccount_status(account_status);
                     NAccount.setAccount_currency_type(account_currency_type);
                     NAccount.setAccount_balance(NAccount.getAccount_balance() + Float.parseFloat(account_balace));
                     NAccount.setAccount_last_edit_datetime(DateTime.GetCurrentDateTime());
@@ -179,6 +180,29 @@ public class ExchangeAccount_Service
             {
                 NAccount.setAccount_balance(0);
             }
+
+
+            //Get Check receipts
+            JSONArray AllReceipts = NAccount.getReceipt_code2();
+//            System.out.println(AllReceipts.length());
+
+            // Create a new JSONArray to hold the updated receipts
+            JSONArray updatedReceipts = new JSONArray();
+
+            for (var Receiptt : AllReceipts) {
+                JSONObject Receipt = (JSONObject) Receiptt;
+//                System.out.println("Updating receipt: " + Receipt.get("code"));
+
+                // Update the status and datetime
+                Receipt.put("status", "Done");
+                Receipt.put("datetime", DateTime.GetCurrentDateTime());
+
+                // Add the updated receipt to the new array
+                updatedReceipts.put(Receipt);
+            }
+
+            NAccount.setReceipt_code(updatedReceipts.toString());
+
 
 
             if(Status.equals("Check"))

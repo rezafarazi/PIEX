@@ -128,9 +128,17 @@
 
           <div class="row">
             <div class="col-md-12">
-              <div class="form-group">
-                <label>Receipt Code : </label>
-                <label th:text="${bankditales.getReceipt_code()}"/>
+              <div class="form-group" th:each="receipt : ${bankditales.getReceipt_code2()}">
+                <label>Receipt Codes : </label>
+                <label>
+                  <span>
+                      Code: <span th:text="${receipt.get('code')}"></span> -
+                      Currency: <span th:text="${receipt.get('currency')}"></span> -
+                      Value: <span th:text="${receipt.get('value')}"></span> -
+                      Status: <span th:text="${receipt.get('status')}"></span>
+                  </span>
+                </label>
+                <br>
               </div>
             </div>
           </div>
@@ -170,7 +178,7 @@
                 <div class="form-group">
                   <input type="hidden" name="account_id" th:value="${bankditales.getId()}">
                   <label>Account Balance : </label>
-                  <input th:value="${bankditales.getAccount_balance()}" type="number" class="form-control" id="exampleInputUsername1" placeholder="Account Balance" name="balance">
+                  <input th:value="${bankditales.getAccount_balance_string2()}" type="number" class="form-control" id="exampleInputUsername1" placeholder="Account Balance" name="balance">
                 </div>
               </div>
 

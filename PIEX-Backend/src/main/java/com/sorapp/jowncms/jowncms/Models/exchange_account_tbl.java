@@ -1,11 +1,22 @@
 package com.sorapp.jowncms.jowncms.Models;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.sorapp.jowncms.jowncms.Service.Spliter.Spliter_Service;
 import lombok.Getter;
 import lombok.Setter;
 
 import javax.annotation.Nullable;
 import javax.persistence.*;
+import java.text.NumberFormat;
+import java.text.ParseException;
+import java.util.*;
+
+import com.fasterxml.jackson.core.type.TypeReference;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import org.json.JSONArray;
+
+import java.util.Map;
+import java.util.Collections;
 
 @Entity
 @Table(name = "exchange_account_tbls")
@@ -99,4 +110,25 @@ public class exchange_account_tbl
             return Spliter_Service.formatNumberWithCommas(account_balance);
         }
     }
+
+
+    public int getAccount_balance_string2() {
+        NumberFormat format = NumberFormat.getInstance();
+        try {
+            return format.parse(account_balance+"").intValue();
+        } catch (ParseException e) {
+            return 0;
+        }
+    }
+
+
+    public JSONArray getReceipt_code2()
+    {
+//        System.out.println(receipt_code.toString());
+        JSONArray Result=new JSONArray(receipt_code.toString());
+//        System.out.println("Count is : "+Result.length());
+        return Result;
+    }
+
+
 }

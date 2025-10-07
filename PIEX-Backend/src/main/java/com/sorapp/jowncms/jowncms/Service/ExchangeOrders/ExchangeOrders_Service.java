@@ -15,6 +15,7 @@ import com.sorapp.jowncms.jowncms.Service.KYC.KYC_Service;
 import com.sorapp.jowncms.jowncms.Service.Setting.Setting_Service;
 import org.apache.catalina.User;
 import org.aspectj.weaver.ast.Or;
+import org.json.JSONArray;
 import org.json.JSONObject;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
@@ -74,7 +75,29 @@ public class ExchangeOrders_Service
 
             //Get account
             exchange_account_tbl account = ExchangeAccountRepo.GetExchangeAccountById(Long.parseLong(currency_account_name));
-            account.setReceipt_code(receiptnumber);
+            JSONArray JReceipts;
+            JSONObject JReceipt;
+            try
+            {
+                JReceipts = new JSONArray(account.getReceipt_code());
+                JReceipt=new JSONObject();
+                JReceipt.put("code",receiptnumber);
+                JReceipt.put("currency",currency_type);
+                JReceipt.put("value",currency_value);
+                JReceipt.put("status","WaitForAdminCheck");
+            }
+            catch (Exception e)
+            {
+                JReceipts = new JSONArray();
+                JReceipt=new JSONObject();
+                JReceipt.put("code",receiptnumber);
+                JReceipt.put("currency",currency_type);
+                JReceipt.put("value",currency_value);
+                JReceipt.put("status","Wait");
+            }
+            JReceipts.put(JReceipt);
+
+            account.setReceipt_code(JReceipts.toString());
             ExchangeAccountRepo.GetUpdateExchangeAccount(account);
 
 

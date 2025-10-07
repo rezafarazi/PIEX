@@ -22,8 +22,8 @@ public class Mail
             mailSender.setHost("mail12.ezhostingserver.com");
             mailSender.setPort(587);
 
-            mailSender.setUsername("noreply@boomcam.live");
-            mailSender.setPassword("CHANGE_ME_SMTP_PASSWORD");
+            mailSender.setUsername("noreply@piexchange.ca");
+            mailSender.setPassword("Lu7/\\&V20h");
 
             Properties props = mailSender.getJavaMailProperties();
             props.put("mail.transport.protocol", "smtp");
@@ -35,7 +35,7 @@ public class Mail
             message.setTo(to);
             message.setSubject(subject);
             message.setText(text);
-            message.setFrom("NoReply@boomcam.live");
+            message.setFrom("NoReply@piexchange.ca");
 
             mailSender.send(message);
         }
