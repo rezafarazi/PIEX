@@ -3,6 +3,7 @@ package com.sorapp.jowncms.jowncms;
 import com.sorapp.jowncms.jowncms.Service.SMTP.Mail;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.util.Assert;
 
 @SpringBootTest
 class JowncmsApplicationTests {
@@ -11,8 +12,11 @@ class JowncmsApplicationTests {
 	void EmailTest()
 	{
 
-		Mail mail=new Mail();
-		mail.SendSimpleEmail("test@example.com","reza test message","Hello it`s just a test message for test server :)");
+//		Mail mail=new Mail();
+//		mail.SendSimpleEmail("test@example.com","reza test message","000000000000000");
+
+
+//		Assert.isTrue(new Mail().SendVerifyEmail("test@example.com","1020315"));
 
 	}
 

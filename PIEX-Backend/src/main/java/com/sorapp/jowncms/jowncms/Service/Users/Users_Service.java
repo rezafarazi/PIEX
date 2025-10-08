@@ -139,8 +139,8 @@ public class Users_Service implements IUser
         String VerifyCode = new Random().nextInt(10000,99999)+"";
 
         //Send verify email
-        System.out.println("VVVV : "+VerifyCode);
-        MailSender.SendSimpleEmail(UserData.getEmail(),"Verify","PIEX Verify Code is : "+VerifyCode);
+//        System.out.println("VVVV : "+VerifyCode);
+        MailSender.SendVerifyEmail(UserData.getEmail(),VerifyCode);
 
         //Add verify code to database
         new UserVerify_Service(sessionFactory).NewUserVerifyCode(
@@ -292,8 +292,9 @@ public class Users_Service implements IUser
         String VerifyCode = new Random().nextInt(10000,99999)+"";
 
         //Send verify email
-        System.out.println("VVVV : "+VerifyCode);
-        MailSender.SendSimpleEmail(UserData.getEmail(),"Verify","PIEX Verify Code is : "+VerifyCode);
+//        System.out.println("VVVV : "+VerifyCode);
+//        MailSender.SendSimpleEmail(UserData.getEmail(),"Verify","PIEX Verify Code is : "+VerifyCode);
+        MailSender.SendVerifyEmail(UserData.getEmail(),VerifyCode);
 
 
         //Add verify code to database
