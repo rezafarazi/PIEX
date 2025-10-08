@@ -1100,3 +1100,18 @@ marquee
 {
     display: flow !important;
 }
+
+
+@media screen and (max-width: 550px)
+{
+    .navbar .navbar-menu-wrapper .navbar-nav .nav-item .nav-link.create-new-button {
+
+        width: 80%;
+        font-size: 9px;
+        display: flex;
+        align-items:center;
+        justify-content: center;
+
+    }
+
+}
