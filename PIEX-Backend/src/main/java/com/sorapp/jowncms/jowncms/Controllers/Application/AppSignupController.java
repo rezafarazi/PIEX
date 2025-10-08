@@ -58,6 +58,12 @@ public class AppSignupController
     {
         ModelAndView response=new ModelAndView();
 
+        if(username.length() > 20)
+        {
+            response.setViewName("redirect:/Signup?message=Your username is too long. Please choose a shorter username.");
+            return response;
+        }
+
         if(UserService.GetCheckUserExist(username,email))
         {
             response.setViewName("redirect:/Signup?message=Username or email already exists.");
