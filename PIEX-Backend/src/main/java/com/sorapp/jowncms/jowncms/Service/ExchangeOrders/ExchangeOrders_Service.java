@@ -15,6 +15,7 @@ import com.sorapp.jowncms.jowncms.Service.KYC.KYC_Service;
 import com.sorapp.jowncms.jowncms.Service.Setting.Setting_Service;
 import org.apache.catalina.User;
 import org.aspectj.weaver.ast.Or;
+import org.jboss.jandex.Main;
 import org.json.JSONArray;
 import org.json.JSONObject;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -181,6 +182,7 @@ public class ExchangeOrders_Service
             MainTransaction.setStatus("0");
             MainTransaction.setUser_id(UserData);
             MainTransaction.setOrder_id(NOrder);
+            MainTransaction.setReceipt_code(receiptnumber);
 
             if(opration.equals("Sell"))
             {
@@ -206,6 +208,7 @@ public class ExchangeOrders_Service
             CommissionTransaction.setUser_id(UserData);
             CommissionTransaction.setOrder_id(NOrder);
             CommissionTransaction.setDiscription("Commission");
+            CommissionTransaction.setReceipt_code(receiptnumber);
 
             if(opration.equals("Sell"))
             {

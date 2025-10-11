@@ -34,6 +34,10 @@ public class exchange_transactions_tbl
     String payment_method;
 
     @Nullable
+    @Column(length = 20000)
+    String receipt_code;
+
+    @Nullable
     String discription;
 
     @ManyToOne

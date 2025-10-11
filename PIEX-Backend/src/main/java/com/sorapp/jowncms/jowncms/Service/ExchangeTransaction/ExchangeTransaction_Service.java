@@ -56,6 +56,15 @@ public class ExchangeTransaction_Service implements IExchangeTransaction
     }
 
     @Override
+    public List<exchange_transactions_tbl> GetTransactionsFromReceiptCode(String receipt_code)
+    {
+        try(Session session=sessionFactory.openSession())
+        {
+            return session.createQuery("FROM exchange_transactions_tbl EXCHANGE WHERE EXCHANGE.receipt_code LIKE :code").setParameter("code",receipt_code).list();
+        }
+    }
+
+    @Override
     public List<exchange_transactions_tbl> GetTransactions4LatestFromUserSide(int user_id) {
         try(Session session=sessionFactory.openSession())
         {
@@ -90,6 +99,22 @@ public class ExchangeTransaction_Service implements IExchangeTransaction
         {
             return session.createQuery("FROM exchange_transactions_tbl EXCHANGE WHERE EXCHANGE.status LIKE '0'").list();
         }
+    }
+
+    @Override
+    public boolean GetCheckTransactionsCheckVerifedOrNot(long bank_account_id)
+    {
+        try(Session session=sessionFactory.openSession())
+        {
+            List<exchange_transactions_tbl> AllTransactions = session.createQuery("FROM exchange_transactions_tbl EXCHANGE WHERE EXCHANGE.status LIKE '0' AND (EXCHANGE.order_id.account_id.id = :bank OR EXCHANGE.order_id.seller_account_id.id = :bank)").setParameter("bank", bank_account_id).list();
+
+            if(AllTransactions.size() < 0)
+            {
+                return false;
+            }
+        }
+
+        return true;
     }
 
     @Override

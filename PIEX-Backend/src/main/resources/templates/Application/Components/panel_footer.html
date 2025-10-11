@@ -156,9 +156,94 @@
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="account_clear_code">IBAN Number</label>
-                                    <input type="text" class="form-control dialog_input" id="account_clear_code"
-                                           placeholder='e.g., “IR820540102680020817909002”'>
+                                    <input
+                                            type="text"
+                                            class="form-control"
+                                            id="account_clear_code"
+                                            placeholder="IR00 0000 0000 0000 0000 0000 00"
+                                            maxlength="29"
+                                            required
+                                    >
+                                    <small class="form-text text-muted">Format: IR00 0000 0000 0000 0000 0000 00</small>
                                 </div>
+                                <style>
+                                    .form-group {
+                                        margin-bottom: 1.5rem;
+                                    }
+
+                                    label {
+                                        font-weight: 500;
+                                        margin-bottom: 0.5rem;
+                                        color: #333;
+                                    }
+
+                                    .form-control {
+                                        border: 1px solid #ced4da;
+                                        border-radius: 0.25rem;
+                                        padding: 0.375rem 0.75rem;
+                                        font-size: 1rem;
+                                    }
+
+                                    .form-control:focus {
+                                        border-color: #80bdff;
+                                        outline: 0;
+                                        box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+                                    }
+
+                                    .form-control:disabled {
+                                        background-color: #e9ecef;
+                                        opacity: 1;
+                                        color: #6c757d;
+                                        cursor: not-allowed;
+                                    }
+
+                                    .form-text {
+                                        display: block;
+                                        margin-top: 0.25rem;
+                                        font-size: 0.875em;
+                                        color: #6c757d;
+                                    }
+                                </style>
+
+                                <script>
+                                    const ibanInput = document.getElementById('account_clear_code');
+
+                                    ibanInput.addEventListener('input', function(e) {
+                                        let value = e.target.value.toUpperCase().replace(/\s/g, '');
+
+                                        if (e.target.disabled) {
+                                            return;
+                                        }
+
+                                        if (value === '') {
+                                            e.target.value = '';
+                                            return;
+                                        }
+
+                                        if (!value.startsWith('IR')) {
+                                            value = 'IR' + value;
+                                        }
+
+                                        let match = value.match(/^IR(\d*)/);
+                                        if (!match) {
+                                            e.target.value = 'IR';
+                                            return;
+                                        }
+
+                                        let digits = match[1].slice(0, 24);
+                                        value = 'IR' + digits;
+
+                                        if (value.length > 4) {
+                                            let formatted = value.slice(0, 4);
+                                            for (let i = 4; i < value.length; i += 4) {
+                                                formatted += ' ' + value.slice(i, i + 4);
+                                            }
+                                            e.target.value = formatted;
+                                        } else {
+                                            e.target.value = value;
+                                        }
+                                    });
+                                </script>
                             </div>
 
                         </div>

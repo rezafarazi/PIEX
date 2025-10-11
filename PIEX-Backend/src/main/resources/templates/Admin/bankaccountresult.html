@@ -53,7 +53,24 @@
                   <td th:text="${Account.getAccount_user_name()}"/>
                   <td th:text="${Account.getAccount_currency_type()}"/>
                   <td th:text="${Account.getAccount_balance_string()}"/>
-                  <td th:text="${Account.getAccount_status()}"/>
+
+
+                  <td th:switch="${Account.getAccount_status()}">
+                    <!--                                        <div th:case="'Active'" class="badge badge-outline-success">Active</div>-->
+                    <!--                                        <div th:case="'Check'" class="badge badge-outline-success">Check</div>-->
+                    <!--                                        <div th:case="'Inactive'" class="badge badge-outline-warning">Inactive</div>-->
+                    <!--                                        <div th:case="'InactiveFromAdmin'" class="badge badge-outline-danger">InactiveFromAdmin</div>-->
+                    <!--                                        <div th:case="'WaitForAdminCheck'" class="badge badge-outline-info">WaitForAdminCheck</div>-->
+                    <!--                                        <div th:case="*" class="badge badge-outline-secondary">Unknown</div>-->
+                    <div th:case="'Active'" class="badge badge-outline-success">Active</div>
+                    <div th:case="'Check'" class="badge badge-outline-primary">Check</div>
+                    <div th:case="'Inactive'" class="badge badge-outline-warning">Inactive</div>
+                    <div th:case="'InactiveFromAdmin'" class="badge badge-outline-danger">Deactivate</div>
+                    <div th:case="'WaitForAdminCheck'" class="badge badge-outline-info">Pending</div>
+                    <div th:case="*" class="badge badge-outline-secondary">Unknown</div>
+                  </td>
+
+
                   <td>
                     <i th:onclick="Open_Link_Dialog(this, window.location.protocol + '//' + window.location.host + '/Admin/Panel/BankAccount/[[${Account.getId()}]]')"><i class="mdi mdi-table-edit" style="font-size: 20px;cursor: pointer;"></i></i>
                   </td>

@@ -234,6 +234,132 @@ public class ExchangeAccount_Service
     }
 
 
+
+
+    public boolean GetChangeStatus(long bankid,String receipt,String Status)
+    {
+        try
+        {
+            List<exchange_transactions_tbl> Transactions =  ExchnageTransaction.GetTransactionsFromReceiptCode(receipt);
+
+            if(Transactions.size() <= 0)
+            {
+                return false;
+            }
+
+            for (int i = 0; i < Transactions.size(); i++)
+            {
+                exchange_transactions_tbl UTransaction=Transactions.get(i);
+
+                if(Status.equals("Check"))
+                {
+                    UTransaction.setStatus("1");
+                }
+                else if(Status.equals("Reject"))
+                {
+                    UTransaction.setStatus("2");
+                }
+
+                ExchnageTransaction.GetSubmitTransaction(UTransaction);
+            }
+
+            System.out.println("OK1");
+
+            //Get create instance
+            exchange_account_tbl NAccount = ExchangeAccount.GetExchangeAccountById(bankid);
+            NAccount.setAccount_last_edit_datetime(DateTime.GetCurrentDateTime());
+
+            System.out.println("OK2");
+
+            if(Status.equals("Check"))
+            {
+                //Get Check receipts
+                JSONArray AllReceipts = NAccount.getReceipt_code2();
+
+                // Create a new JSONArray to hold the updated receipts
+                JSONArray updatedReceipts = new JSONArray();
+
+                for (var Receiptt : AllReceipts) {
+                    JSONObject Receipt = (JSONObject) Receiptt;
+//                System.out.println("Updating receipt: " + Receipt.get("code"));
+
+                    if(((JSONObject) Receiptt).get("code").equals(receipt))
+                    {
+                        // Update the status and datetime
+                        Receipt.put("status", "Done");
+                        Receipt.put("datetime", DateTime.GetCurrentDateTime());
+
+                        // Add the updated receipt to the new array
+                        updatedReceipts.put(Receipt);
+                    }
+                }
+
+                NAccount.setReceipt_code(updatedReceipts.toString());
+            }
+            else if(Status.equals("Reject"))
+            {
+                //Get Check receipts
+                JSONArray AllReceipts = NAccount.getReceipt_code2();
+
+                // Create a new JSONArray to hold the updated receipts
+                JSONArray updatedReceipts = new JSONArray();
+
+                for (var Receiptt : AllReceipts) {
+                    JSONObject Receipt = (JSONObject) Receiptt;
+//                System.out.println("Updating receipt: " + Receipt.get("code"));
+                    if(((JSONObject) Receiptt).get("code").equals(receipt))
+                    {
+                        // Update the status and datetime
+                        Receipt.put("status", "Rejected");
+                        Receipt.put("datetime", DateTime.GetCurrentDateTime());
+                        updatedReceipts.put(Receipt);
+                    }
+                }
+
+                NAccount.setReceipt_code(updatedReceipts.toString());
+
+                float SumAllTransactions = 0;
+                for (int i = 0; i < Transactions.size(); i++) {
+                    if(!Transactions.get(i).getDiscription().equals("Commission")){
+                        SumAllTransactions+=Float.parseFloat(Transactions.get(i).gettotalvalue());
+                    }
+                }
+
+                NAccount.setAccount_balance(NAccount.getAccount_balance() - SumAllTransactions);
+            }
+
+            System.out.println("OK3");
+
+            //Get Check all transactions
+            if(ExchnageTransaction.GetCheckTransactionsCheckVerifedOrNot(NAccount.getId()))
+            {
+                NAccount.setAccount_status("Active");
+            }
+            else
+            {
+                NAccount.setAccount_status("Pending");
+            }
+
+            System.out.println("OK4");
+            System.out.println("RECEIPT : "+NAccount.getReceipt_code());
+
+            //get add new done
+            ExchangeAccount.GetUpdateExchangeAccount(NAccount);
+
+            System.out.println("OK5");
+
+            return true;
+        }
+        catch (Exception e)
+        {
+            System.out.println("Error When Check BankPayment : "+e.getMessage());
+        }
+
+        return false;
+    }
+
+
+
     public boolean GetChangeBalance(HttpServletRequest request,long id,float Nbalance)
     {
         try {

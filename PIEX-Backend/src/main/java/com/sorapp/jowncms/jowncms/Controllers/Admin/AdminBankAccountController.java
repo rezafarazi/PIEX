@@ -105,10 +105,32 @@ public class AdminBankAccountController
     }
 
 
-    @GetMapping("/BankAccount/Check/{id}")
-    public String CheckAccount(@PathVariable String id)
+//    @GetMapping("/BankAccount/Check/{id}")
+//    public String CheckAccount(@PathVariable String id)
+//    {
+//        boolean result = ExchangeAccountService.GetChangeStatus(Long.parseLong(id),"Check");
+//        if (result)
+//        {
+//            return "redirect:/Admin/Panel/BankAccount/" + id + "?message=Operation completed successfully.";
+//        }
+//        else
+//        {
+//            return "redirect:/Admin/Panel/BankAccount/" + id + "?message=Error When Submit Check.";
+//        }
+//    }
+//
+//    @GetMapping("/BankAccount/Reject/{id}")
+//    public String RejectAccount(@PathVariable String id)
+//    {
+//        ExchangeAccountService.GetChangeStatus(Long.parseLong(id),"Reject");
+//        return "redirect:/Admin/Panel/BankAccount/"+id+"?message=Operation completed successfully.";
+//    }
+
+
+    @GetMapping("/BankAccount/Check/{id}/{receipt}")
+    public String CheckAccount(@PathVariable String id,@PathVariable String receipt)
     {
-        boolean result = ExchangeAccountService.GetChangeStatus(Long.parseLong(id),"Check");
+        boolean result = ExchangeAccountService.GetChangeStatus(Long.parseLong(id),receipt,"Check");
         if (result)
         {
             return "redirect:/Admin/Panel/BankAccount/" + id + "?message=Operation completed successfully.";
@@ -119,10 +141,10 @@ public class AdminBankAccountController
         }
     }
 
-    @GetMapping("/BankAccount/Reject/{id}")
-    public String RejectAccount(@PathVariable String id)
+    @GetMapping("/BankAccount/Reject/{id}/{receipt}")
+    public String RejectAccount(@PathVariable String id,@PathVariable String receipt)
     {
-        ExchangeAccountService.GetChangeStatus(Long.parseLong(id),"Reject");
+        boolean result = ExchangeAccountService.GetChangeStatus(Long.parseLong(id),receipt,"Check");
         return "redirect:/Admin/Panel/BankAccount/"+id+"?message=Operation completed successfully.";
     }
 
