@@ -60,6 +60,8 @@ public class exchange_account_tbl
     float account_balance;
 
     @Nullable
+    @Lob
+    @Column(columnDefinition = "LONGTEXT")
     String receipt_code;
 
     @ManyToOne

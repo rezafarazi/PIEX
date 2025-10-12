@@ -1098,7 +1098,7 @@ marquee
 
 .d-md-flex
 {
-    display: flow !important;
+    overflow: hidden;
 }
 
 
