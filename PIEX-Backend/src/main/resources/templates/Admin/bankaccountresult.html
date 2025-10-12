@@ -55,7 +55,7 @@
                   <td th:text="${Account.getAccount_balance_string()}"/>
 
 
-                  <td th:switch="${Account.getAccount_status()}">
+                  <td th:switch="${Account?.getAccount_status}">
                     <!--                                        <div th:case="'Active'" class="badge badge-outline-success">Active</div>-->
                     <!--                                        <div th:case="'Check'" class="badge badge-outline-success">Check</div>-->
                     <!--                                        <div th:case="'Inactive'" class="badge badge-outline-warning">Inactive</div>-->

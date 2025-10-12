@@ -104,14 +104,12 @@ public class ExchangeTransaction_Service implements IExchangeTransaction
     @Override
     public boolean GetCheckTransactionsCheckVerifedOrNot(long bank_account_id) {
         try (Session session = sessionFactory.openSession()) {
-            List<exchange_transactions_tbl> unverifiedTransactions = session.createQuery(
-                            "FROM exchange_transactions_tbl EXCHANGE WHERE EXCHANGE.status = '0' " +
-                                    "AND (EXCHANGE.order_id.account_id.id = :bank OR EXCHANGE.order_id.seller_account_id.id = :bank)")
-                    .setParameter("bank", bank_account_id)
-                    .list();
+            List<exchange_transactions_tbl> result = session.createQuery("FROM exchange_transactions_tbl EXCHANGE WHERE EXCHANGE.status LIKE '0' AND ( EXCHANGE.order_id.account_id.id = :bank_account_id OR EXCHANGE.order_id.seller_account_id.id = :bank_account_id )").setParameter("bank_account_id",bank_account_id).list();;
+
+            System.out.println("Result  : "+result.size());
 
             // If there are any unverified transactions (status = '0'), return false
-            if (unverifiedTransactions.size() > 0) {
+            if (result.size() > 1) {
                 return false;
             }
 

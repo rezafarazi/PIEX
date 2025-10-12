@@ -306,10 +306,10 @@ public class ExchangeOrders_Service
             //Get order
             exchange_orders_tbl Order = ExchangeOrderRepo.GetOrder(Long.parseLong(OrderId));
 
-            if(!Order.getSeller_account_id().getAccount_status().equals("Check") || !Order.getAccount_id().getAccount_status().equals("Check"))
-            {
-                return false;
-            }
+//            if((!Order.getSeller_account_id().getAccount_status().equals("Check") && !Order.getAccount_id().getAccount_status().equals("Check")) || (!Order.getSeller_account_id().getAccount_status().equals("Active") && !Order.getAccount_id().getAccount_status().equals("Active")))
+//            {
+//                return false;
+//            }
 
             if(UserData.getUser_type().equals("ADMIN"))
             {
@@ -581,6 +581,37 @@ public class ExchangeOrders_Service
 
 
 
+        //Get Update receipt code in Bank Account
+        exchange_account_tbl ExchangeAccount = ExchangeAccountRepo.GetExchangeAccountById(BankAccountId);
+        JSONArray JReceipts;
+        JSONObject JReceipt;
+        try
+        {
+            JReceipts = new JSONArray(ExchangeAccount.getReceipt_code());
+            JReceipt=new JSONObject();
+            JReceipt.put("code",receipt_code);
+            JReceipt.put("currency",(Order.getOpration().equals("Sell"))?"IRR":"CAD");
+            JReceipt.put("value",(Order.getOpration().equals("Sell"))?Order.getMostpay_irr():Order.getMostpay_cad());
+            JReceipt.put("status","WaitForAdminCheck");
+        }
+        catch (Exception e)
+        {
+            JReceipts = new JSONArray();
+            JReceipt=new JSONObject();
+            JReceipt.put("code",receipt_code);
+            JReceipt.put("currency",(Order.getOpration().equals("Sell"))?"IRR":"CAD");
+            JReceipt.put("value",(Order.getOpration().equals("Sell"))?Order.getMostpay_irr():Order.getMostpay_cad());
+            JReceipt.put("status","Wait");
+        }
+        JReceipts.put(JReceipt);
+
+        ExchangeAccount.setReceipt_code(JReceipts.toString());
+        ExchangeAccountRepo.GetUpdateExchangeAccount(ExchangeAccount);
+
+
+
+
+
         //Get Transaction
         exchange_transactions_tbl MainTransaction=new exchange_transactions_tbl();
         MainTransaction.setDatetime(DateTime.GetCurrentDateTime());
@@ -589,18 +620,25 @@ public class ExchangeOrders_Service
         MainTransaction.setStatus("0");
         MainTransaction.setUser_id(UserData);
         MainTransaction.setOrder_id(Order);
+        MainTransaction.setReceipt_code(receipt_code);
 
         if(Order.getOpration().equals("Sell"))
         {
             MainTransaction.setTotal_value(Float.parseFloat(Order.getMostpay_irr()));
             MainTransaction.setCurrency("IRR");
             MainTransaction.setPayment_method("Shaba");
+
+            MainTransaction.setEq_irr(Order.getMostpay_irr());
+            MainTransaction.setEq_cad(Order.getMostpay_cad());
         }
         else if(Order.getOpration().equals("Buy"))
         {
             MainTransaction.setTotal_value(Float.parseFloat(Order.getMostpay_cad()));
             MainTransaction.setCurrency("CAD");
             MainTransaction.setPayment_method("E-Transfer");
+
+            MainTransaction.setEq_irr(Order.getMostpay_irr());
+            MainTransaction.setEq_cad(Order.getMostpay_cad());
         }
 
         TransactionService.AddNewTransaction(MainTransaction);

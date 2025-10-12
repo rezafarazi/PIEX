@@ -270,7 +270,8 @@ public class ExchangeAccount_Service
             updateReceiptStatus(account, receipt, status);
 
             // Handle rejection-specific logic
-            if ("Reject".equals(status)) {
+            if ("Reject".equals(status))
+            {
                 float sumAllTransactions = 0;
                 for (exchange_transactions_tbl transaction : transactions) {
                     if (!"Commission".equals(transaction.getDiscription())) {
@@ -284,16 +285,18 @@ public class ExchangeAccount_Service
                 }
 
                 account.setAccount_balance(account.getAccount_balance() - sumAllTransactions);
+
             }
 
             // Update account status
-            if (ExchnageTransaction.GetCheckTransactionsCheckVerifedOrNot(account.getId())) {
-                account.setAccount_status("Active");
-            } else {
-                account.setAccount_status("Pending");
-            }
+//            if (ExchnageTransaction.GetCheckTransactionsCheckVerifedOrNot()) {
+//                account.setAccount_status("Active");
+//            } else {
+//                account.setAccount_status("Pending");
+//            }
 
             // Save changes
+            account.setAccount_status("Active");
             ExchangeAccount.GetUpdateExchangeAccount(account);
 
             return true;

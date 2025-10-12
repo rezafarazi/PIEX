@@ -111,6 +111,14 @@ public class ExchangeOrders_Repo implements IExchangeOrder
     }
 
     @Override
+    public exchange_orders_tbl GetOrderByReceipt(String receipt_code) {
+        try(Session session=sessionFactory.openSession())
+        {
+            return (exchange_orders_tbl) session.createQuery("FROM exchange_orders_tbl Order WHERE Order.seller_receipt_number LIKE :code OR Order.user_receipt_number LIKE :code").setParameter("code",receipt_code).list().get(0);
+        }
+    }
+
+    @Override
     public exchange_orders_tbl GetOrderByBankAccountId(long exchange_account_id)
     {
         try(Session session=sessionFactory.openSession())

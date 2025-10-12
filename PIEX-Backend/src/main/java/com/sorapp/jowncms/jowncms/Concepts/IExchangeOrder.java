@@ -27,6 +27,8 @@ public interface IExchangeOrder
 
     public exchange_orders_tbl GetOrder(long order_id);
 
+    public exchange_orders_tbl GetOrderByReceipt(String receipt_code);
+
     public exchange_orders_tbl GetOrderByBankAccountId(long exchange_account_id);
 
     public float GetSumBuyAllOrdersByCurrency(users_tbl user_id,String currency);

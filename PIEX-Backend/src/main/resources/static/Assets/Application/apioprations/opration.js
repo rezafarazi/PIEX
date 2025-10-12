@@ -416,7 +416,7 @@ function CalculateCommission(e)
 
     if(order_opration_type == "Sell")
     {
-        NewOrderDialogCommissionBottomFinalText.innerText = "You must pay " + finalAmount + " CAD in commission. \nFinal total to pay: " + totalAmountCAD + " CAD";
+        NewOrderDialogCommissionBottomFinalText.innerText = "Pay Now " + finalAmount + " CAD in commission. \nFinal total to pay: " + totalAmountCAD + " CAD";
         NewOrderDialogCommissionBottomFinalTextRep_top.innerText = "Payable Amount: "+totalAmountCAD+".00 CAD";
         NewOrderDialogCommissionBottomFinalTextRep.innerText = "PiEx Commission: " + ((COMMISSION_CAD > 100) ? COMMISSION_CAD + ".00" : (COMMISSION_CAD + "%")) + " - " + commission+".00" + " CAD";
 
@@ -427,11 +427,11 @@ function CalculateCommission(e)
         window.document.getElementById("account_number").disabled=true;
 
         BankAccountAddress.innerText = CABank;
-        window.document.getElementById("NewOrderDialogCommissionBottomFinalPAY").innerText="You Must Pay : "+(amount + commission)+".00 CAD";
+        window.document.getElementById("NewOrderDialogCommissionBottomFinalPAY").innerText="Pay Now : "+(amount + commission)+".00 CAD";
     }
     else
     {
-        NewOrderDialogCommissionBottomFinalText.innerText = "You must pay " + finalAmount + " CAD in commission. \nFinal total to pay: " + totalAmountCAD + " CAD";
+        NewOrderDialogCommissionBottomFinalText.innerText = "Pay Now " + finalAmount + " CAD in commission. \nFinal total to pay: " + totalAmountCAD + " CAD";
         NewOrderDialogCommissionBottomFinalTextRep_top.innerText = "Payable Amount: "+totalAmountCAD+".00 CAD";
         NewOrderDialogCommissionBottomFinalTextRep.innerText = "PiEx Commission: " + ((COMMISSION_CAD > 100) ? COMMISSION_CAD + ".00" : (COMMISSION_CAD + "%")) + " - " + commission+".00" + " CAD";
 
@@ -442,7 +442,7 @@ function CalculateCommission(e)
         window.document.getElementById("account_number").disabled=false;
 
         BankAccountAddress.innerText = IRBank;
-        window.document.getElementById("NewOrderDialogCommissionBottomFinalPAY").innerText="You Must Pay : "+formatNumberWithCommas(equivalentIRR + commission)+" IRR";
+        window.document.getElementById("NewOrderDialogCommissionBottomFinalPAY").innerText="Pay Now : "+formatNumberWithCommas(equivalentIRR + commission)+" IRR";
     }
 
     /*********************************************************************/
@@ -454,7 +454,7 @@ function CalculateCommission(e)
     //     var equivalentIRR = Math.round(totalAmountCAD * IRR_VALUE);
     //     // console.log(totalAmountCAD);
     //
-    //     NewOrderDialogCommissionBottomFinalText.innerText = "You must pay " + finalAmount + " CAD in commission. \nFinal total to pay: " + totalAmountCAD + " CAD (Equivalent: " + formatNumberWithCommas(equivalentIRR) + " IRR)";
+    //     NewOrderDialogCommissionBottomFinalText.innerText = "Pay Now " + finalAmount + " CAD in commission. \nFinal total to pay: " + totalAmountCAD + " CAD (Equivalent: " + formatNumberWithCommas(equivalentIRR) + " IRR)";
     //     //NewOrderDialogCommissionBottomFinalTextRep.innerText = "Please pay " + totalAmountCAD + " CAD (" + formatNumberWithCommas(equivalentIRR) + " IRR) to the account below and upload the receipt.";
     //     NewOrderDialogCommissionBottomFinalTextRep_top.innerText = "Payable Amount: "+totalAmountCAD+".00 CAD (" + formatNumberWithCommas(equivalentIRR) + " IRR)";
     //     // NewOrderDialogCommissionBottomFinalTextRep.innerText = "PiEx Commission: "+ (COMMISSION_CAD > 100)?COMMISSION_CAD:(COMMISSION_CAD+"%") + " - " +commission +" CAD";
@@ -496,7 +496,7 @@ function CalculateCommission(e)
     //     var equivalentCAD = Math.round(totalAmountIRR * CAD_VALUE);
     //     // console.log(equivalentCAD);
     //
-    //     NewOrderDialogCommissionBottomFinalText.innerText = "You must pay " + formatNumberWithCommas(finalAmount) + " IRR in commission. \nFinal total to pay: " + formatNumberWithCommas(totalAmountIRR) + " IRR (Equivalent: " + equivalentCAD + " CAD)";
+    //     NewOrderDialogCommissionBottomFinalText.innerText = "Pay Now " + formatNumberWithCommas(finalAmount) + " IRR in commission. \nFinal total to pay: " + formatNumberWithCommas(totalAmountIRR) + " IRR (Equivalent: " + equivalentCAD + " CAD)";
     //     // NewOrderDialogCommissionBottomFinalTextRep.innerText = "Please pay " + formatNumberWithCommas(totalAmountIRR) + " IRR (" + equivalentCAD + " CAD) to the account below and upload the receipt.";
     //     NewOrderDialogCommissionBottomFinalTextRep_top.innerText = "Payable Amount: "+ formatNumberWithCommas(totalAmountIRR) +" IRR (" + equivalentCAD + ".00 CAD)";
     //     // NewOrderDialogCommissionBottomFinalTextRep.innerText = "PiEx Commission: "+ (COMMISSION_IRR > 100)?COMMISSION_IRR:(COMMISSION_IRR+"%") +" - "+ formatNumberWithCommas(commission) + "IRR";
@@ -1127,7 +1127,7 @@ async function OpenTakeCurrencyDialog(e,order_id,value,opration,most_cad,most_ir
         document.getElementById('currency_propose_input').value = most_irr;
         document.getElementById('currency_value').value = most_cad;
 
-        window.document.getElementById("NewOrderDialogCommissionBottomFinalPAY").innerText="You Must Pay : "+formatNumberWithCommas(most_irr)+" IRR";
+        window.document.getElementById("NewOrderDialogCommissionBottomFinalPAY").innerText="Pay Now : "+formatNumberWithCommas(most_irr)+" IRR";
 
         NewBankAccountLocation = "CAD";
 
@@ -1143,7 +1143,7 @@ async function OpenTakeCurrencyDialog(e,order_id,value,opration,most_cad,most_ir
         document.getElementById('currency_propose_input').value = most_irr;
         document.getElementById('currency_value').value = most_cad;
 
-        window.document.getElementById("NewOrderDialogCommissionBottomFinalPAY").innerText="You Must Pay : "+formatNumberWithCommas(most_cad)+".00 CAD";
+        window.document.getElementById("NewOrderDialogCommissionBottomFinalPAY").innerText="Pay Now : "+formatNumberWithCommas(most_cad)+".00 CAD";
 
         NewBankAccountLocation = "IRR";
 
