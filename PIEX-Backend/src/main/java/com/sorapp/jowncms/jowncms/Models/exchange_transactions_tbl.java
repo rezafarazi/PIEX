@@ -39,6 +39,12 @@ public class exchange_transactions_tbl
     @Nullable
     String discription;
 
+    @Nullable
+    String eq_cad;
+
+    @Nullable
+    String eq_irr;
+
     @ManyToOne
     @JoinColumn(name = "user_id")
     users_tbl user_id;

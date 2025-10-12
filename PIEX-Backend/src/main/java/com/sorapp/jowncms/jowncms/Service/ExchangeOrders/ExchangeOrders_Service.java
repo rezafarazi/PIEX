@@ -183,6 +183,8 @@ public class ExchangeOrders_Service
             MainTransaction.setUser_id(UserData);
             MainTransaction.setOrder_id(NOrder);
             MainTransaction.setReceipt_code(receiptnumber);
+            MainTransaction.setEq_cad(NOrder.getMostpay_cad());
+            MainTransaction.setEq_irr(NOrder.getMostpay_irr());
 
             if(opration.equals("Sell"))
             {
@@ -209,6 +211,8 @@ public class ExchangeOrders_Service
             CommissionTransaction.setOrder_id(NOrder);
             CommissionTransaction.setDiscription("Commission");
             CommissionTransaction.setReceipt_code(receiptnumber);
+            MainTransaction.setEq_cad("0");
+            MainTransaction.setEq_irr("0");
 
             if(opration.equals("Sell"))
             {

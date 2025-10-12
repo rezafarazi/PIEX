@@ -236,126 +236,93 @@ public class ExchangeAccount_Service
 
 
 
-    public boolean GetChangeStatus(long bankid,String receipt,String Status)
-    {
-        try
-        {
-            List<exchange_transactions_tbl> Transactions =  ExchnageTransaction.GetTransactionsFromReceiptCode(receipt);
-
-            if(Transactions.size() <= 0)
-            {
+    public boolean GetChangeStatus(long bankId, String receipt, String status) {
+        try {
+            // Validate input parameters
+            if (receipt == null || receipt.isEmpty() || status == null || status.isEmpty()) {
                 return false;
             }
 
-            for (int i = 0; i < Transactions.size(); i++)
-            {
-                exchange_transactions_tbl UTransaction=Transactions.get(i);
+            // Fetch transactions
+            List<exchange_transactions_tbl> transactions = ExchnageTransaction.GetTransactionsFromReceiptCode(receipt);
 
-                if(Status.equals("Check"))
-                {
-                    UTransaction.setStatus("1");
-                }
-                else if(Status.equals("Reject"))
-                {
-                    UTransaction.setStatus("2");
-                }
-
-                ExchnageTransaction.GetSubmitTransaction(UTransaction);
+            if (transactions.isEmpty()) {
+                return false;
             }
 
-            System.out.println("OK1");
+            // Update transaction statuses
+            String transactionStatus = status.equals("Check") ? "1" : status.equals("Reject") ? "2" : null;
 
-            //Get create instance
-            exchange_account_tbl NAccount = ExchangeAccount.GetExchangeAccountById(bankid);
-            NAccount.setAccount_last_edit_datetime(DateTime.GetCurrentDateTime());
+            if (transactionStatus == null) {
+                return false;
+            }
 
-            System.out.println("OK2");
+            for (exchange_transactions_tbl transaction : transactions) {
+                transaction.setStatus(transactionStatus);
+                ExchnageTransaction.GetSubmitTransaction(transaction);
+            }
 
-            if(Status.equals("Check"))
-            {
-                //Get Check receipts
-                JSONArray AllReceipts = NAccount.getReceipt_code2();
+            // Get and update exchange account
+            exchange_account_tbl account = ExchangeAccount.GetExchangeAccountById(bankId);
+            account.setAccount_last_edit_datetime(DateTime.GetCurrentDateTime());
 
-                // Create a new JSONArray to hold the updated receipts
-                JSONArray updatedReceipts = new JSONArray();
+            // Update receipt status
+            updateReceiptStatus(account, receipt, status);
 
-                for (var Receiptt : AllReceipts) {
-                    JSONObject Receipt = (JSONObject) Receiptt;
-//                System.out.println("Updating receipt: " + Receipt.get("code"));
-
-                    if(((JSONObject) Receiptt).get("code").equals(receipt))
-                    {
-                        // Update the status and datetime
-                        Receipt.put("status", "Done");
-                        Receipt.put("datetime", DateTime.GetCurrentDateTime());
-
-                        // Add the updated receipt to the new array
-                        updatedReceipts.put(Receipt);
+            // Handle rejection-specific logic
+            if ("Reject".equals(status)) {
+                float sumAllTransactions = 0;
+                for (exchange_transactions_tbl transaction : transactions) {
+                    if (!"Commission".equals(transaction.getDiscription())) {
+                        if(account.getAccount_currency_type().equals("CAD")) {
+                            sumAllTransactions += Float.parseFloat(transaction.getEq_cad());
+                        }
+                        else if(account.getAccount_currency_type().equals("IRR")){
+                            sumAllTransactions += Float.parseFloat(transaction.getEq_irr());
+                        }
                     }
                 }
 
-                NAccount.setReceipt_code(updatedReceipts.toString());
-            }
-            else if(Status.equals("Reject"))
-            {
-                //Get Check receipts
-                JSONArray AllReceipts = NAccount.getReceipt_code2();
-
-                // Create a new JSONArray to hold the updated receipts
-                JSONArray updatedReceipts = new JSONArray();
-
-                for (var Receiptt : AllReceipts) {
-                    JSONObject Receipt = (JSONObject) Receiptt;
-//                System.out.println("Updating receipt: " + Receipt.get("code"));
-                    if(((JSONObject) Receiptt).get("code").equals(receipt))
-                    {
-                        // Update the status and datetime
-                        Receipt.put("status", "Rejected");
-                        Receipt.put("datetime", DateTime.GetCurrentDateTime());
-                        updatedReceipts.put(Receipt);
-                    }
-                }
-
-                NAccount.setReceipt_code(updatedReceipts.toString());
-
-                float SumAllTransactions = 0;
-                for (int i = 0; i < Transactions.size(); i++) {
-                    if(!Transactions.get(i).getDiscription().equals("Commission")){
-                        SumAllTransactions+=Float.parseFloat(Transactions.get(i).gettotalvalue());
-                    }
-                }
-
-                NAccount.setAccount_balance(NAccount.getAccount_balance() - SumAllTransactions);
+                account.setAccount_balance(account.getAccount_balance() - sumAllTransactions);
             }
 
-            System.out.println("OK3");
-
-            //Get Check all transactions
-            if(ExchnageTransaction.GetCheckTransactionsCheckVerifedOrNot(NAccount.getId()))
-            {
-                NAccount.setAccount_status("Active");
-            }
-            else
-            {
-                NAccount.setAccount_status("Pending");
+            // Update account status
+            if (ExchnageTransaction.GetCheckTransactionsCheckVerifedOrNot(account.getId())) {
+                account.setAccount_status("Active");
+            } else {
+                account.setAccount_status("Pending");
             }
 
-            System.out.println("OK4");
-            System.out.println("RECEIPT : "+NAccount.getReceipt_code());
-
-            //get add new done
-            ExchangeAccount.GetUpdateExchangeAccount(NAccount);
-
-            System.out.println("OK5");
+            // Save changes
+            ExchangeAccount.GetUpdateExchangeAccount(account);
 
             return true;
-        }
-        catch (Exception e)
-        {
-            System.out.println("Error When Check BankPayment : "+e.getMessage());
+
+        } catch (Exception e) {
+            System.out.println("Error When Check BankPayment: " + e.getMessage());
+            e.printStackTrace();
         }
 
         return false;
+    }
+
+    private void updateReceiptStatus(exchange_account_tbl account, String receipt, String status) {
+        JSONArray allReceipts = account.getReceipt_code2();
+        JSONArray updatedReceipts = new JSONArray();
+        String receiptStatus = "Check".equals(status) ? "Done" : "Rejected";
+
+        for (Object receiptObj : allReceipts) {
+            JSONObject receiptJson = (JSONObject) receiptObj;
+
+            if (receipt.equals(receiptJson.get("code"))) {
+                receiptJson.put("status", receiptStatus);
+                receiptJson.put("datetime", DateTime.GetCurrentDateTime());
+            }
+
+            updatedReceipts.put(receiptJson);
+        }
+
+        account.setReceipt_code(updatedReceipts.toString());
     }
 
 

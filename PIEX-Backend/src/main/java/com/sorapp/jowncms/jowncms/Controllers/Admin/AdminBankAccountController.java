@@ -144,7 +144,7 @@ public class AdminBankAccountController
     @GetMapping("/BankAccount/Reject/{id}/{receipt}")
     public String RejectAccount(@PathVariable String id,@PathVariable String receipt)
     {
-        boolean result = ExchangeAccountService.GetChangeStatus(Long.parseLong(id),receipt,"Check");
+        boolean result = ExchangeAccountService.GetChangeStatus(Long.parseLong(id),receipt,"Reject");
         return "redirect:/Admin/Panel/BankAccount/"+id+"?message=Operation completed successfully.";
     }
 
