@@ -86,6 +86,15 @@ public class UserType_Service implements IUsers_Type
     }
 
     @Override
+    public userstype_tbl GetUserTypeId(String en_title) {
+        try(Session session=sessionFactory.openSession())
+        {
+            return (userstype_tbl) session.createQuery("FROM userstype_tbl usrtype WHERE usrtype.en_title=:title").setParameter("title",en_title).list().get(0);
+//            return session.get(hub_tbl.class, id);
+        }
+    }
+
+    @Override
     public void RemoveType(int id)
     {
         try(Session session=sessionFactory.openSession())

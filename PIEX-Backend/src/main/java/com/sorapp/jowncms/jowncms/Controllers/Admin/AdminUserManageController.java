@@ -221,6 +221,62 @@ public class AdminUserManageController
     }
 
 
+    @RequestMapping(value = "/Panel/UserManager/New")
+    public ModelAndView AddNewUser(HttpServletRequest request)
+    {
+        ModelAndView response=new ModelAndView();
+        response.setViewName("Admin/useradd");
+        response.addObject("user_data",AdminAuthCheckMiddleware.user_data);
+        response.addObject("user_types",UserType_Services.GetAllUserType());
+        response.addObject("Cites",City_Services.GetCites());
+        return response;
+    }
+
+
+    @RequestMapping(value = "/Panel/UserManager/User/New/Done",method = RequestMethod.POST)
+    public String AddNewUserDone(HttpServletRequest request,HttpServletResponse response,String username,String name,String family,String password,String email,String phone,String address,String city,MultipartFile profile_image,String bio,String user_type) throws Exception
+    {
+        LocalDateTime datetime = LocalDateTime.now();
+        String time=datetime.getYear()+"/"+datetime.getMonthValue()+"/"+datetime.getDayOfMonth()+" "+datetime.getHour()+":"+datetime.getMinute()+":"+datetime.getSecond();
+
+        city_tbl cityi = City_Services.GetCity(Integer.parseInt(city));
+        userstype_tbl usertp=UserType_Services.GetUserTypeId(user_type);
+
+
+        if(User_Services.GetCheckUserExist(username,email))
+        {
+            return "redirect:/Admin/Panel/NotDone";
+        }
+        else
+        {
+            file_tbl file = FileUploadRepo.UploadFile_Repo(profile_image);
+
+            User_Services.NewUser(
+                    name,
+                    family,
+                    username,
+                    password,
+                    "reza",
+                    phone,
+                    email,
+                    bio,
+                    time,
+                    user_type,
+                    "1",
+                    "",
+                    address,
+                    "",
+                    file,
+                    cityi,
+                    usertp
+            );
+
+
+            return "redirect:" + request.getHeader("referer")+"?message=Create successfully.";
+        }
+    }
+
+
     @RequestMapping("/Panel/UserManager/User/{id}")
     public ModelAndView GetUserProfile(HttpServletRequest request,@PathVariable String id)
     {

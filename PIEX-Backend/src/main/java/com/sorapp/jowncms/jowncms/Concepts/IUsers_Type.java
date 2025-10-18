@@ -20,6 +20,8 @@ public interface IUsers_Type
     //Update Type
     public userstype_tbl UpdateType(int id,String title,String en_title);
 
+    public userstype_tbl GetUserTypeId(String en_title);
+
     //Remove Type
     public void RemoveType(int id);
 

@@ -374,6 +374,14 @@ public class Users_Service implements IUser
             session.getTransaction().commit();
         }
 
+
+        //Get create KYC
+        kyc_tbl KYC=new kyc_tbl();
+        KYC.setUser_id(NUser);
+        KYC.setStatus("0");
+        new KYC_Service(sessionFactory).AddNewKYC(KYC);
+
+
         return NUser;
     }
 
