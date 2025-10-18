@@ -245,7 +245,7 @@ public class AdminUserManageController
 
         if(User_Services.GetCheckUserExist(username,email))
         {
-            return "redirect:/Admin/Panel/NotDone";
+            return "redirect:" + request.getHeader("referer")+"?message=Can not create new user with this username and email address.";
         }
         else
         {
