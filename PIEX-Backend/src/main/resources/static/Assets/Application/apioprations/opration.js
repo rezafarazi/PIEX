@@ -321,20 +321,41 @@ function GetOnChangeUploadReceiptImageEvent2()
 
 var totalAmount="0";
 
+// Auto-format CAD input to include .00
+function formatCADInput(inputElement) {
+    let value = inputElement.value.replaceAll(",", "").trim();
+
+    if (value === "" || isNaN(value)) {
+        return;
+    }
+
+    // Check if it's CAD currency
+    const currencyType = document.getElementById("currency_type").value;
+    if (currencyType === "CAD") {
+        // If no decimal point, add .00
+        if (!value.includes(".")) {
+            value = parseFloat(value).toFixed(2);
+        } else {
+            // If has decimal, ensure 2 decimal places
+            value = parseFloat(value).toFixed(2);
+        }
+        inputElement.value = value;
+    }
+}
+
 function CalculateCommission(e)
 {
     // Get input values
     const amountInput = document.getElementById("currency_value");
     const currencyTypeSelect = document.getElementById("currency_type");
+    const orderOperationType = document.getElementById("order_opration_type").value;
 
-    var BankAccountAddress=window.document.getElementById("BankAccountAddress");
-
+    var BankAccountAddress = window.document.getElementById("BankAccountAddress");
     var currency_propose = window.document.getElementById("currency_propose_input");
     var propose_title = window.document.getElementById("currency_propose_title");
 
-    if(!amountInput.value.includes(".")) {
-        amountInput.value = amountInput.value;
-    }
+    // Auto-format CAD amounts
+    formatCADInput(amountInput);
 
     const amount = parseFloat(amountInput.value.replaceAll(",",""));
     const currencyType = currencyTypeSelect.value.replaceAll(",","");
@@ -347,189 +368,120 @@ function CalculateCommission(e)
 
     let finalAmount = 0;
     let commission = 0;
-
-    // Calculate based on commission type
-    if (currencyType === "CAD") {
-        if (COMMISSION_CAD >= 100) {
-            // Fixed amount commission
-            //finalAmount = amount - COMMISSION_CAD;
-            finalAmount=COMMISSION_CAD;
-            commission = COMMISSION_CAD;
-        } else {
-            // Percentage commission
-            commission = (amount * COMMISSION_CAD) / 100;
-            // finalAmount = amount - commission;
-            finalAmount=commission;
-        }
-
-    } else if (currencyType === "IRR") {
-        if (COMMISSION_IRR >= 100) {
-            // Fixed amount commission
-            finalAmount = amount - COMMISSION_IRR;
-            commission = COMMISSION_IRR;
-            finalAmount=COMMISSION_IRR;
-        } else {
-            // Percentage commission
-            commission = (amount * COMMISSION_IRR) / 100;
-            // finalAmount = amount - commission;
-            finalAmount=commission;
-        }
-
-        BankAccountAddress.innerText = IRBank;
-    } else {
-        alert("Invalid currency type selected");
-        return;
-    }
-
-    // Ensure final amount is not negative
-    finalAmount = Math.max(0, finalAmount);
-
-    // Display results (you can modify this part as needed)
-    // console.log(`Original amount: ${amount} ${currencyType}`);
-    // console.log(`Commission: ${commission} ${currencyType}`);
-    // console.log(`Final amount: ${finalAmount} ${currencyType}`);
+    let totalAmountCAD = 0;
+    let equivalentIRR = 0;
 
     var NewOrderDialogCommissionBottomFinalText = window.document.getElementById("NewOrderDialogCommissionBottomFinalText");
-    var NewOrderDialogCommissionBottomFinalTextRep=window.document.getElementById("NewOrderDialogCommissionBottomFinalTextRep");
+    var NewOrderDialogCommissionBottomFinalTextRep = window.document.getElementById("NewOrderDialogCommissionBottomFinalTextRep");
     var NewOrderDialogCommissionBottomFinalTextRep_top = window.document.getElementById("NewOrderDialogCommissionBottomFinalTextRep_top");
 
-    var order_opration_type= window.document.getElementById("order_opration_type").value.replaceAll(",","");
+    // Calculate based on operation type (Sell or Buy)
+    if (orderOperationType === "Sell") {
+        // For Sell operation, user enters CAD amount, commission calculated in CAD
+        totalAmountCAD = amount;
 
-    // Calculate total in CAD and its IRR equivalent
-    //var totalAmountCAD = finalAmount + amount;
-    var totalAmountCAD = amount;
-    var equivalentIRR = Math.round(totalAmountCAD * IRR_VALUE);
-    // console.log(totalAmountCAD);
+        // Calculate commission in CAD
+        if (COMMISSION_CAD >= 100) {
+            // Fixed amount commission
+            commission = COMMISSION_CAD;
+        } else {
+            // Percentage commission on CAD amount
+            commission = (totalAmountCAD * COMMISSION_CAD) / 100;
+        }
 
+        finalAmount = commission;
+        equivalentIRR = Math.round(totalAmountCAD * IRR_VALUE);
 
-    //Set public commission
+        // Set bank account address
+        BankAccountAddress.innerText = CABank;
+
+        // Set propose input
+        if(currencyType === "IRR") {
+            propose_title.innerText = "At what price do you want to sell/buy? (By CAD)";
+            currency_propose.value = formatNumberWithCommas(totalAmountCAD);
+        } else {
+            propose_title.innerText = "At what price do you want to sell/buy? (By IRR)";
+            currency_propose.value = formatNumberWithCommas(equivalentIRR);
+        }
+
+        // Total payment = amount + commission (all in CAD)
+        let totalPayment = totalAmountCAD + commission;
+
+        // Set payment text in CAD (with cents)
+        window.document.getElementById("NewOrderDialogCommissionBottomFinalPAY").innerText =
+            "Pay Now : " + totalPayment.toFixed(2) + " CAD";
+
+        // Configure bank account fields for Sell (need IRR account to receive money)
+        NewBankAccountLocation = "IRR";
+        window.document.getElementById("account_clear_code").value = "";
+        window.document.getElementById("account_clear_code").disabled = false;
+        window.document.getElementById("account_number").value = "-";
+        window.document.getElementById("account_number").disabled = true;
+
+        // Set commission display text
+        NewOrderDialogCommissionBottomFinalText.innerText =
+            "Pay Now " + commission.toFixed(2) + " CAD in commission. \nFinal total to pay: " + totalPayment.toFixed(2) + " CAD";
+        NewOrderDialogCommissionBottomFinalTextRep_top.innerText =
+            "Payable Amount: " + totalPayment.toFixed(2) + " CAD";
+        NewOrderDialogCommissionBottomFinalTextRep.innerText =
+            "PiEx Commission: " + ((COMMISSION_CAD >= 100) ? COMMISSION_CAD.toFixed(2) + " CAD" : (COMMISSION_CAD + "%")) + " - " + commission.toFixed(2) + " CAD";
+
+    } else if (orderOperationType === "Buy") {
+        // For Buy operation, user enters CAD amount, commission calculated in IRR
+        totalAmountCAD = amount;
+        equivalentIRR = Math.round(totalAmountCAD * IRR_VALUE);
+
+        // Calculate commission in IRR
+        if (COMMISSION_IRR >= 100) {
+            // Fixed amount commission in IRR
+            commission = COMMISSION_IRR;
+        } else {
+            // Percentage commission on IRR equivalent amount
+            commission = Math.round((equivalentIRR * COMMISSION_IRR) / 100);
+        }
+
+        finalAmount = commission;
+
+        // Set bank account address
+        BankAccountAddress.innerText = IRBank;
+
+        // Set propose input
+        if(currencyType === "IRR") {
+            propose_title.innerText = "At what price do you want to sell/buy? (By CAD)";
+            currency_propose.value = formatNumberWithCommas(totalAmountCAD);
+        } else {
+            propose_title.innerText = "At what price do you want to sell/buy? (By IRR)";
+            currency_propose.value = formatNumberWithCommas(equivalentIRR);
+        }
+
+        // Total payment = IRR equivalent + commission (all in IRR)
+        let totalPaymentIRR = equivalentIRR + commission;
+
+        // Set payment text in IRR (no cents for IRR)
+        window.document.getElementById("NewOrderDialogCommissionBottomFinalPAY").innerText =
+            "Pay Now : " + formatNumberWithCommas(totalPaymentIRR) + " IRR";
+
+        // Configure bank account fields for Buy (need CAD account to receive money)
+        NewBankAccountLocation = "CAD";
+        window.document.getElementById("account_clear_code").value = "-";
+        window.document.getElementById("account_clear_code").disabled = true;
+        window.document.getElementById("account_number").value = "";
+        window.document.getElementById("account_number").disabled = false;
+
+        // Set commission display text
+        NewOrderDialogCommissionBottomFinalText.innerText =
+            "Pay Now " + formatNumberWithCommas(commission) + " IRR in commission. \nFinal total to pay: " + formatNumberWithCommas(totalPaymentIRR) + " IRR";
+        NewOrderDialogCommissionBottomFinalTextRep_top.innerText =
+            "Payable Amount: " + formatNumberWithCommas(totalPaymentIRR) + " IRR";
+        NewOrderDialogCommissionBottomFinalTextRep.innerText =
+            "PiEx Commission: " + ((COMMISSION_IRR >= 100) ? formatNumberWithCommas(COMMISSION_IRR) + " IRR" : (COMMISSION_IRR + "%")) + " - " + formatNumberWithCommas(commission) + " IRR";
+    }
+
+    // Set public commission values
     LastCommission = finalAmount;
     LastValueForPay = equivalentIRR;
-
-    if(currencyType==="IRR") {
-        propose_title.innerText = "At what price do you want to sell/buy? (By CAD)";
-        currency_propose.value = formatNumberWithCommas(totalAmountCAD);
-    }else{
-        propose_title.innerText = "At what price do you want to sell/buy? (By IRR)";
-        currency_propose.value = formatNumberWithCommas(equivalentIRR);
-    }
-
-    MostPayCAD=totalAmountCAD;
-    MostPayIRR=equivalentIRR;
-
-    if(order_opration_type == "Sell")
-    {
-        NewOrderDialogCommissionBottomFinalText.innerText = "Pay Now " + finalAmount + " CAD in commission. \nFinal total to pay: " + totalAmountCAD + " CAD";
-        NewOrderDialogCommissionBottomFinalTextRep_top.innerText = "Payable Amount: "+totalAmountCAD+ " CAD";
-        NewOrderDialogCommissionBottomFinalTextRep.innerText = "PiEx Commission: " + ((COMMISSION_CAD > 100) ? COMMISSION_CAD : (COMMISSION_CAD + "%")) + " - " + commission + " CAD";
-
-        NewBankAccountLocation = "IRR";
-        window.document.getElementById("account_clear_code").value="";
-        window.document.getElementById("account_clear_code").disabled=false;
-        window.document.getElementById("account_number").value="-";
-        window.document.getElementById("account_number").disabled=true;
-
-        BankAccountAddress.innerText = CABank;
-        window.document.getElementById("NewOrderDialogCommissionBottomFinalPAY").innerText="Pay Now : "+(amount + commission)+ " CAD";
-    }
-    else
-    {
-        NewOrderDialogCommissionBottomFinalText.innerText = "Pay Now " + finalAmount + " CAD in commission. \nFinal total to pay: " + totalAmountCAD + " CAD";
-        NewOrderDialogCommissionBottomFinalTextRep_top.innerText = "Payable Amount: "+totalAmountCAD+ " CAD";
-        NewOrderDialogCommissionBottomFinalTextRep.innerText = "PiEx Commission: " + ((COMMISSION_CAD > 100) ? COMMISSION_CAD : (COMMISSION_CAD + "%")) + " - " + commission + " CAD";
-
-        NewBankAccountLocation = "CAD";
-        window.document.getElementById("account_clear_code").value="-";
-        window.document.getElementById("account_clear_code").disabled=true;
-        window.document.getElementById("account_number").value="";
-        window.document.getElementById("account_number").disabled=false;
-
-        BankAccountAddress.innerText = IRBank;
-        window.document.getElementById("NewOrderDialogCommissionBottomFinalPAY").innerText="Pay Now : "+formatNumberWithCommas(equivalentIRR + commission)+" IRR";
-    }
-
-    /*********************************************************************/
-    // if (order_opration_type === "Sell")
-    // {
-    //     // Calculate total in CAD and its IRR equivalent
-    //     //var totalAmountCAD = finalAmount + amount;
-    //     var totalAmountCAD = amount;
-    //     var equivalentIRR = Math.round(totalAmountCAD * IRR_VALUE);
-    //     // console.log(totalAmountCAD);
-    //
-    //     NewOrderDialogCommissionBottomFinalText.innerText = "Pay Now " + finalAmount + " CAD in commission. \nFinal total to pay: " + totalAmountCAD + " CAD (Equivalent: " + formatNumberWithCommas(equivalentIRR) + " IRR)";
-    //     //NewOrderDialogCommissionBottomFinalTextRep.innerText = "Please pay " + totalAmountCAD + " CAD (" + formatNumberWithCommas(equivalentIRR) + " IRR) to the account below and upload the receipt.";
-    //     NewOrderDialogCommissionBottomFinalTextRep_top.innerText = "Payable Amount: "+totalAmountCAD+".00 CAD (" + formatNumberWithCommas(equivalentIRR) + " IRR)";
-    //     // NewOrderDialogCommissionBottomFinalTextRep.innerText = "PiEx Commission: "+ (COMMISSION_CAD > 100)?COMMISSION_CAD:(COMMISSION_CAD+"%") + " - " +commission +" CAD";
-    //     NewOrderDialogCommissionBottomFinalTextRep.innerText = "PiEx Commission: " + ((COMMISSION_CAD > 100) ? COMMISSION_CAD + ".00" : (COMMISSION_CAD + "%")) + " - " + commission+".00" + " CAD";
-    //
-    //     //Set public commission
-    //     LastCommission = finalAmount;
-    //     LastValueForPay = equivalentIRR;
-    //
-    //     if(currencyType==="IRR") {
-    //         propose_title.innerText = "At what price do you want to sell/buy? (By CAD)";
-    //         currency_propose.value = totalAmountCAD;
-    //     }else{
-    //         propose_title.innerText = "At what price do you want to sell/buy? (By IRR)";
-    //         currency_propose.value = equivalentIRR;
-    //     }
-    //
-    //
-    //     MostPayCAD=totalAmountCAD;
-    //     MostPayIRR=equivalentIRR;
-    //
-    //     // if(order_opration_type == "Sell")
-    //     // {
-    //     //     BankAccountAddress.innerText = CABank;
-    //     // }
-    //     // else
-    //     // {
-    //     //     BankAccountAddress.innerText = IRBank;
-    //     // }
-    //
-    //     BankAccountAddress.innerText = CABank;
-    // }
-    // else if (currencyType === "Buy")
-    // {
-    //     // Calculate total in IRR and its CAD equivalent
-    //     //var totalAmountIRR = finalAmount + amount;
-    //     var totalAmountIRR = amount;
-    //     // CORRECTED: Divide by the exchange rate to get CAD
-    //     var equivalentCAD = Math.round(totalAmountIRR * CAD_VALUE);
-    //     // console.log(equivalentCAD);
-    //
-    //     NewOrderDialogCommissionBottomFinalText.innerText = "Pay Now " + formatNumberWithCommas(finalAmount) + " IRR in commission. \nFinal total to pay: " + formatNumberWithCommas(totalAmountIRR) + " IRR (Equivalent: " + equivalentCAD + " CAD)";
-    //     // NewOrderDialogCommissionBottomFinalTextRep.innerText = "Please pay " + formatNumberWithCommas(totalAmountIRR) + " IRR (" + equivalentCAD + " CAD) to the account below and upload the receipt.";
-    //     NewOrderDialogCommissionBottomFinalTextRep_top.innerText = "Payable Amount: "+ formatNumberWithCommas(totalAmountIRR) +" IRR (" + equivalentCAD + ".00 CAD)";
-    //     // NewOrderDialogCommissionBottomFinalTextRep.innerText = "PiEx Commission: "+ (COMMISSION_IRR > 100)?COMMISSION_IRR:(COMMISSION_IRR+"%") +" - "+ formatNumberWithCommas(commission) + "IRR";
-    //     NewOrderDialogCommissionBottomFinalTextRep.innerText = "PiEx Commission: " + ((COMMISSION_IRR > 100) ? COMMISSION_IRR : (COMMISSION_IRR + "%")) + " - " + commission + " IRR";
-    //
-    //     //Set public commission
-    //     LastCommission = finalAmount;
-    //     LastValueForPay = equivalentCAD;
-    //
-    //     if(currencyType==="IRR") {
-    //         propose_title.innerText = "At what price do you want to sell/buy? (By CAD)";
-    //         currency_propose.value = equivalentCAD;
-    //     }else{
-    //         propose_title.innerText = "At what price do you want to sell/buy? (By IRR)";
-    //         currency_propose.value = totalAmountIRR;
-    //     }
-    //
-    //     MostPayCAD=equivalentCAD;
-    //     MostPayIRR=totalAmountIRR;
-    //
-    //     // if(order_opration_type == "Sell")
-    //     // {
-    //     //
-    //     // }
-    //     // else
-    //     // {
-    //     //
-    //     // }
-    //     BankAccountAddress.innerText = IRBank;
-    // }
+    MostPayCAD = totalAmountCAD;
+    MostPayIRR = equivalentIRR;
 }
 
 function CalculateCommission2(e)
