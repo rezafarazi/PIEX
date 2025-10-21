@@ -6,6 +6,9 @@
         <div class="col-md-12 grid-margin stretch-card">
             <div class="card">
                 <div class="card-body">
+
+                    <message class="insert" th:insert="@{Application/Components/message}"/>
+
                     <h4 class="card-title" style="text-align: center;" th:text="#{label.addnewuser}"/>
                     <p class="card-description" style="text-align: center;" th:text="#{label.please_fill_under_data}"/>
                     <form class="forms-sample" th:action="@{/Admin/Panel/UserManager/User/New/Done}" method="post" enctype="multipart/form-data">
@@ -39,21 +42,21 @@
                         </div>
                         <div class="form-group">
                             <label for="exampleInputUsername1" th:text="#{label.city}"/>
-                            <select class="form-control" id="exampleInputUsername1" name="city">
+                            <select class="form-control" id="exampleInputUsername1" name="city" required>
                                 <option th:each="city : ${Cites}" th:text="${city.getName()}" th:value="${city.getId()}"/>
                             </select>
                         </div>
                         <div class="form-group">
                             <label for="exampleInputPassword1" th:text="#{label.bio}"/>
-                            <textarea style="height: 150px;" class="form-control" id="exampleInputPassword1" th:placeholder="#{label.bio}" name="bio"></textarea>
+                            <textarea required style="height: 150px;" class="form-control" id="exampleInputPassword1" th:placeholder="#{label.bio}" name="bio"></textarea>
                         </div>
-                        <div class="form-group">
+                        <div class="form-group" style="display: none;">
                             <label for="exampleInputPassword1" th:text="#{label.newprofileimage}"/>
                             <input type="file" class="form-control" id="exampleInputPassword1" name="profile_image">
                         </div>
                         <div class="form-group">
                             <label for="exampleInputUsername1" th:text="#{label.usertype}"/>
-                            <select class="form-control" id="exampleInputUsername1" name="user_type">
+                            <select class="form-control" id="exampleInputUsername1" name="user_type" required>
                                 <option th:each="user_type : ${user_types}" th:text="${user_type.getTitle()}" th:value="${user_type.getEn_title()}"/>
                             </select>
                         </div>

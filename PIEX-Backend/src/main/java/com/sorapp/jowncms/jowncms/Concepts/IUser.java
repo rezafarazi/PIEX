@@ -32,6 +32,7 @@ public interface IUser
 
     //Insert
     public String SignupUserFirstStep(String username,String password,String email);
+    public String SignupUserFirstStepFromAdmin(String username,String password,String email,String name,String family,String phone,String address,String city,String bio,String usertype);
     public String SignupUserSecondStep(String contoken,String first_name,String last_name,String phone);
     public boolean SignupUserThredStep(String contoken,String VerifyCode);
     public users_tbl NewUser(String name, String family, String username, String password, String LoginToken, String phone, String email, String bio, String date_time, String user_type, String status, String website, String address, String google_auth, file_tbl profile_image_file_id, city_tbl city_id,userstype_tbl user_type_id);

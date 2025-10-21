@@ -7,6 +7,9 @@
             <div class="col-md-12 grid-margin stretch-card">
                 <div class="card">
                     <div class="card-body">
+
+                        <message class="insert" th:insert="@{Application/Components/message}"/>
+
                         <h4 class="card-title" style="text-align: center;" th:text="#{label.profile}"/>
                         <p class="card-description" style="text-align: center;" th:text="#{label.please_fill_under_data}"/>
                         <form class="forms-sample" th:action="@{/Admin/Panel/UserManager/User/Edit/Done}" method="post" enctype="multipart/form-data">

@@ -266,6 +266,49 @@ public class Users_Service implements IUser
     }
 
     @Override
+    public String SignupUserFirstStepFromAdmin(String username, String password, String email, String name, String family, String phone, String address, String city, String bio, String usertype)
+    {
+        //Get first file
+        file_tbl first_profile = new File_Service(sessionFactory).GetFirstFile();
+
+        //Get default city
+        city_tbl default_city = new City_Service(sessionFactory).GetCity(Integer.parseInt(city));
+
+        //Get Dafault user type
+        userstype_tbl default_user = new UserType_Service(sessionFactory).GetUserType(usertype);
+
+        //Get generate login token
+        String LoginToken = HashService.HashText(
+                DateTime.GetCurrentDateTime()+
+                        (new Random().nextInt())+
+                        (new Random().nextInt())+
+                        email+
+                        (new Random().nextInt())+
+                        password+
+                        (new Random().nextInt())+
+                        (new Random().nextInt())+
+                        username
+        );
+
+
+        users_tbl NUserData = NewUser(name, family, username,
+                HashService.HashText(password), LoginToken, phone,
+                email, bio, DateTime.GetCurrentDateTime(),
+                usertype, "1", "-",
+                address, "",  // Added empty string for google_auth
+                first_profile, default_city, default_user
+        );
+
+        //Get create KYC
+        kyc_tbl KYC=new kyc_tbl();
+        KYC.setUser_id(NUserData);
+        KYC.setStatus("0");
+        new KYC_Service(sessionFactory).AddNewKYC(KYC);
+
+        return NUserData.getLogin_token();
+    }
+
+    @Override
     public String SignupUserSecondStep(String contoken, String first_name, String last_name, String phone)
     {
         String NewToken=HashService.HashText(
@@ -380,7 +423,6 @@ public class Users_Service implements IUser
         KYC.setUser_id(NUser);
         KYC.setStatus("0");
         new KYC_Service(sessionFactory).AddNewKYC(KYC);
-
 
         return NUser;
     }

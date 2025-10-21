@@ -249,27 +249,44 @@ public class AdminUserManageController
         }
         else
         {
-            file_tbl file = FileUploadRepo.UploadFile_Repo(profile_image);
+//            file_tbl file = FileUploadRepo.UploadFile_Repo(profile_image);
+//
+//            User_Services.NewUser(
+//                    name,
+//                    family,
+//                    username,
+//                    password,
+//                    "reza",
+//                    phone,
+//                    email,
+//                    bio,
+//                    time,
+//                    user_type,
+//                    "1",
+//                    "",
+//                    address,
+//                    "",
+//                    file,
+//                    cityi,
+//                    usertp
+//            );
 
-            User_Services.NewUser(
-                    name,
-                    family,
-                    username,
-                    password,
-                    "reza",
-                    phone,
-                    email,
-                    bio,
-                    time,
-                    user_type,
-                    "1",
-                    "",
-                    address,
-                    "",
-                    file,
-                    cityi,
-                    usertp
-            );
+
+            if(username.length() > 20)
+            {
+                return "redirect:/Signup?message=Your username is too long. Please choose a shorter username.";
+            }
+
+            if(User_Services.GetCheckUserExist(username,email))
+            {
+                return "redirect:/Signup?message=Username or email already exists.";
+            }
+
+
+            //Get Add new User
+            String LoginToken = User_Services.SignupUserFirstStepFromAdmin(username,password,email,
+                    name,family,phone,address,
+                    city,bio,user_type);
 
 
             return "redirect:" + request.getHeader("referer")+"?message=Create successfully.";
