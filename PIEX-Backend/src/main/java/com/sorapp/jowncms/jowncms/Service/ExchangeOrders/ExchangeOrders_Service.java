@@ -131,13 +131,15 @@ public class ExchangeOrders_Service
                 currency_value=currency_value_before_commission+"";
             }
 
+
             exchange_orders_tbl NOrder = new exchange_orders_tbl(opration, currency_type, Float.parseFloat(currency_value),
-                    "Pending", DateTime.GetCurrentDateTime(), DateTime.GetCurrentDateTime(), null,account,ValueWhenSell,false,commission_value,
+                    "Pending", DateTime.GetCurrentDateTime(), DateTime.GetCurrentDateTime(), null,null,ValueWhenSell,false,commission_value,
                     null,mostpay_cad,mostpay_irr);
 
             if(opration.equals("Sell"))
             {
                 NOrder.setSeller_user_id(UserData);
+                NOrder.setSeller_account_id(account);
 
                 if(receiptimage == null)
                 {
@@ -151,6 +153,7 @@ public class ExchangeOrders_Service
             else if(opration.equals("Buy"))
             {
                 NOrder.setUser_id(UserData);
+                NOrder.setAccount_id(account);
 
                 if(receiptimage == null)
                 {
@@ -464,10 +467,19 @@ public class ExchangeOrders_Service
         }
 //        System.out.println("7");
         Order.setValue_when_sell(ValueWhenSell);
-        Order.setUser_id(UserData);
+
+        if(Order.getOpration().equals("Buy")) {
+            Order.setSeller_user_id(UserData);
+            Order.setSeller_account_id(ExchangeAccountRepo.GetExchangeAccountById(BankAccountId));
+        }
+        else{
+            Order.setUser_id(UserData);
+            Order.setAccount_id(ExchangeAccountRepo.GetExchangeAccountById(BankAccountId));
+        }
+
+
         Order.setPayment_status("Matched");
         Order.setEdit_datetime(DateTime.GetCurrentDateTime());
-        Order.setAccount_id(ExchangeAccountRepo.GetExchangeAccountById(BankAccountId));
         ExchangeOrderRepo.UpdateOrder(Order);
 //        System.out.println("8");
         /******************************************************************/

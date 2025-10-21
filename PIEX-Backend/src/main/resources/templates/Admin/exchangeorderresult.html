@@ -48,7 +48,7 @@
                 <th> Family </th>
                 <th> Value </th>
                 <th> Status </th>
-                <th> Comission </th>
+<!--                <th> Comission </th>-->
                 <th> Action </th>
               </tr>
               </thead>
@@ -65,9 +65,9 @@
 
                 <td th:text="${Order.getTotal_value()}"/>
                 <td th:text="${Order.getPayment_status()}">
-                <td>
-                  <i th:onclick="Open_Link_Dialog(this, window.location.protocol + '//' + window.location.host + '/Admin/Panel/ExchangeOrders/Comission/[[${Order.getId()}]]')"><i class="mdi mdi-file" style="font-size: 20px;cursor: pointer;"></i></i>
-                </td>
+<!--                <td>-->
+<!--                  <i th:onclick="Open_Link_Dialog(this, window.location.protocol + '//' + window.location.host + '/Admin/Panel/ExchangeOrders/Comission/[[${Order.getId()}]]')"><i class="mdi mdi-file" style="font-size: 20px;cursor: pointer;"></i></i>-->
+<!--                </td>-->
                 <td>
                   <i th:onclick="Open_Link_Dialog(this, window.location.protocol + '//' + window.location.host + '/Admin/Panel/ExchangeOrders/[[${Order.getId()}]]')"><i class="mdi mdi-delta" style="font-size: 20px;cursor: pointer;"></i></i>
                 </td>
