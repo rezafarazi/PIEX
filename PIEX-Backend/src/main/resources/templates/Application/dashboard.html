@@ -120,10 +120,14 @@
                                         </tr>
                                         </thead>
                                         <tbody>
-                                            <tr th:if="${Order.getSeller_user_id() != null}" th:each="Order:${Orders}">
-                                                <td>
+                                            <tr th:each="Order:${Orders}">
+                                                <td th:if="${Order.getSeller_user_id() != null}">
                                                     <img th:title="${Order.getSeller_user_id().getName()}+' '+${Order.getSeller_user_id().getFamily()}" th:src="@{/Files/}+${Order.getSeller_user_id().getProfile_image_id().getFile_hash()}" alt="image" />
                                                 </td>
+                                                <td th:unless="${Order.getSeller_user_id() != null}">
+                                                    <img th:title="${Order.getUser_id().getName()}+' '+${Order.getUser_id().getFamily()}" th:src="@{/Files/}+${Order.getUser_id().getProfile_image_id().getFile_hash()}" alt="image" />
+                                                </td>
+
                                                 <td th:text="${Order.getId()}"/>
                                                 <td th:text="${Order.getCurrency_type()}"/>
                                                 <td th:text="${Order.getSubmit_datetime()}"/>

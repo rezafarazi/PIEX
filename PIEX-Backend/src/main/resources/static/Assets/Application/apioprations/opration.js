@@ -250,13 +250,16 @@ async function GetOnClickOnSubmitNewOrder(e)
 
                 // formData.append('mostpay_cad', MostPayCAD);
                 // formData.append('mostpay_irr', MostPayIRR);
-                if (order_opration_type.value == "Sell") {
-                    formData.append('mostpay_cad', MostPayCAD);
-                    formData.append('mostpay_irr', window.document.getElementById("currency_propose_input").value.replaceAll(",", "").trim());
-                } else if (order_opration_type.value == "Buy") {
-                    formData.append('mostpay_cad', window.document.getElementById("currency_propose_input").value.replaceAll(",", "").trim().replaceAll(".00"));
-                    formData.append('mostpay_irr', MostPayIRR);
-                }
+                // if (order_opration_type.value == "Sell") {
+                //     formData.append('mostpay_cad', MostPayCAD);
+                //     formData.append('mostpay_irr', window.document.getElementById("currency_propose_input").value.replaceAll(",", "").trim());
+                // } else if (order_opration_type.value == "Buy") {
+                //     formData.append('mostpay_cad', window.document.getElementById("currency_propose_input").value.replaceAll(",", "").trim());
+                //     formData.append('mostpay_irr', MostPayIRR);
+                // }
+
+                formData.append('mostpay_cad', window.document.getElementById("currency_value").value.replaceAll(",", "").trim());
+                formData.append('mostpay_irr', window.document.getElementById("currency_propose_input").value.replaceAll(",", "").trim());
 
                 formData.append('receiptnumber', receipt_input.value);
                 // formData.append('receiptimage', ReceiptImage.files[0]);
@@ -329,8 +332,8 @@ function CalculateCommission(e)
     var currency_propose = window.document.getElementById("currency_propose_input");
     var propose_title = window.document.getElementById("currency_propose_title");
 
-    if(!amountInput.value.includes(".00")) {
-        amountInput.value = amountInput.value + ".00";
+    if(!amountInput.value.includes(".")) {
+        amountInput.value = amountInput.value;
     }
 
     const amount = parseFloat(amountInput.value.replaceAll(",",""));
@@ -417,8 +420,8 @@ function CalculateCommission(e)
     if(order_opration_type == "Sell")
     {
         NewOrderDialogCommissionBottomFinalText.innerText = "Pay Now " + finalAmount + " CAD in commission. \nFinal total to pay: " + totalAmountCAD + " CAD";
-        NewOrderDialogCommissionBottomFinalTextRep_top.innerText = "Payable Amount: "+totalAmountCAD+".00 CAD";
-        NewOrderDialogCommissionBottomFinalTextRep.innerText = "PiEx Commission: " + ((COMMISSION_CAD > 100) ? COMMISSION_CAD + ".00" : (COMMISSION_CAD + "%")) + " - " + commission+".00" + " CAD";
+        NewOrderDialogCommissionBottomFinalTextRep_top.innerText = "Payable Amount: "+totalAmountCAD+ " CAD";
+        NewOrderDialogCommissionBottomFinalTextRep.innerText = "PiEx Commission: " + ((COMMISSION_CAD > 100) ? COMMISSION_CAD : (COMMISSION_CAD + "%")) + " - " + commission + " CAD";
 
         NewBankAccountLocation = "IRR";
         window.document.getElementById("account_clear_code").value="";
@@ -427,13 +430,13 @@ function CalculateCommission(e)
         window.document.getElementById("account_number").disabled=true;
 
         BankAccountAddress.innerText = CABank;
-        window.document.getElementById("NewOrderDialogCommissionBottomFinalPAY").innerText="Pay Now : "+(amount + commission)+".00 CAD";
+        window.document.getElementById("NewOrderDialogCommissionBottomFinalPAY").innerText="Pay Now : "+(amount + commission)+ " CAD";
     }
     else
     {
         NewOrderDialogCommissionBottomFinalText.innerText = "Pay Now " + finalAmount + " CAD in commission. \nFinal total to pay: " + totalAmountCAD + " CAD";
-        NewOrderDialogCommissionBottomFinalTextRep_top.innerText = "Payable Amount: "+totalAmountCAD+".00 CAD";
-        NewOrderDialogCommissionBottomFinalTextRep.innerText = "PiEx Commission: " + ((COMMISSION_CAD > 100) ? COMMISSION_CAD + ".00" : (COMMISSION_CAD + "%")) + " - " + commission+".00" + " CAD";
+        NewOrderDialogCommissionBottomFinalTextRep_top.innerText = "Payable Amount: "+totalAmountCAD+ " CAD";
+        NewOrderDialogCommissionBottomFinalTextRep.innerText = "PiEx Commission: " + ((COMMISSION_CAD > 100) ? COMMISSION_CAD : (COMMISSION_CAD + "%")) + " - " + commission + " CAD";
 
         NewBankAccountLocation = "CAD";
         window.document.getElementById("account_clear_code").value="-";
@@ -966,11 +969,11 @@ async function sendBankAccountDataToAPIBalance(e,id,balance) {
     formData.append("id",id);
     if(window.document.getElementById("currency_account_name").innerText.includes("IR"))
     {
-        formData.append("account_balace", window.document.getElementById("currency_propose_input").value.replaceAll(",","").replaceAll(".00",""));
+        formData.append("account_balace", window.document.getElementById("currency_propose_input").value.replaceAll(",",""));
     }
     else
     {
-        formData.append("account_balace", window.document.getElementById("currency_value").value.replaceAll(",","").replaceAll(".00",""));
+        formData.append("account_balace", window.document.getElementById("currency_value").value.replaceAll(",",""));
     }
 
     if(InUpdateMode==true) {
@@ -1143,7 +1146,7 @@ async function OpenTakeCurrencyDialog(e,order_id,value,opration,most_cad,most_ir
         document.getElementById('currency_propose_input').value = most_irr;
         document.getElementById('currency_value').value = most_cad;
 
-        window.document.getElementById("NewOrderDialogCommissionBottomFinalPAY").innerText="Pay Now : "+formatNumberWithCommas(most_cad)+".00 CAD";
+        window.document.getElementById("NewOrderDialogCommissionBottomFinalPAY").innerText="Pay Now : "+formatNumberWithCommas(most_cad)+" CAD";
 
         NewBankAccountLocation = "IRR";
 

@@ -128,7 +128,8 @@ public class ExchangeOrders_Repo implements IExchangeOrder
     }
 
     @Override
-    public float GetSumBuyAllOrdersByCurrency(users_tbl user_id, String currency) {
+    public float GetSumBuyAllOrdersByCurrency(users_tbl user_id, String currency)
+    {
         try (Session session = sessionFactory.openSession()) {
             if(currency.equals("CAD")) {
                 List<exchange_orders_tbl> orderslst = session.createQuery("FROM exchange_orders_tbl Orders WHERE Orders.user_id.id = :userId AND Orders.payment_status LIKE 'Pending' AND Orders.currency_type = :currencyType")
