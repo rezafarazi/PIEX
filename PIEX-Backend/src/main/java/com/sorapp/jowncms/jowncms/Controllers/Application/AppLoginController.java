@@ -39,8 +39,6 @@ public class AppLoginController
     @Autowired
     KYC_Service KYCService;
 
-    public static users_tbl user_data;
-
     private final GoogleAuthenticator gAuth;
 
 
@@ -66,6 +64,8 @@ public class AppLoginController
     @PostMapping("/Login")
     public ModelAndView Login(@RequestParam(required = false) String rememberme,String username, String password, HttpServletResponse responsee, HttpServletRequest request)
     {
+        users_tbl user_data;
+
         ModelAndView response=new ModelAndView();
         if(CheckLogin(request))
         {
@@ -253,6 +253,8 @@ public class AppLoginController
     @PostMapping("/Login2F")
     public String Login2AFSubmit(HttpServletRequest request,HttpServletResponse response,@RequestParam String twofpass) throws Exception
     {
+        users_tbl user_data;
+
         if(CheckLogin(request))
         {
             return "redirect:/User/Panel/Dashboard";

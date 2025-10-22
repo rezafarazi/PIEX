@@ -89,16 +89,22 @@ public class Users_Service implements IUser
     {
         try
         {
-            try(Session session=sessionFactory.openSession())
+            try(Session session = sessionFactory.openSession())
             {
-                return (users_tbl) session.createQuery("FROM users_tbl user WHERE user.username LIKE :username OR user.email LIKE :username AND user.password LIKE :password AND user.user_type LIKE 'USER'")
-                        .setParameter("username",username)
-                        .setParameter("password",password)
-                        .list().get(0);
+                List<users_tbl> results = session.createQuery(
+                                "FROM users_tbl user WHERE (user.username = :username OR user.email = :username) " +
+                                        "AND user.password = :password AND user.user_type = 'USER'",
+                                users_tbl.class)
+                        .setParameter("username", username)
+                        .setParameter("password", password)
+                        .list();
+
+                return results.isEmpty() ? null : results.get(0);
             }
         }
         catch (Exception e)
         {
+            e.printStackTrace(); // برای دیباگ کردن
             return null;
         }
     }
