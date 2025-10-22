@@ -18,6 +18,10 @@ import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.io.FileUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.core.io.InputStreamResource;
+import org.springframework.core.io.Resource;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
@@ -26,6 +30,7 @@ import org.springframework.web.servlet.ModelAndView;
 
 import javax.servlet.http.HttpServletRequest;
 import java.io.File;
+import java.io.FileInputStream;
 
 @Slf4j
 @RequiredArgsConstructor
@@ -72,6 +77,8 @@ public class AdminFIleManagerController
 
     @Value("${FileManagerRoot}")
     String FileManager;
+
+
 
 
 
@@ -172,6 +179,41 @@ public class AdminFIleManagerController
         return "redirect:" + request.getHeader("referer");
     }
 
+    @RequestMapping(value = "/Panel/FileManager/Download",method = RequestMethod.GET)
+    public ResponseEntity<Resource> DownloadFile(HttpServletRequest request)
+    {
+        System.out.println("Get remove file");
+        try
+        {
+            String path=request.getParameter("path");
+            String name=request.getParameter("name");
+            File file;
+            if(path.equals("null"))
+            {
+                file = new File(FileManager + "/" + name);
+                System.out.println("Removed"+file.getPath());
+            }
+            else
+            {
+                file = new File(FileManager + "/" + path + "/" + name);
+                System.out.println("Removed"+file.getPath());
+            }
+
+
+            InputStreamResource resource = new InputStreamResource(new FileInputStream(file.getAbsoluteFile()));
+
+            return ResponseEntity.ok()
+                    .contentLength(file.length())
+                    .contentType(MediaType.APPLICATION_OCTET_STREAM)
+                    .body(resource);
+        }
+        catch (Exception e)
+        {
+            System.out.println(e.getMessage());
+        }
+        return null;
+    }
+
     @RequestMapping(value = "/Panel/FileManager/DeleteDir",method = RequestMethod.GET)
     public String RemoveDirectory(HttpServletRequest request)
     {
@@ -187,6 +229,8 @@ public class AdminFIleManagerController
         return "redirect:" + request.getHeader("referer");
     }
     /****************FileMnager End****************/
+
+
 
 
 }
