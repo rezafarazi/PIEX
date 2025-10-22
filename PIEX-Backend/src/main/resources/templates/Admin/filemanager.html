@@ -82,7 +82,7 @@
 
                             <tr th:each="file : ${files}" th:if="${!file.isDirectory()}">
                                 <th scope="row">
-                                    <a th:href="@{${(address==null)}? ${curentlocation}+'/'+${file.getName()}:${curentlocation}+'/'+${address}+'/'+${file.getName()}}">
+                                    <a th:href="@{'/Admin/Panel/FileManager/Download?name='+${file.getName()}+'&path='+${address}}">
                                         <p th:text="${file.getName()}" />
                                     </a>
                                 </th>

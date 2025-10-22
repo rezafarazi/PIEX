@@ -349,7 +349,7 @@ public class AdminUserManageController
         Notification_Services.NewNotification(title,content_text,link,AdminAuthCheckMiddleware.user_data.getUsername(),false,user);
 
         //Send email
-        MailSender.SendSimpleEmail(user.getEmail(),title,content_text);
+        MailSender.SendSimpleEmail(user.getEmail(),title,content_text+"\n\r\nLog in to your PIEX account to see more.");
 
         return "redirect:" + request.getHeader("referer")+"?message=Notification sent successfully.";
     }
