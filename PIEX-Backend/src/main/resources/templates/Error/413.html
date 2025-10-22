@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>PIEX | 413</title>
+    <!-- plugins:css -->
+    <link rel="stylesheet" th:href="@{/Assets/Application/vendors/mdi/css/materialdesignicons.min.css}">
+    <link rel="stylesheet" th:href="@{/Assets/Application/vendors/css/vendor.bundle.base.css}">
+    <!-- endinject -->
+    <!-- Plugin css for this page -->
+    <!-- End plugin css for this page -->
+    <!-- inject:css -->
+    <!-- endinject -->
+    <!-- Layout styles -->
+    <link rel="stylesheet" th:href="@{/Assets/Application/css/style.css}">
+    <link rel="stylesheet" th:href="@{/Assets/Application/css/costum.css}">
+    <!-- End layout styles -->
+    <!-- Viewport settings for mobile responsiveness -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"/>
+
+    <!-- Favicon settings -->
+    <link rel="shortcut icon" type="image/x-icon" th:href="@{/Assets/Application/splash/favicon.ico}"/>
+    <link rel="icon" type="image/png" th:href="@{/Assets/Application/splash/img/32.png}" sizes="32x32"/>
+    <link rel="icon" type="image/png" th:href="@{/Assets/Application/splash/img/192.png}" sizes="192x192"/>
+
+    <!-- SEO Meta Info -->
+    <meta name="description" content="PiEx - Innovative online currency exchange platform for secure trading between Canadian Dollar (CAD) and Iranian Rial (IRR)."/>
+    <meta name="keywords" content="PiEx, Currency Exchange, CAD IRR, Online Trading, Forex, Secure Transactions, Digital Wallet, Money Transfer, VAYA Media"/>
+    <meta name="copyright" content="2025 PiEx - All rights reserved."/>
+    <meta itemprop="name" content="PiEx"/>
+    <meta itemprop="description" content="PiEx - A secure and user-friendly online platform for currency exchange, powered by VAYA Media."/>
+    <meta itemprop="image" th:content="@{/Assets/Application/splash/img/logo.png}"/>
+
+    <!-- Twitter Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image"/>
+    <meta name="twitter:title" content="PiEx - Online Currency Exchange"/>
+    <meta name="twitter:description" content="Trade Canadian Dollar and Iranian Rial securely with PiEx. Transparent, fast, and reliable exchange platform."/>
+    <meta name="twitter:image:src" content="img/logo.png"/>
+    <meta name="twitter:image:alt" content="PiEx Logo"/>
+    <meta name="twitter:domain" content="https://www.piex.io"/>
+
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="PiEx - Secure Online Currency Exchange"/>
+    <meta property="og:type" content="website"/>
+    <meta property="og:url" content="https://www.piex.io"/>
+    <meta property="og:image" th:content="@{/Assets/Application/splash/img/logo.png}"/>
+    <meta property="og:image:width" content="500"/>
+    <meta property="og:image:height" content="500"/>
+    <meta property="og:description" content="PiEx is an innovative platform for exchanging Canadian Dollar and Iranian Rial with advanced security, transparent processes, and real-time rates."/>
+    <meta property="og:site_name" content="PiEx"/>
+    <meta property="og:locale" content="en_US"/>
+    <meta property="og:article:author" content="VAYA Media Development Team"/>
+
+    <!-- SEO/Generator -->
+    <meta name="generator" content="VAYABox CMS by VAYA Media"/>
+    <meta name="robots" content="INDEX,FOLLOW"/>
+    <meta name="publisher" content="VAYA Media"/>
+    <meta name="author" content="VAYA Media Development Team"/>
+
+    <!-- Mobile App Configurations -->
+    <meta name="theme-color" content="#0a1f44"/>
+    <meta name="mobile-web-app-capable" content="yes"/>
+    <meta name="apple-touch-fullscreen" content="yes"/>
+    <meta name="apple-mobile-web-app-title" content="PiEx"/>
+    <meta name="apple-mobile-web-app-capable" content="yes"/>
+    <link rel="apple-touch-icon" th:href="@{/Assets/Application/splash/img/logo.png}" sizes="180x180"/>
+    <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
+
+    <link rel="apple-touch-startup-image" media="screen and (device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" th:href="@{/Assets/Application/splash/splash_screens/iPhone_17_Pro_Max__iPhone_16_Pro_Max_landscape.png}">
+    <link rel="apple-touch-startup-image" media="screen and (device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" th:href="@{/Assets/Application/splash/splash_screens/iPhone_17_Pro__iPhone_17__iPhone_16_Pro_landscape.png}">
+    <link rel="apple-touch-startup-image" media="screen and (device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" th:href="@{/Assets/Application/splash/splash_screens/iPhone_16_Plus__iPhone_15_Pro_Max__iPhone_15_Plus__iPhone_14_Pro_Max_landscape.png}">
+    <link rel="apple-touch-startup-image" media="screen and (device-width: 420px) and (device-height: 912px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" th:href="@{/Assets/Application/splash/splash_screens/iPhone_Air_landscape.png}">
+    <link rel="apple-touch-startup-image" media="screen and (device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" th:href="@{/Assets/Application/splash/splash_screens/iPhone_16__iPhone_15_Pro__iPhone_15__iPhone_14_Pro_landscape.png}">
+    <link rel="apple-touch-startup-image" media="screen and (device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" th:href="@{/Assets/Application/splash/splash_screens/iPhone_14_Plus__iPhone_13_Pro_Max__iPhone_12_Pro_Max_landscape.png}">
+    <link rel="apple-touch-startup-image" media="screen and (device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" th:href="@{/Assets/Application/splash/splash_screens/iPhone_16e__iPhone_14__iPhone_13_Pro__iPhone_13__iPhone_12_Pro__iPhone_12_landscape.png}">
+    <link rel="apple-touch-startup-image" media="screen and (device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" th:href="@{/Assets/Application/splash/splash_screens/iPhone_13_mini__iPhone_12_mini__iPhone_11_Pro__iPhone_XS__iPhone_X_landscape.png}">
+    <link rel="apple-touch-startup-image" media="screen and (device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" th:href="@{/Assets/Application/splash/splash_screens/iPhone_11_Pro_Max__iPhone_XS_Max_landscape.png}">
+    <link rel="apple-touch-startup-image" media="screen and (device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" th:href="@{/Assets/Application/splash/splash_screens/iPhone_11__iPhone_XR_landscape.png}">
+    <link rel="apple-touch-startup-image" media="screen and (device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" th:href="@{/Assets/Application/splash/splash_screens/iPhone_8_Plus__iPhone_7_Plus__iPhone_6s_Plus__iPhone_6_Plus_landscape.png}">
+    <link rel="apple-touch-startup-image" media="screen and (device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" th:href="@{/Assets/Application/splash/splash_screens/iPhone_8__iPhone_7__iPhone_6s__iPhone_6__4.7__iPhone_SE_landscape.png}">
+    <link rel="apple-touch-startup-image" media="screen and (device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" th:href="@{/Assets/Application/splash/splash_screens/4__iPhone_SE__iPod_touch_5th_generation_and_later_landscape.png}">
+    <link rel="apple-touch-startup-image" media="screen and (device-width: 1032px) and (device-height: 1376px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" th:href="@{/Assets/Application/splash/splash_screens/13__iPad_Pro_M4_landscape.png}">
+    <link rel="apple-touch-startup-image" media="screen and (device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" th:href="@{/Assets/Application/splash/splash_screens/12.9__iPad_Pro_landscape.png}">
+    <link rel="apple-touch-startup-image" media="screen and (device-width: 834px) and (device-height: 1210px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" th:href="@{/Assets/Application/splash/splash_screens/11__iPad_Pro_M4_landscape.png}">
+    <link rel="apple-touch-startup-image" media="screen and (device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" th:href="@{/Assets/Application/splash/splash_screens/11__iPad_Pro__10.5__iPad_Pro_landscape.png}">
+    <link rel="apple-touch-startup-image" media="screen and (device-width: 820px) and (device-height: 1180px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" th:href="@{/Assets/Application/splash/splash_screens/10.9__iPad_Air_landscape.png}">
+    <link rel="apple-touch-startup-image" media="screen and (device-width: 834px) and (device-height: 1112px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" th:href="@{/Assets/Application/splash/splash_screens/10.5__iPad_Air_landscape.png}">
+    <link rel="apple-touch-startup-image" media="screen and (device-width: 810px) and (device-height: 1080px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" th:href="@{/Assets/Application/splash/splash_screens/10.2__iPad_landscape.png}">
+    <link rel="apple-touch-startup-image" media="screen and (device-width: 768px) and (device-height: 1024px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" th:href="@{/Assets/Application/splash/splash_screens/9.7__iPad_Pro__7.9__iPad_mini__9.7__iPad_Air__9.7__iPad_landscape.png}">
+    <link rel="apple-touch-startup-image" media="screen and (device-width: 744px) and (device-height: 1133px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" th:href="@{/Assets/Application/splash/splash_screens/8.3__iPad_Mini_landscape.png}">
+    <link rel="apple-touch-startup-image" media="screen and (device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" th:href="@{/Assets/Application/splash/splash_screens/iPhone_17_Pro_Max__iPhone_16_Pro_Max_portrait.png}">
+    <link rel="apple-touch-startup-image" media="screen and (device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" th:href="@{/Assets/Application/splash/splash_screens/iPhone_17_Pro__iPhone_17__iPhone_16_Pro_portrait.png}">
+    <link rel="apple-touch-startup-image" media="screen and (device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" th:href="@{/Assets/Application/splash/splash_screens/iPhone_16_Plus__iPhone_15_Pro_Max__iPhone_15_Plus__iPhone_14_Pro_Max_portrait.png}">
+    <link rel="apple-touch-startup-image" media="screen and (device-width: 420px) and (device-height: 912px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" th:href="@{/Assets/Application/splash/splash_screens/iPhone_Air_portrait.png}">
+    <link rel="apple-touch-startup-image" media="screen and (device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" th:href="@{/Assets/Application/splash/splash_screens/iPhone_16__iPhone_15_Pro__iPhone_15__iPhone_14_Pro_portrait.png}">
+    <link rel="apple-touch-startup-image" media="screen and (device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" th:href="@{/Assets/Application/splash/splash_screens/iPhone_14_Plus__iPhone_13_Pro_Max__iPhone_12_Pro_Max_portrait.png}">
+    <link rel="apple-touch-startup-image" media="screen and (device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" th:href="@{/Assets/Application/splash/splash_screens/iPhone_16e__iPhone_14__iPhone_13_Pro__iPhone_13__iPhone_12_Pro__iPhone_12_portrait.png}">
+    <link rel="apple-touch-startup-image" media="screen and (device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" th:href="@{/Assets/Application/splash/splash_screens/iPhone_13_mini__iPhone_12_mini__iPhone_11_Pro__iPhone_XS__iPhone_X_portrait.png}">
+    <link rel="apple-touch-startup-image" media="screen and (device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" th:href="@{/Assets/Application/splash/splash_screens/iPhone_11_Pro_Max__iPhone_XS_Max_portrait.png}">
+    <link rel="apple-touch-startup-image" media="screen and (device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" th:href="@{/Assets/Application/splash/splash_screens/iPhone_11__iPhone_XR_portrait.png}">
+    <link rel="apple-touch-startup-image" media="screen and (device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" th:href="@{/Assets/Application/splash/splash_screens/iPhone_8_Plus__iPhone_7_Plus__iPhone_6s_Plus__iPhone_6_Plus_portrait.png}">
+    <link rel="apple-touch-startup-image" media="screen and (device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" th:href="@{/Assets/Application/splash/splash_screens/iPhone_8__iPhone_7__iPhone_6s__iPhone_6__4.7__iPhone_SE_portrait.png}">
+    <link rel="apple-touch-startup-image" media="screen and (device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" th:href="@{/Assets/Application/splash/splash_screens/4__iPhone_SE__iPod_touch_5th_generation_and_later_portrait.png}">
+    <link rel="apple-touch-startup-image" media="screen and (device-width: 1032px) and (device-height: 1376px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" th:href="@{/Assets/Application/splash/splash_screens/13__iPad_Pro_M4_portrait.png}">
+    <link rel="apple-touch-startup-image" media="screen and (device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" th:href="@{/Assets/Application/splash/splash_screens/12.9__iPad_Pro_portrait.png}">
+    <link rel="apple-touch-startup-image" media="screen and (device-width: 834px) and (device-height: 1210px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" th:href="@{/Assets/Application/splash/splash_screens/11__iPad_Pro_M4_portrait.png}">
+    <link rel="apple-touch-startup-image" media="screen and (device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" th:href="@{/Assets/Application/splash/splash_screens/11__iPad_Pro__10.5__iPad_Pro_portrait.png}">
+    <link rel="apple-touch-startup-image" media="screen and (device-width: 820px) and (device-height: 1180px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" th:href="@{/Assets/Application/splash/splash_screens/10.9__iPad_Air_portrait.png}">
+    <link rel="apple-touch-startup-image" media="screen and (device-width: 834px) and (device-height: 1112px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" th:href="@{/Assets/Application/splash/splash_screens/10.5__iPad_Air_portrait.png}">
+    <link rel="apple-touch-startup-image" media="screen and (device-width: 810px) and (device-height: 1080px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" th:href="@{/Assets/Application/splash/splash_screens/10.2__iPad_portrait.png}">
+    <link rel="apple-touch-startup-image" media="screen and (device-width: 768px) and (device-height: 1024px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" th:href="@{/Assets/Application/splash/splash_screens/9.7__iPad_Pro__7.9__iPad_mini__9.7__iPad_Air__9.7__iPad_portrait.png}">
+    <link rel="apple-touch-startup-image" media="screen and (device-width: 744px) and (device-height: 1133px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" th:href="@{/Assets/Application/splash/splash_screens/8.3__iPad_Mini_portrait.png}">
+
+</head>
+<body>
+
+
+
+<div class="container-scroller">
+    <div class="container-fluid page-body-wrapper full-page-wrapper">
+        <div class="content-wrapper d-flex align-items-center text-center error-page bg-info">
+            <div class="row flex-grow">
+                <div class="col-lg-7 mx-auto text-white">
+                    <div class="row align-items-center d-flex flex-row">
+                        <div class="col-lg-6 text-lg-right pr-lg-4">
+                            <h1 class="display-1 mb-0">413</h1>
+                        </div>
+                        <div class="col-lg-6 error-page-divider text-lg-left pl-lg-4">
+                            <h2>SORRY!</h2>
+                            <h3 class="font-weight-light">Payload Too Large!</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- content-wrapper ends -->
+    </div>
+    <!-- page-body-wrapper ends -->
+</div>
+
+
+<!-- container-scroller -->
+<!-- plugins:js -->
+<script th:src="@{/Assets/Application/vendors/js/vendor.bundle.base.js}"></script>
+<!-- endinject -->
+<!-- Plugin js for this page -->
+<!-- End plugin js for this page -->
+<!-- inject:js -->
+<script th:src="@{/Assets/Application/js/off-canvas.js}"></script>
+<script th:src="@{/Assets/Application/js/hoverable-collapse.js}"></script>
+<script th:src="@{/Assets/Application/js/misc.js}"></script>
+<script th:src="@{/Assets/Application/js/settings.js}"></script>
+<script th:src="@{/Assets/Application/js/todolist.js}"></script>
+<!-- endinject -->
+</body>
+</html>
