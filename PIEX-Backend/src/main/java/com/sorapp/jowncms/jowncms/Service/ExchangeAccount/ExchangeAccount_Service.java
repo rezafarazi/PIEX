@@ -111,7 +111,8 @@ public class ExchangeAccount_Service
                     NAccount.setShaba(account_clear_code);
                     NAccount.setAccount_location(account_location);
                     NAccount.setAccount_user_name(aacount_user_name);
-                    NAccount.setAccount_status(account_status);
+//                    NAccount.setAccount_status(account_status);
+                    NAccount.setAccount_status("WaitForAdminCheck");
                     NAccount.setAccount_currency_type(account_currency_type);
                     NAccount.setAccount_balance(NAccount.getAccount_balance() + Float.parseFloat(account_balace));
                     NAccount.setAccount_last_edit_datetime(DateTime.GetCurrentDateTime());
@@ -296,7 +297,10 @@ public class ExchangeAccount_Service
 //            }
 
             // Save changes
-            account.setAccount_status("Active");
+            if(!account.getReceipt_code().toUpperCase().contains("WAIT")) {
+                account.setAccount_status("Active");
+            }
+
             ExchangeAccount.GetUpdateExchangeAccount(account);
 
             return true;

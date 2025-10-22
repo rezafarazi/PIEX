@@ -396,12 +396,14 @@ function CalculateCommission(e)
         BankAccountAddress.innerText = CABank;
 
         // Set propose input
-        if(currencyType === "IRR") {
-            propose_title.innerText = "At what price do you want to sell/buy? (By CAD)";
-            currency_propose.value = formatNumberWithCommas(totalAmountCAD);
-        } else {
-            propose_title.innerText = "At what price do you want to sell/buy? (By IRR)";
-            currency_propose.value = formatNumberWithCommas(equivalentIRR);
+        if(currency_propose.value == "") {
+            if (currencyType === "IRR") {
+                propose_title.innerText = "At what price do you want to sell/buy? (By CAD)";
+                currency_propose.value = formatNumberWithCommas(totalAmountCAD);
+            } else {
+                propose_title.innerText = "At what price do you want to sell/buy? (By IRR)";
+                currency_propose.value = formatNumberWithCommas(equivalentIRR);
+            }
         }
 
         // Total payment = amount + commission (all in CAD)
@@ -429,7 +431,16 @@ function CalculateCommission(e)
     } else if (orderOperationType === "Buy") {
         // For Buy operation, user enters CAD amount, commission calculated in IRR
         totalAmountCAD = amount;
-        equivalentIRR = Math.round(totalAmountCAD * IRR_VALUE);
+
+        if(currency_propose.value == "") {
+            equivalentIRR = Math.round(totalAmountCAD * IRR_VALUE);
+        }
+        else{
+            equivalentIRR = parseInt(currency_propose.value.replaceAll(",",""));
+        }
+
+        console.log(equivalentIRR);
+
 
         // Calculate commission in IRR
         if (COMMISSION_IRR >= 100) {
@@ -440,18 +451,22 @@ function CalculateCommission(e)
             commission = Math.round((equivalentIRR * COMMISSION_IRR) / 100);
         }
 
+        console.log(commission);
+
         finalAmount = commission;
 
         // Set bank account address
         BankAccountAddress.innerText = IRBank;
 
         // Set propose input
-        if(currencyType === "IRR") {
-            propose_title.innerText = "At what price do you want to sell/buy? (By CAD)";
-            currency_propose.value = formatNumberWithCommas(totalAmountCAD);
-        } else {
-            propose_title.innerText = "At what price do you want to sell/buy? (By IRR)";
-            currency_propose.value = formatNumberWithCommas(equivalentIRR);
+        if(currency_propose.value == "") {
+            if (currencyType === "IRR") {
+                propose_title.innerText = "At what price do you want to sell/buy? (By CAD)";
+                currency_propose.value = formatNumberWithCommas(totalAmountCAD);
+            } else {
+                propose_title.innerText = "At what price do you want to sell/buy? (By IRR)";
+                currency_propose.value = formatNumberWithCommas(equivalentIRR);
+            }
         }
 
         // Total payment = IRR equivalent + commission (all in IRR)
