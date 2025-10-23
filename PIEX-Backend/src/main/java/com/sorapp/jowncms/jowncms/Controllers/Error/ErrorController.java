@@ -55,4 +55,13 @@ public class ErrorController
     }
 
 
+    @GetMapping("504")
+    public ModelAndView TimeOutError()
+    {
+        ModelAndView result=new ModelAndView();
+        result.setViewName("Error/504");
+        return result;
+    }
+
+
 }
