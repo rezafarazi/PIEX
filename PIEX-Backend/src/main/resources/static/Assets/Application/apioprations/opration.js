@@ -424,7 +424,7 @@ function CalculateCommission(e)
         NewOrderDialogCommissionBottomFinalText.innerText =
             "Pay Now " + commission.toFixed(2) + " CAD in commission. \nFinal total to pay: " + totalPayment.toFixed(2) + " CAD";
         NewOrderDialogCommissionBottomFinalTextRep_top.innerText =
-            "Payable Amount: " + totalPayment.toFixed(2) + " CAD";
+            "Payable Amount: " + (totalPayment - commission).toFixed(2) + " CAD";
         NewOrderDialogCommissionBottomFinalTextRep.innerText =
             "PiEx Commission: " + ((COMMISSION_CAD >= 100) ? COMMISSION_CAD.toFixed(2) + " CAD" : (COMMISSION_CAD + "%")) + " - " + commission.toFixed(2) + " CAD";
 
@@ -487,7 +487,7 @@ function CalculateCommission(e)
         NewOrderDialogCommissionBottomFinalText.innerText =
             "Pay Now " + formatNumberWithCommas(commission) + " IRR in commission. \nFinal total to pay: " + formatNumberWithCommas(totalPaymentIRR) + " IRR";
         NewOrderDialogCommissionBottomFinalTextRep_top.innerText =
-            "Payable Amount: " + formatNumberWithCommas(totalPaymentIRR) + " IRR";
+            "Payable Amount: " + formatNumberWithCommas(totalPaymentIRR - commission) + " IRR";
         NewOrderDialogCommissionBottomFinalTextRep.innerText =
             "PiEx Commission: " + ((COMMISSION_IRR >= 100) ? formatNumberWithCommas(COMMISSION_IRR) + " IRR" : (COMMISSION_IRR + "%")) + " - " + formatNumberWithCommas(commission) + " IRR";
     }
