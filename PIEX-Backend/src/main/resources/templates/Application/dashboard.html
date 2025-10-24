@@ -341,7 +341,18 @@
                         <div class="card dash_height_kycstatus_and_crency">
                             <div class="card-body">
                                 <h4 class="card-title">KYC Section</h4>
-                                <canvas id="transaction-history" class="transaction-chart"></canvas>
+                                <canvas id="transaction-history" class="transaction-chart kyc_chart"></canvas>
+                                
+                                <style>
+                                    .kyc_chart
+                                    {
+                                        width: 100% !important;
+                                        height: auto !important;
+                                        aspect-ratio: 8 / 4;
+                                        overflow: hidden;
+                                    }
+                                </style>
+                                
                                 <div class="bg-gray-dark d-flex d-md-block d-xl-flex flex-row py-3 px-4 px-md-3 px-xl-4 rounded mt-3">
                                     <div class="text-md-center text-xl-left kyc_text">
                                         <h6 class="mb-1">User Actions</h6>
@@ -381,163 +392,265 @@
         $.fn.andSelf = function() {
             return this.addBack.apply(this, arguments);
         }
+
         $(function() {
             if ($("#transaction-history").length) {
                 var kycStatus = [[${KYCStatus}]];
+                kycStatus = String(kycStatus).trim();
+
                 var statusText = "";
-                var colors = ["#111111", "#111111", "#111111"];
-                var dataValues = [33, 33, 34];
+                var colors = [];
+                var dataValues = [];
 
-                if (kycStatus == 0) {
-                    statusText = "No Data";
-                    colors = ["#00d25b", "#111111", "#111111"]; // Step 1 completed, others pending
-                } else if (kycStatus == 1) {
+                if (kycStatus === "0" || kycStatus === 0) {
+                    statusText = "Awaiting KYC Upload";
+                    colors = ["#00d25b", "#111111", "#111111"];
+                    dataValues = [100, 0, 0];
+                } else if (kycStatus === "1" || kycStatus === 1) {
                     statusText = "Active";
-                    colors = ["#00d25b", "#00d25b", "#00d25b"]; // All completed
-                } else if (kycStatus == 2) {
-                    statusText = "Wait For Accept from Admin";
-                    colors = ["#00d25b", "#00d25b", "#111111"]; // Steps 1 and 2 completed, 3 pending
-                } else if (kycStatus == 3) {
-                    statusText = "Reject";
-                    colors = ["#00d25b", "#00d25b", "#ff0000"]; // Steps 1 and 2 completed, 3 rejected (red)
+                    colors = ["#00d25b", "#00d25b", "#00d25b"];
+                    dataValues = [33.33, 33.33, 33.34];
+                } else if (kycStatus === "2" || kycStatus === 2) {
+                    statusText = "Pending Approval";
+                    colors = ["#00d25b", "#00d25b", "#111111"];
+                    dataValues = [50, 50, 0];
+                } else if (kycStatus === "3" || kycStatus === 3) {
+                    statusText = "Rejected";
+                    colors = ["#00d25b", "#00d25b", "#ff0000"];
+                    dataValues = [33.33, 33.33, 33.34];
+                } else {
+                    statusText = "Unknown Status";
+                    colors = ["#111111", "#111111", "#111111"];
+                    dataValues = [33.33, 33.33, 33.34];
                 }
 
-                var areaData = {
-                    labels: ["Step : Login", "Step : Upload KYC", "Step : Accept KYC FROM Admin"],
-                    datasets: [{
-                        data: dataValues,
-                        backgroundColor: colors
-                    }]
-                };
-                var areaOptions = {
-                    responsive: true,
-                    maintainAspectRatio: true,
-                    segmentShowStroke: false,
-                    cutoutPercentage: 70,
-                    elements: {
-                        arc: {
-                            borderWidth: 0
+                function initKYCChart() {
+                    // Clear any existing chart instance
+                    if (window.kycChart) {
+                        window.kycChart.destroy();
+                        window.kycChart = null;
+                    }
+
+                    // Get canvas and clear it completely
+                    var canvas = document.getElementById("transaction-history");
+                    if (!canvas) return;
+
+                    var ctx = canvas.getContext("2d");
+
+                    // Clear the canvas completely
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                    // Reset canvas size
+                    canvas.style.width = '100%';
+                    canvas.style.height = '100%';
+
+                    var areaData = {
+                        labels: ["Step: Login", "Step: Upload KYC", "Step: Admin Approval"],
+                        datasets: [{
+                            data: dataValues,
+                            backgroundColor: colors,
+                            borderWidth: 0,
+                            borderColor: 'transparent'
+                        }]
+                    };
+
+                    var areaOptions = {
+                        responsive: true,
+                        maintainAspectRatio: true,
+                        segmentShowStroke: false,
+                        cutoutPercentage: 70,
+                        circumference: Math.PI * 2,
+                        rotation: -Math.PI / 2,
+                        animation: {
+                            animateRotate: true,
+                            animateScale: false,
+                            duration: 1000
+                        },
+                        elements: {
+                            arc: {
+                                borderWidth: 0
+                            }
+                        },
+                        legend: {
+                            display: false
+                        },
+                        tooltips: {
+                            enabled: true,
+                            callbacks: {
+                                label: function(tooltipItem, data) {
+                                    var label = data.labels[tooltipItem.index] || '';
+                                    var value = data.datasets[0].data[tooltipItem.index];
+                                    if (value > 0) {
+                                        return label + ': ' + value.toFixed(1) + '%';
+                                    }
+                                    return label + ': Not Started';
+                                }
+                            }
+                        },
+                        // Critical: Handle resize events properly
+                        onResize: function(chart, size) {
+                            // Force redraw on resize
+                            chart.update();
                         }
-                    },
-                    legend: {
-                        display: false
-                    },
-                    tooltips: {
-                        enabled: true
-                    }
+                    };
+
+                    var transactionhistoryChartPlugins = {
+                        beforeDraw: function(chart) {
+                            var width = chart.chart.width,
+                                height = chart.chart.height,
+                                ctx = chart.chart.ctx;
+
+                            // Clear the canvas before drawing
+                            ctx.save();
+                            ctx.clearRect(0, 0, width, height);
+                            ctx.restore();
+
+                            // Draw main title "KYC Status"
+                            ctx.save();
+                            ctx.font = "1rem sans-serif";
+                            ctx.textAlign = 'center';
+                            ctx.textBaseline = "middle";
+                            ctx.fillStyle = "#ffffff";
+
+                            var text = "KYC Status",
+                                textX = Math.round(width / 2),
+                                textY = Math.round(height / 2) - 10;
+
+                            ctx.fillText(text, textX, textY);
+
+                            // Draw status text below
+                            ctx.font = "0.75rem sans-serif";
+                            ctx.fillStyle = "#6c7293";
+
+                            var texts = statusText,
+                                textsX = Math.round(width / 2),
+                                textsY = Math.round(height / 2) + 15;
+
+                            ctx.fillText(texts, textsX, textsY);
+                            ctx.restore();
+                        }
+                    };
+
+                    // Create new chart instance
+                    window.kycChart = new Chart(ctx, {
+                        type: 'doughnut',
+                        data: areaData,
+                        options: areaOptions,
+                        plugins: transactionhistoryChartPlugins
+                    });
                 }
-                var transactionhistoryChartPlugins = {
-                    beforeDraw: function(chart) {
-                        var width = chart.chart.width,
-                            height = chart.chart.height,
-                            ctx = chart.chart.ctx;
 
-                        ctx.restore();
-                        var fontSize = 1;
-                        ctx.font = fontSize + "rem sans-serif";
-                        ctx.textAlign = 'center';
-                        ctx.textBaseline = "middle";
-                        ctx.fillStyle = "#ffffff";
+                // Initialize chart
+                initKYCChart();
 
-                        var text = "KYC Status",
-                            textX = Math.round(width / 2),
-                            textY = height / 2;
-
-                        ctx.fillText(text, textX, textY);
-
-                        ctx.restore();
-                        var fontSize = 0.75;
-                        ctx.font = fontSize + "rem sans-serif";
-                        ctx.textAlign = 'center';
-                        ctx.textBaseline = "middle";
-                        ctx.fillStyle = "#6c7293";
-
-                        // var texts = statusText,
-                        //     textsX = Math.round(width / 2),
-                        //     textsY = height / 2 + 20;
-                        //
-                        // ctx.fillText(texts, textsX, textsY);
-                        ctx.save();
-                    }
-                }
-                var transactionhistoryChartCanvas = $("#transaction-history").get(0).getContext("2d");
-                var transactionhistoryChart = new Chart(transactionhistoryChartCanvas, {
-                    type: 'doughnut',
-                    data: areaData,
-                    options: areaOptions,
-                    plugins: transactionhistoryChartPlugins
+                // Handle window resize with debounce
+                var resizeTimer;
+                $(window).on('resize', function() {
+                    clearTimeout(resizeTimer);
+                    resizeTimer = setTimeout(function() {
+                        initKYCChart();
+                    }, 250);
                 });
             }
+
+            // Arabic version (if needed)
             if ($("#transaction-history-arabic").length) {
-                var areaData = {
-                    labels: ["Paypal", "Stripe","Cash"],
-                    datasets: [{
-                        data: [55, 25, 20],
-                        backgroundColor: [
-                            "#111111","#00d25b","#ffab00"
-                        ]
+                function initArabicChart() {
+                    if (window.arabicChart) {
+                        window.arabicChart.destroy();
+                        window.arabicChart = null;
                     }
-                    ]
-                };
-                var areaOptions = {
-                    responsive: true,
-                    maintainAspectRatio: true,
-                    segmentShowStroke: false,
-                    cutoutPercentage: 70,
-                    elements: {
-                        arc: {
+
+                    var canvas = document.getElementById("transaction-history-arabic");
+                    if (!canvas) return;
+
+                    var ctx = canvas.getContext("2d");
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                    var areaData = {
+                        labels: ["Paypal", "Stripe", "Cash"],
+                        datasets: [{
+                            data: [55, 25, 20],
+                            backgroundColor: ["#111111", "#00d25b", "#ffab00"],
                             borderWidth: 0
+                        }]
+                    };
+
+                    var areaOptions = {
+                        responsive: true,
+                        maintainAspectRatio: true,
+                        segmentShowStroke: false,
+                        cutoutPercentage: 70,
+                        elements: {
+                            arc: {
+                                borderWidth: 0
+                            }
+                        },
+                        legend: {
+                            display: false
+                        },
+                        tooltips: {
+                            enabled: true
+                        },
+                        onResize: function(chart, size) {
+                            chart.update();
                         }
-                    },
-                    legend: {
-                        display: false
-                    },
-                    tooltips: {
-                        enabled: true
-                    }
+                    };
+
+                    var transactionhistoryChartPlugins = {
+                        beforeDraw: function(chart) {
+                            var width = chart.chart.width,
+                                height = chart.chart.height,
+                                ctx = chart.chart.ctx;
+
+                            ctx.save();
+                            ctx.clearRect(0, 0, width, height);
+                            ctx.restore();
+
+                            ctx.save();
+                            ctx.font = "1rem sans-serif";
+                            ctx.textAlign = 'left';
+                            ctx.textBaseline = "middle";
+                            ctx.fillStyle = "#ffffff";
+
+                            var text = "$1200",
+                                textX = Math.round((width - ctx.measureText(text).width) / 2),
+                                textY = height / 2.4;
+
+                            ctx.fillText(text, textX, textY);
+
+                            ctx.font = "0.75rem sans-serif";
+                            ctx.fillStyle = "#6c7293";
+
+                            var texts = "-",
+                                textsX = Math.round((width - ctx.measureText(text).width) / 1.93),
+                                textsY = height / 1.7;
+
+                            ctx.fillText(texts, textsX, textsY);
+                            ctx.restore();
+                        }
+                    };
+
+                    window.arabicChart = new Chart(ctx, {
+                        type: 'doughnut',
+                        data: areaData,
+                        options: areaOptions,
+                        plugins: transactionhistoryChartPlugins
+                    });
                 }
-                var transactionhistoryChartPlugins = {
-                    beforeDraw: function(chart) {
-                        var width = chart.chart.width,
-                            height = chart.chart.height,
-                            ctx = chart.chart.ctx;
 
-                        ctx.restore();
-                        var fontSize = 1;
-                        ctx.font = fontSize + "rem sans-serif";
-                        ctx.textAlign = 'left';
-                        ctx.textBaseline = "middle";
-                        ctx.fillStyle = "#ffffff";
+                initArabicChart();
 
-                        var text = "$1200",
-                            textX = Math.round((width - ctx.measureText(text).width) / 2),
-                            textY = height / 2.4;
-
-                        ctx.fillText(text, textX, textY);
-
-                        ctx.restore();
-                        var fontSize = 0.75;
-                        ctx.font = fontSize + "rem sans-serif";
-                        ctx.textAlign = 'left';
-                        ctx.textBaseline = "middle";
-                        ctx.fillStyle = "#6c7293";
-
-                        var texts = "-",
-                            textsX = Math.round((width - ctx.measureText(text).width) / 1.93),
-                            textsY = height / 1.7;
-
-                        ctx.fillText(texts, textsX, textsY);
-                        ctx.save();
-                    }
-                }
-                var transactionhistoryChartCanvas = $("#transaction-history-arabic").get(0).getContext("2d");
-                var transactionhistoryChart = new Chart(transactionhistoryChartCanvas, {
-                    type: 'doughnut',
-                    data: areaData,
-                    options: areaOptions,
-                    plugins: transactionhistoryChartPlugins
+                var resizeTimerArabic;
+                $(window).on('resize', function() {
+                    clearTimeout(resizeTimerArabic);
+                    resizeTimerArabic = setTimeout(function() {
+                        initArabicChart();
+                    }, 250);
                 });
             }
+
+            // Owl Carousel configurations
             if ($('#owl-carousel-basic').length) {
                 $('#owl-carousel-basic').owlCarousel({
                     loop: true,
@@ -548,18 +661,13 @@
                     autoplayTimeout: 4500,
                     navText: ["<i class='mdi mdi-chevron-left'></i>", "<i class='mdi mdi-chevron-right'></i>"],
                     responsive: {
-                        0: {
-                            items: 1
-                        },
-                        600: {
-                            items: 1
-                        },
-                        1000: {
-                            items: 1
-                        }
+                        0: { items: 1 },
+                        600: { items: 1 },
+                        1000: { items: 1 }
                     }
                 });
             }
+
             var isrtl = $("body").hasClass("rtl");
             if ($('#owl-carousel-rtl').length) {
                 $('#owl-carousel-rtl').owlCarousel({
@@ -572,15 +680,9 @@
                     autoplayTimeout: 4500,
                     navText: ["<i class='mdi mdi-chevron-right'></i>", "<i class='mdi mdi-chevron-left'></i>"],
                     responsive: {
-                        0: {
-                            items: 1
-                        },
-                        600: {
-                            items: 1
-                        },
-                        1000: {
-                            items: 1
-                        }
+                        0: { items: 1 },
+                        600: { items: 1 },
+                        1000: { items: 1 }
                     }
                 });
             }

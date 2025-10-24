@@ -393,7 +393,7 @@ function CalculateCommission(e)
         equivalentIRR = Math.round(totalAmountCAD * IRR_VALUE);
 
         // Set bank account address
-        BankAccountAddress.innerText = CABank;
+        BankAccountAddress.innerText = "Canada Account\n"+CABank;
 
         // Set propose input
         if(currency_propose.value == "") {
@@ -456,7 +456,7 @@ function CalculateCommission(e)
         finalAmount = commission;
 
         // Set bank account address
-        BankAccountAddress.innerText = IRBank;
+        BankAccountAddress.innerText = "Iran Account \n"+IRBank;
 
         // Set propose input
         if(currency_propose.value == "") {
@@ -1101,7 +1101,7 @@ async function OpenTakeCurrencyDialog(e,order_id,value,opration,most_cad,most_ir
 
         NewBankAccountLocation = "CAD";
 
-        BankAccountAddress.innerText = IRBank;
+        BankAccountAddress.innerText = "Iran Account \n"+IRBank;
     }
     else if(opration == "Buy")
     {
@@ -1117,7 +1117,7 @@ async function OpenTakeCurrencyDialog(e,order_id,value,opration,most_cad,most_ir
 
         NewBankAccountLocation = "IRR";
 
-        BankAccountAddress.innerText = CABank;
+        BankAccountAddress.innerText = "Canada Account \n"+CABank;
     }
 
 
