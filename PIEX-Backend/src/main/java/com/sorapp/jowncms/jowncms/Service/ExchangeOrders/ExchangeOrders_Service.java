@@ -84,8 +84,12 @@ public class ExchangeOrders_Service
                 JReceipt=new JSONObject();
                 JReceipt.put("code",receiptnumber);
                 JReceipt.put("currency",currency_type);
-                JReceipt.put("value",currency_value);
                 JReceipt.put("status","WaitForAdminCheck");
+
+                if(opration.toUpperCase().equals("SELL"))
+                    JReceipt.put("value",mostpay_cad);
+                else
+                    JReceipt.put("value",mostpay_irr);
             }
             catch (Exception e)
             {
@@ -93,8 +97,12 @@ public class ExchangeOrders_Service
                 JReceipt=new JSONObject();
                 JReceipt.put("code",receiptnumber);
                 JReceipt.put("currency",currency_type);
-                JReceipt.put("value",currency_value);
                 JReceipt.put("status","Wait");
+
+                if(opration.toUpperCase().equals("SELL"))
+                    JReceipt.put("value",mostpay_cad);
+                else
+                    JReceipt.put("value",mostpay_irr);
             }
             JReceipts.put(JReceipt);
 

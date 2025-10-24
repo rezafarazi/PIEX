@@ -92,7 +92,7 @@ function GetChangeOrderOprationEvent(e)
     {
         for (var i = 0; i < AllBankAccountSPLIT.length; i++)
         {
-            if(AllBankAccountSPLIT[i].includes("-IR"))
+            if(AllBankAccountSPLIT[i].includes("-CA"))
             {
                 currency_account_name.innerHTML +=AllBankAccountSPLIT[i];
             }
@@ -102,7 +102,7 @@ function GetChangeOrderOprationEvent(e)
     {
         for (var i = 0; i < AllBankAccountSPLIT.length; i++)
         {
-            if(AllBankAccountSPLIT[i].includes("-CA"))
+            if(AllBankAccountSPLIT[i].includes("-IR"))
             {
                 currency_account_name.innerHTML +=AllBankAccountSPLIT[i];
             }
@@ -194,7 +194,9 @@ async function GetOnClickOnSubmitNewOrder(e)
         else {
             await sendBankAccountDataToAPIBalance(e,
                 window.document.getElementById("currency_account_name").value,
-                window.document.getElementById('currency_value').value.replaceAll(",", "").trim()
+                (window.document.getElementById("order_opration_type").value.trim()=="Sell")?
+                    window.document.getElementById('currency_value').value.replaceAll(",", "").trim():
+                    window.document.getElementById('currency_propose_input').value.replaceAll(",", "").trim()
             );
         }
 
@@ -414,7 +416,7 @@ function CalculateCommission(e)
             "Pay Now : " + totalPayment.toFixed(2) + " CAD";
 
         // Configure bank account fields for Sell (need IRR account to receive money)
-        NewBankAccountLocation = "IRR";
+        NewBankAccountLocation = "CAD";
         window.document.getElementById("account_clear_code").value = "";
         window.document.getElementById("account_clear_code").disabled = false;
         window.document.getElementById("account_number").value = "-";
@@ -477,7 +479,7 @@ function CalculateCommission(e)
             "Pay Now : " + formatNumberWithCommas(totalPaymentIRR) + " IRR";
 
         // Configure bank account fields for Buy (need CAD account to receive money)
-        NewBankAccountLocation = "CAD";
+        NewBankAccountLocation = "IRR";
         window.document.getElementById("account_clear_code").value = "-";
         window.document.getElementById("account_clear_code").disabled = true;
         window.document.getElementById("account_number").value = "";
@@ -698,15 +700,15 @@ async function GetAddNewBankAccountHandle(e)
 
                 if (NewBankAccountLocation != "")
                 {
-                    if (NewBankAccountLocation == "CAD")
-                    {
-                        formData.append('account_location', "CA");
-                        formData.append('account_b', document.getElementById('currency_value').value.replaceAll(",", "").trim());
-                    }
-                    else if (NewBankAccountLocation == "IRR")
+                    if (NewBankAccountLocation == "IRR")
                     {
                         formData.append('account_location', "IR");
                         formData.append('account_b', document.getElementById('currency_propose_input').value.replaceAll(",", "").trim());
+                    }
+                    else if (NewBankAccountLocation == "CAD")
+                    {
+                        formData.append('account_location', "CA");
+                        formData.append('account_b', document.getElementById('currency_value').value.replaceAll(",", "").trim());
                     }
 
                     formData.append('account_currency_type', NewBankAccountLocation);
@@ -716,12 +718,12 @@ async function GetAddNewBankAccountHandle(e)
                     if (document.getElementById('account_currency_type').value == "CAD")
                     {
                         formData.append('account_location', "CA");
-                        formData.append('account_b', document.getElementById('currency_value').value.replaceAll(",", "").trim());
+                        formData.append('account_b', document.getElementById('currency_propose_input').value.replaceAll(",", "").trim());
                     }
                     else if (document.getElementById('account_currency_type').value == "IRR")
                     {
                         formData.append('account_location', "IR");
-                        formData.append('account_b', document.getElementById('currency_propose_input').value.replaceAll(",", "").trim());
+                        formData.append('account_b', document.getElementById('currency_value').value.replaceAll(",", "").trim());
                     }
                 }
 
@@ -934,13 +936,13 @@ async function sendBankAccountDataToAPIBalance(e,id,balance) {
 
     const formData = new FormData();
     formData.append("id",id);
-    if(window.document.getElementById("currency_account_name").innerText.includes("IR"))
+    if(window.document.getElementById("currency_account_name").innerText.includes("CA"))
     {
-        formData.append("account_balace", window.document.getElementById("currency_propose_input").value.replaceAll(",",""));
+        formData.append("account_balace", window.document.getElementById("currency_value").value.replaceAll(",",""));
     }
     else
     {
-        formData.append("account_balace", window.document.getElementById("currency_value").value.replaceAll(",",""));
+        formData.append("account_balace", window.document.getElementById("currency_propose_input").value.replaceAll(",",""));
     }
 
     if(InUpdateMode==true) {
@@ -1091,7 +1093,7 @@ async function OpenTakeCurrencyDialog(e,order_id,value,opration,most_cad,most_ir
 
         window.document.getElementById("account_number").disabled = false;
         window.document.getElementById("account_clear_code").disabled = true;
-        window.document.getElementById("account_currency_type").value="IRR";
+        window.document.getElementById("account_currency_type").value="CAD";
         window.document.getElementById("account_clear_code").value="-";
 
         document.getElementById('currency_propose_input').value = most_irr;
@@ -1107,11 +1109,11 @@ async function OpenTakeCurrencyDialog(e,order_id,value,opration,most_cad,most_ir
     {
         window.document.getElementById("account_number").disabled = true;
         window.document.getElementById("account_clear_code").disabled = false;
-        window.document.getElementById("account_currency_type").value="CAD";
+        window.document.getElementById("account_currency_type").value="IRR";
         window.document.getElementById("account_number").value="-";
 
-        document.getElementById('currency_propose_input').value = most_irr;
-        document.getElementById('currency_value').value = most_cad;
+        document.getElementById('currency_propose_input').value = most_cad;
+        document.getElementById('currency_value').value = most_irr;
 
         window.document.getElementById("NewOrderDialogCommissionBottomFinalPAY").innerText="Pay Now : "+formatNumberWithCommas(most_cad)+" CAD";
 
