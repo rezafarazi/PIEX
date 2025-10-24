@@ -70,7 +70,7 @@ public class ExchangeOrders_Repo implements IExchangeOrder
     public List<exchange_orders_tbl> GetUserOrders(int user_id) {
         try(Session session=sessionFactory.openSession())
         {
-            return session.createQuery("FROM exchange_orders_tbl Order WHERE Order.user_id.id=:user_id OR Order.seller_user_id.id=:user_id").setParameter("user_id",user_id).list();
+            return session.createQuery("FROM exchange_orders_tbl Order WHERE Order.user_id.id=:user_id OR Order.seller_user_id.id=:user_id ORDER BY Order.id desc ").setParameter("user_id",user_id).list();
         }
     }
 
