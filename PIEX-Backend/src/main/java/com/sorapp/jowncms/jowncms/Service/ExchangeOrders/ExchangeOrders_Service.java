@@ -185,6 +185,7 @@ public class ExchangeOrders_Service
             MainTransaction.setStatus("0");
             MainTransaction.setUser_id(UserData);
             MainTransaction.setOrder_id(NOrder);
+            MainTransaction.setDiscription(receiptnumber);
             MainTransaction.setReceipt_code(receiptnumber);
             MainTransaction.setEq_cad(NOrder.getMostpay_cad());
             MainTransaction.setEq_irr(NOrder.getMostpay_irr());
@@ -633,6 +634,7 @@ public class ExchangeOrders_Service
         MainTransaction.setUser_id(UserData);
         MainTransaction.setOrder_id(Order);
         MainTransaction.setReceipt_code(receipt_code);
+        MainTransaction.setDiscription(receipt_code);
 
         if(Order.getOpration().equals("Sell"))
         {
