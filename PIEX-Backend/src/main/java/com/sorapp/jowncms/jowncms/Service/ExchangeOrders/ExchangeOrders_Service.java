@@ -99,6 +99,7 @@ public class ExchangeOrders_Service
             JReceipts.put(JReceipt);
 
             account.setReceipt_code(JReceipts.toString());
+            account.setAccount_status("WaitForAdminCheck");
             ExchangeAccountRepo.GetUpdateExchangeAccount(account);
 
 
