@@ -28,7 +28,7 @@
                             </thead>
                             <tbody>
 
-                                <tr th:each="Order:${Orders}">
+                                <tr th:each="Order:${Orders}" th:if="${Order.getSeller_account_id().getAccount_status().equals('Active') || Order.getAccount_id().getAccount_status().equals('Active')}">
                                     <td th:text="${Order.getId()}"/>
                                     <td th:text='${Order.getEdit_datetime().split(":")[0]}'/>
                                     <td th:text="${Order.getOpration()}"/>
