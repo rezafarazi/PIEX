@@ -13525,3 +13525,16 @@ dl {
   flex-grow: 1; }
 
 /*# sourceMappingURL=style.css.map */
+
+.payment_rows_in_bankaccount
+{
+  display: ruby-text;
+}
+
+@media screen and (max-width: 1024px)
+{
+  .payment_rows_in_bankaccount
+  {
+    display: block;
+  }
+}

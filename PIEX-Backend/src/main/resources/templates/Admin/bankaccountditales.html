@@ -131,7 +131,7 @@
               <div class="form-group" th:each="receipt : ${bankditales.getReceipt_code2()}">
                 <label>Receipt Codes : </label>
                 <label>
-                  <span>
+                  <span class="payment_rows_in_bankaccount">
                       Code: <span th:text="${receipt.get('code')}"></span> -
                       Currency: <span th:text="${receipt.get('currency')}"></span> -
                       Value: <span th:text="${receipt.get('value')}"></span> -
