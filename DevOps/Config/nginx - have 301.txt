@@ -35,6 +35,18 @@ server {
     ssl_protocols TLSv1.2 TLSv1.3;
     ssl_ciphers HIGH:!aNULL:!MD5;
     
+    add_header X-Frame-Options "SAMEORIGIN" always;
+    # add_header X-Frame-Options "ALLOW-FROM https://yourdomain.com" always;
+    
+    add_header Content-Security-Policy "frame-ancestors 'self' https://www.piexchange.ca https://piexchange.ca" always;
+    
+    add_header Access-Control-Allow-Origin "https://www.piexchange.ca" always;
+    add_header Access-Control-Allow-Methods "GET, POST, OPTIONS" always;
+    add_header Access-Control-Allow-Headers "Origin, Content-Type, Accept, Authorization" always;
+    add_header Access-Control-Allow-Credentials "true" always;
+    
+    proxy_cookie_path / "/; SameSite=None; Secure";
+    
     error_page 404 /Error/404;
     error_page 500 /Error/500;
     error_page 504 /Error/504;
@@ -50,6 +62,10 @@ server {
         proxy_set_header X-Forwarded-Proto $scheme;
         proxy_set_header Referer $http_referer;
         
+        proxy_hide_header X-Frame-Options;
+        proxy_set_header X-Forwarded-Host $host;
+        proxy_set_header X-Forwarded-Server $host;
+        
         # Timeouts
         proxy_connect_timeout 60s;
         proxy_send_timeout 90s;
@@ -57,6 +73,16 @@ server {
         send_timeout 90s;
         
         proxy_intercept_errors on;
+    }
+    
+    location @options {
+        add_header Access-Control-Allow-Origin "https://www.piexchange.ca" always;
+        add_header Access-Control-Allow-Methods "GET, POST, OPTIONS" always;
+        add_header Access-Control-Allow-Headers "Origin, Content-Type, Accept, Authorization" always;
+        add_header Access-Control-Max-Age 3600 always;
+        add_header Content-Length 0 always;
+        add_header Content-Type text/plain always;
+        return 204;
     }
     
     location /Error/ {
