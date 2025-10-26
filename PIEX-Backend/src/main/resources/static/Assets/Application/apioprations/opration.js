@@ -24,6 +24,8 @@ function close_dialog(e)
 {
     InUpdateMode=false;
 
+    window.document.getElementById("exchange_bank_account_save_button").onclick = GetAddNewBankAccountHandle;
+
     var dialog_background_size=window.document.getElementById("dialog_background_size");
     var aj_dialog_content=window.document.getElementById("aj_dialog_content");
     var aj_dialog_new_order=window.document.getElementById("aj_dialog_new_order");
@@ -661,6 +663,50 @@ function GetAddNewBankAccount(e)
     aj_dialog_new_edit_bank_account.style.display="block";
 }
 
+async function ChangeBankAccountDitalesEvent(e)
+{
+
+    try {
+        const formData = new FormData();
+
+        if (InUpdateMode) {
+            formData.append('id', UpdateItemId);
+        }
+
+        formData.append('account_title', document.getElementById('account_title').value.replaceAll(",", "").trim());
+        formData.append('account_e_transfer', document.getElementById('account_number').value.replaceAll(",", "").trim());
+        formData.append('account_shaba', document.getElementById('account_clear_code').value.replaceAll(",", "").trim());
+        formData.append('account_username', document.getElementById('account_user_name').value.trim());
+
+        // Send to API
+        const response = await sendChangeBankAccountDitales(formData);
+
+        // Restore button state
+        // saveButton.textContent = originalText;
+        // saveButton.disabled = false;
+
+        if (response.status === '200') {
+            if (BankAccountFilled) {
+                NewBankAccountId = JSON.parse(response.data).id;
+                //console.log(NewBankAccountId);
+
+                return;
+            } else {
+                // Redirect with success message
+                const currentUrl = window.location.href.split('?')[0]; // Remove existing query params
+                const newUrl = `${currentUrl}?message=Operation is Successful.`;
+                window.location.href = newUrl;
+            }
+        } else {
+            throw new Error(response.status_message || 'Failed to save account information,Check KYC');
+        }
+    }
+    catch (e) {
+        console.log("Error : "+e.message)
+    }
+
+}
+
 var BankAccountFilled = false;
 async function GetAddNewBankAccountHandle(e)
 {
@@ -798,7 +844,10 @@ async function GetBankAccountDitalesDialog(e,id)
         // console.log("ok");
         // Fill the form with the data
         fillEditForm(JSON.parse(response.data));
-        // console.log("yes");
+
+
+        window.document.getElementById("exchange_bank_account_save_button").onclick = ChangeBankAccountDitalesEvent;
+
 
         var aj_dialog_new_edit_bank_account = window.document.getElementById("aj_dialog_new_edit_bank_account");
         aj_dialog_new_edit_bank_account.style.display = "block";
@@ -813,17 +862,22 @@ async function GetBankAccountDitalesDialog(e,id)
 // Function to fill edit form with data
 function fillEditForm(accountData) {
 
-    window.document.getElementById("account_title").value=accountData.account_title;
-    window.document.getElementById("account_number").value=accountData.account_number;
-    window.document.getElementById("account_clear_code").value=accountData.account_clear_code;
-    window.document.getElementById("account_location").value=accountData.account_location;
-    window.document.getElementById("account_user_name").value=accountData.account_user_name;
-    window.document.getElementById("account_status").value=accountData.account_status;
-    window.document.getElementById("account_currency_type").value=accountData.account_currency_type;
-    // window.document.getElementById("account_balance").value=accountData.account_balance;
+    try {
+        UpdateItemId = accountData.id;
+        InUpdateMode = true;
 
-    UpdateItemId=accountData.id;
-    InUpdateMode=true;
+        window.document.getElementById("account_user_name").value = accountData.account_user_name;
+        window.document.getElementById("account_title").value = accountData.account_title;
+        window.document.getElementById("account_number").value = accountData.e_transfer;
+        window.document.getElementById("account_clear_code").value = accountData.shaba;
+        window.document.getElementById("account_location").value = accountData.account_location;
+        window.document.getElementById("account_status").value = accountData.account_status;
+        window.document.getElementById("account_currency_type").value = accountData.account_currency_type;
+        // window.document.getElementById("account_balance").value=accountData.account_balance;
+    }
+    catch (e) {
+        console.log("Error "+e);
+    }
 }
 
 // Validation function
@@ -928,6 +982,28 @@ async function sendBankAccountDataToAPI(formData) {
 
         return await response.json();
     }
+
+}
+
+
+async function sendChangeBankAccountDitales(formData) {
+
+    const API_URL = '/api/v1/GetUpdateBankAccountDitales';
+
+    const response = await fetch(API_URL, {
+        headers: {
+            "auth": getAuthCookie('auth')
+        },
+        method: 'POST',
+        body: formData
+    });
+
+    if (!response.ok) {
+        const errorData = await response.json().catch(() => ({}));
+        throw new Error(errorData.status_message || `HTTP error! status: ${response.status}`);
+    }
+
+    return await response.json();
 
 }
 

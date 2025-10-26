@@ -27,7 +27,7 @@ public class AppBankAccountApiController
 
 
     @PostMapping("GetAddNewBankAccount")
-    public ResponseEntity<?> GetAddNewOrder(HttpServletRequest request, HttpServletResponse response,
+    public ResponseEntity<?> GetAddNewBankAccount(HttpServletRequest request, HttpServletResponse response,
                                             @RequestParam String account_title,@RequestParam String account_e_transfer,
                                             @RequestParam String account_shaba,@RequestParam String account_location,
                                             @RequestParam String aacount_user_name,@RequestParam String account_status,
@@ -60,7 +60,7 @@ public class AppBankAccountApiController
 
 
     @PostMapping("GetUpdateBankAccount")
-    public ResponseEntity<?> GetAddNewOrder(HttpServletRequest request, HttpServletResponse response,@RequestParam String id,
+    public ResponseEntity<?> GetUpdateBankAccount(HttpServletRequest request, HttpServletResponse response,@RequestParam String id,
                                             @RequestParam String account_title,@RequestParam String account_number,
                                             @RequestParam String account_clear_code,@RequestParam String account_location,
                                             @RequestParam String aacount_user_name,@RequestParam String account_status,
@@ -69,6 +69,34 @@ public class AppBankAccountApiController
 
         //Get add new user
         boolean result = ExchangeAccountService.GetUpdateAccount(request,Long.parseLong(id),account_title,account_number,account_clear_code,account_location,aacount_user_name,account_status,account_currency_type,account_balace);
+
+        if(result)
+        {
+            Map<String,String> Result=new HashMap<>();
+            Result.put("status","200");
+            Result.put("status_message","OK");
+            return ResponseEntity.status(HttpStatus.OK).body(Result);
+        }
+        else
+        {
+            Map<String,String> Result=new HashMap<>();
+            Result.put("status","500");
+            Result.put("status_message","Unable to add a new account.");
+            return ResponseEntity.status(HttpStatus.OK).body(Result);
+        }
+
+    }
+
+
+
+    @PostMapping("GetUpdateBankAccountDitales")
+    public ResponseEntity<?> GetUpdateBankAccountDitales(HttpServletRequest request, HttpServletResponse response,@RequestParam String id,
+                                                         @RequestParam String account_title,@RequestParam String account_e_transfer,
+                                                         @RequestParam String account_shaba,@RequestParam String account_username)
+    {
+
+        //Get add new user
+        boolean result = ExchangeAccountService.GetUpdateAccountDitales(request,Long.parseLong(id),account_title,account_e_transfer,account_shaba,account_username);
 
         if(result)
         {

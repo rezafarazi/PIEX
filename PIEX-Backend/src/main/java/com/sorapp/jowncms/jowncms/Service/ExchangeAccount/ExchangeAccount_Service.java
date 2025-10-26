@@ -134,6 +134,43 @@ public class ExchangeAccount_Service
 
 
 
+
+    public boolean GetUpdateAccountDitales(HttpServletRequest request,long id,String account_title,String account_e_transfer, String account_shaba, String account_username)
+    {
+        try {
+
+            users_tbl UserData = UserAuthApiCheckMiddleware.UserAuth(request);
+
+            if(UserData!=null)
+            {
+                if(!UserData.getStatus().equals("InactiveFromAdmin"))
+                {
+                    //Get create instance
+                    exchange_account_tbl NAccount = ExchangeAccount.GetExchangeAccountById(id);
+                    NAccount.setAccount_title(account_title);
+                    NAccount.setE_transfer(account_e_transfer);
+                    NAccount.setShaba(account_shaba);
+                    NAccount.setAccount_user_name(account_username);
+
+                    NAccount.setAccount_last_edit_datetime(DateTime.GetCurrentDateTime());
+
+                    //get add new done
+                    ExchangeAccount.GetUpdateExchangeAccount(NAccount);
+
+                    return true;
+                }
+            }
+        }
+        catch (Exception e)
+        {
+            System.out.println("Error : "+e.getMessage());
+        }
+
+        return false;
+    }
+
+
+
     public boolean GetUpdateAccountBalance(HttpServletRequest request,long id, String account_balace)
     {
         try {
