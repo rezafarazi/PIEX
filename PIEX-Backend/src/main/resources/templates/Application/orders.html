@@ -55,7 +55,7 @@
                                             <button type="button" class="btn p-0 hide-arrow" data-bs-toggle="dropdown" aria-expanded="false">
                                                 <i class="mdi mdi-dots-vertical"></i>
                                             </button>
-                                            <div class="dropdown-menu" style="">
+                                            <div class="dropdown-menu dropdown-menu-one-item">
                                                 <a class="dropdown-item" target="_blank" th:attr="data-dialog-text=${Order.getId()},data-dialog-value=${Order.getTotal_value()},data-dialog-opration=${Order.getOpration()},data-dialog-getmostpay_cad=${Order.getMostpay_cad()},data-dialog-getmostpay_irr=${Order.getMostpay_irr()}" onclick="OpenTakeCurrencyDialog(this,this.getAttribute('data-dialog-text'),this.getAttribute('data-dialog-value'),this.getAttribute('data-dialog-opration'),this.getAttribute('data-dialog-getmostpay_cad'),this.getAttribute('data-dialog-getmostpay_irr'))">
                                                     <i class="mdi mdi-bank action-menu-item-icon"></i>Receive
                                                 </a>
@@ -83,6 +83,15 @@
             </div>
         </div>
     </div>
+
+    <style th:if="${Orders.size()==1}">
+
+        .dropdown-menu-one-item
+        {
+            top: -100px !important;
+        }
+
+    </style>
 
 </div>
 

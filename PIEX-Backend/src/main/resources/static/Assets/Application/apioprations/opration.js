@@ -359,7 +359,7 @@ function CalculateCommission(e)
     var propose_title = window.document.getElementById("currency_propose_title");
 
     // Auto-format CAD amounts
-    formatCADInput(amountInput);
+    //formatCADInput(amountInput);
 
     const amount = parseFloat(amountInput.value.replaceAll(",",""));
     const currencyType = currencyTypeSelect.value.replaceAll(",","");

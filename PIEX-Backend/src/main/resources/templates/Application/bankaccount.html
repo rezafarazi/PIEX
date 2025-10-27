@@ -54,7 +54,7 @@
                                             <button type="button" class="btn p-0 hide-arrow" data-bs-toggle="dropdown">
                                                 <i class="mdi mdi-dots-vertical"></i>
                                             </button>
-                                            <div class="dropdown-menu">
+                                            <div class="dropdown-menu dropdown-menu-one-item">
                                                 <a th:attr="data-dialog-text=${Account.getId()}" onclick="GetBankAccountDitalesDialog(this, this.getAttribute('data-dialog-text'))" class="dropdown-item">
                                                     <i class="mdi mdi-table-edit action-menu-item-icon"></i>Edit
                                                 </a>
@@ -83,6 +83,16 @@
                 </div>
             </div>
         </div>
+
+        <style th:if="${UserBankAccounts.size()==1}">
+
+            .dropdown-menu-one-item
+            {
+                top: -100px !important;
+            }
+
+        </style>
+
     </div>
 </div>
 
