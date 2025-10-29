@@ -52,7 +52,7 @@
                   <td th:text="${Account.getId()}"/>
                   <td th:text="${Account.getAccount_user_name()}"/>
                   <td th:text="${Account.getAccount_currency_type()}"/>
-                  <td th:text="${Account.getAccount_balance_string()}"/>
+                  <td th:text="${#numbers.formatDecimal(Account.getAccount_balance_string(), 0, 'COMMA', 0, 'POINT')}"/>
 
 
                   <td th:switch="${Account?.getAccount_status}">

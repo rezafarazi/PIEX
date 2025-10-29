@@ -134,7 +134,7 @@
                   <span class="payment_rows_in_bankaccount">
                       Code: <span th:text="${receipt.get('code')}"></span> -
                       Currency: <span th:text="${receipt.get('currency')}"></span> -
-                      Value: <span th:text="${receipt.get('value')}"></span> -
+                      Value: <span th:text="${#numbers.formatDecimal(receipt.get('value'), 0, 'COMMA', 0, 'POINT')}"></span> -
                       Status: <span th:text="${receipt.get('status')}"></span>
                       <div style="display: ruby;" th:if="${receipt.get('status').contains('Wait')}">
                           <a th:href="${'/Admin/Panel/BankAccount/Check/'+ bankditales.getId() + '/' + receipt.get('code')}" class="col-md-3 btn-success" style="border-radius: 10px;display: flex;justify-content: center;align-items: center;margin: 10px;padding: 8px;font-size: 10px;">Check</a>

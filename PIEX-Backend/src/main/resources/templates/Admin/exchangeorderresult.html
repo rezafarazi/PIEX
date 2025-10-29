@@ -63,7 +63,7 @@
                 <td th:unless="${Order.getSeller_user_id()!=null}" th:text="${Order.getUser_id().getFamily()}"/>
 
 
-                <td th:text="${Order.getTotal_value()}"/>
+                <td th:text="${#numbers.formatDecimal(Order.getTotal_value(), 0, 'COMMA', 0, 'POINT')}"/>
                 <td th:text="${Order.getPayment_status()}">
 <!--                <td>-->
 <!--                  <i th:onclick="Open_Link_Dialog(this, window.location.protocol + '//' + window.location.host + '/Admin/Panel/ExchangeOrders/Comission/[[${Order.getId()}]]')"><i class="mdi mdi-file" style="font-size: 20px;cursor: pointer;"></i></i>-->

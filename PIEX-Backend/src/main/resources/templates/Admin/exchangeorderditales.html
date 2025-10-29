@@ -61,7 +61,7 @@
             <div class="col-md-6">
               <div class="form-group">
                 <label>CAD Payment : </label>
-                <label th:text="${order.getMostpay_cad()}"/>
+                <label th:text="${#numbers.formatDecimal(order.getMostpay_cad(), 0, 'COMMA', 0, 'POINT')}"/>
               </div>
             </div>
 
@@ -69,7 +69,7 @@
             <div class="col-md-6">
               <div class="form-group">
                 <label>IRR Payment : </label>
-                <label th:text="${order.getMostpay_irr()}"/>
+                <label th:text="${#numbers.formatDecimal(order.getMostpay_irr(), 0, 'COMMA', 0, 'POINT')}"/>
               </div>
             </div>
           </div>
@@ -87,7 +87,7 @@
             <div class="col-md-6">
               <div class="form-group">
                 <label>Value : </label>
-                <label th:text="${order.getTotal_value()}"/>
+                <label th:text="${#numbers.formatDecimal(order.getTotal_value(), 0, 'COMMA', 0, 'POINT')}"/>
               </div>
             </div>
           </div>
