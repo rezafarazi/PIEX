@@ -284,6 +284,11 @@ public class ExchangeAccount_Service
             // Fetch transactions
             List<exchange_transactions_tbl> transactions = ExchnageTransaction.GetTransactionsFromReceiptCode(receipt);
 
+
+            // Get and update exchange account
+            exchange_account_tbl account = ExchangeAccount.GetExchangeAccountById(bankId);
+            account.setAccount_last_edit_datetime(DateTime.GetCurrentDateTime());
+
             if (transactions.isEmpty()) {
                 return false;
             }
@@ -295,14 +300,22 @@ public class ExchangeAccount_Service
                 return false;
             }
 
+            String TransactionValue="0.0";
+
             for (exchange_transactions_tbl transaction : transactions) {
                 transaction.setStatus(transactionStatus);
                 ExchnageTransaction.GetSubmitTransaction(transaction);
-            }
 
-            // Get and update exchange account
-            exchange_account_tbl account = ExchangeAccount.GetExchangeAccountById(bankId);
-            account.setAccount_last_edit_datetime(DateTime.GetCurrentDateTime());
+                if(!transaction.getDiscription().equals("Commission")) {
+                    if (account.getAccount_currency_type().equals("CAD")) {
+                        if (Float.parseFloat(TransactionValue) < Float.parseFloat(transaction.getEq_cad()))
+                            TransactionValue = transaction.getEq_cad();
+                    } else if (account.getAccount_currency_type().equals("IRR")) {
+                        if (Float.parseFloat(TransactionValue) < Float.parseFloat(transaction.getEq_irr()))
+                            TransactionValue = transaction.getEq_irr();
+                    }
+                }
+            }
 
             // Update receipt status
             updateReceiptStatus(account, receipt, status);
@@ -310,18 +323,19 @@ public class ExchangeAccount_Service
             // Handle rejection-specific logic
             if ("Reject".equals(status))
             {
-                float sumAllTransactions = 0;
-                for (exchange_transactions_tbl transaction : transactions) {
-                    if (!"Commission".equals(transaction.getDiscription())) {
-                        if(account.getAccount_currency_type().equals("CAD")) {
-                            sumAllTransactions += Float.parseFloat(transaction.getEq_cad());
-                        }
-                        else if(account.getAccount_currency_type().equals("IRR")){
-                            sumAllTransactions += Float.parseFloat(transaction.getEq_irr());
-                        }
-                    }
-                }
+//                float sumAllTransactions = 0;
+//                for (exchange_transactions_tbl transaction : transactions) {
+//                    if (!"Commission".equals(transaction.getDiscription())) {
+//                        if(account.getAccount_currency_type().equals("CAD")) {
+//                            sumAllTransactions += Float.parseFloat(transaction.getEq_cad());
+//                        }
+//                        else if(account.getAccount_currency_type().equals("IRR")){
+//                            sumAllTransactions += Float.parseFloat(transaction.getEq_irr());
+//                        }
+//                    }
+//                }
 
+                float sumAllTransactions = Float.parseFloat(TransactionValue.toString());
                 account.setAccount_balance(account.getAccount_balance() - sumAllTransactions);
 
             }

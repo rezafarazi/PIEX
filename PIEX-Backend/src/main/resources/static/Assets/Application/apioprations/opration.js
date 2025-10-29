@@ -110,6 +110,9 @@ function GetChangeOrderOprationEvent(e)
             }
         }
     }
+
+    //Get calculate
+    CalculateCommission(this);
 }
 
 
@@ -366,7 +369,7 @@ function CalculateCommission(e)
 
     // Validate input
     if (isNaN(amount) || amount <= 0) {
-        alert("Please enter a valid positive amount");
+        // alert("Please enter a valid positive amount");
         return;
     }
 
