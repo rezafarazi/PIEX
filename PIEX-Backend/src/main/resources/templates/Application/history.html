@@ -41,7 +41,7 @@
                                         <div th:case='${Order.getPayment_status().equals("Matched")}' class="badge badge-outline-success">Matched</div>
                                         <div th:case='${Order.getPayment_status().equals("Over")}' class="badge badge-outline-success">Done</div>
                                         <div th:case='${Order.getPayment_status().equals("Cancel")}' class="badge badge-outline-danger">Cancel</div>
-                                        <div th:case='${Order.getPayment_status().equals("CancelFromAdmin")}' class="badge badge-outline-danger">Cancel From Adminside</div>
+                                        <div th:case='${Order.getPayment_status().equals("CancelFromAdmin")}' class="badge badge-outline-danger">Canceled</div>
                                     </td>
                                     <td th:text="${Order.getComission()}"/>
 <!--                                    <td>-->
