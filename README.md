@@ -1,83 +1,132 @@
-# PIEX Exchange Platform
+# PIEX Exchange — piexchange.ca
 
-PIEX is a web-based exchange platform for managing currency transactions, user wallets, KYC, notifications, and reporting. The project consists of a frontend (HTML/CSS/JS) and a backend (Spring Boot, Hibernate, MySQL).
+**PIEX Exchange** is a secure, web-based currency exchange platform for managing exchange orders, user wallets, KYC verification, notifications, and reporting. This repository contains the source code for the PIEX platform, including the web dashboard and backend services that power [piexchange.ca](https://piexchange.ca) and the PIEX web app at [app.piexchange.ca](https://app.piexchange.ca).
+
+[![Website](https://img.shields.io/badge/Website-piexchange.ca-0A66C2?style=for-the-badge&logo=google-chrome&logoColor=white)](https://piexchange.ca)
+[![Web App](https://img.shields.io/badge/Web%20App-app.piexchange.ca-1E8E3E?style=for-the-badge&logo=google-chrome&logoColor=white)](https://app.piexchange.ca)
+[![Platform](https://img.shields.io/badge/Platform-PIEX%20Exchange-111827?style=for-the-badge)](https://piexchange.ca)
+
+## Official Links
+
+- **Website:** [https://piexchange.ca](https://piexchange.ca)
+- **Web App:** [https://app.piexchange.ca](https://app.piexchange.ca)
+- **Repository:** [https://github.com/rezafarazi/PIEX](https://github.com/rezafarazi/PIEX)
+
+## About PIEX Exchange
+
+**PIEX (PIEX Exchange)** is built to streamline digital currency exchange operations with a clear user experience and an admin-ready workflow. The platform available at **piexchange.ca** and **app.piexchange.ca** brings together exchange requests, wallet management, identity verification (KYC), and operational reporting in one place.
+
+Whether you are looking for **PIEX Exchange**, **piexchange.ca**, or the **PIEX app at app.piexchange.ca**, this repository is the official codebase behind the PIEX platform.
+
+## Key Features
+
+- **Exchange Orders:** Create and manage currency exchange requests and order workflows.
+- **Transaction Management:** Track transaction history and status in real time.
+- **Wallet & Credits:** Manage user balances, wallet activity, and credit operations.
+- **KYC Verification:** Collect and review Know Your Customer (KYC) information and documents.
+- **Notifications:** Deliver system messages and user notifications.
+- **Reports & Analytics:** View operational reports and exchange activity insights.
+- **User & Admin Dashboards:** Dedicated interfaces for users and administrators.
+- **Bank & Profile Management:** Manage banking details and user profile information.
+
+## Tech Stack
+
+| Layer | Technologies |
+|---|---|
+| **Frontend** | HTML5, CSS3, JavaScript, Bootstrap 5, jQuery, Chart.js |
+| **Backend** | Java, Spring Boot, Hibernate |
+| **Database** | MySQL |
+| **Build & Tooling** | Maven, npm, Gulp |
 
 ## Project Structure
 
-```
+```text
 PIEX/
-  ├── *.html                # Frontend pages (Dashboard, Wallet, KYC, Transactions, etc.)
-  ├── assets/               # CSS, images, JS, vendor libraries
-  ├── bb/                   # Additional dashboard templates
-  ├── gulpfile.js           # Frontend build tasks
-  ├── package.json          # Frontend dependencies
-PIEX-Backend/
-  ├── src/                  # Java backend source code
-  ├── DB/                   # Database scripts
-  ├── pom.xml               # Maven configuration
-  ├── README.md             # Backend setup instructions
-SpringPiEx/
-  ├── ...                   # Additional resources
+├── PIEX/                    # Frontend web dashboard (PIEX app UI)
+│   ├── index.html           # Main dashboard
+│   ├── Exchange.html        # Exchange page
+│   ├── Wallet.html          # Wallet management
+│   ├── Transactions.html    # Transaction history
+│   ├── KYC.html             # KYC verification
+│   ├── Notifications.html   # Notifications
+│   ├── Reports.html         # Reports and analytics
+│   ├── Bank.html            # Bank details
+│   ├── orders.html          # Orders
+│   ├── assets/              # CSS, JS, images, vendor libraries
+│   └── gulpfile.js          # Frontend build tasks
+├── PIEX-Backend/            # Spring Boot backend service
+│   ├── src/                 # Java source code
+│   ├── DB/                  # Database scripts
+│   └── pom.xml              # Maven configuration
+├── DB/                      # Database resources
+├── DevOps/                  # Deployment and operations resources
+├── PIEX_splash/             # Splash/landing assets
+└── README.md
 ```
-
-## Features
-
-- Currency exchange orders and transaction management
-- User wallet and credit system
-- KYC (Know Your Customer) form and status tracking
-- Notifications and system messages
-- Admin and user dashboards
-- Reports and analytics
 
 ## Getting Started
 
 ### Prerequisites
 
-- JDK 1.9+
-- Maven
-- MySQL
+- **JDK 9+** (for the backend)
+- **Maven**
+- **MySQL**
+- **Node.js & npm** (for frontend asset builds)
 
-### Backend Setup
+### 1. Clone the Repository
 
-1. **Clone the repository:**
-   ```sh
-   git clone https://github.com/rezafarazi/SpringCms.git
-   ```
-2. **Install MySQL and create a database.**
-3. **Import the database schema:**
-   - Use `DB/jowncms_db.sql` to initialize the database.
-4. **Configure Hibernate:**
-   - Edit `hibernate.cfg.xml` with your DB credentials.
-5. **Build and run the backend:**
-   ```sh
-   mvn spring-boot:run
-   ```
+```bash
+git clone https://github.com/rezafarazi/PIEX.git
+cd PIEX
+```
 
-See [PIEX-Backend/README.md](PIEX-Backend/README.md) for detailed backend instructions.
+### 2. Backend Setup (Spring Boot)
 
-### Frontend Setup
+1. Create a MySQL database for PIEX.
+2. Import the database schema from `PIEX-Backend/DB/jowncms_db.sql`.
+3. Configure your database connection in the backend Hibernate configuration (`hibernate.cfg.xml`).
+4. Run the backend:
 
-1. **Install Node.js dependencies:**
-   ```sh
-   npm install
-   ```
-2. **Build frontend assets:**
-   ```sh
-   npm run build
-   ```
-3. **Open `index.html` or other HTML files in your browser.**
+```bash
+cd PIEX-Backend
+mvn spring-boot:run
+```
+
+For more backend details, see [`PIEX-Backend/README.md`](PIEX-Backend/README.md).
+
+### 3. Frontend Setup
+
+1. Install frontend dependencies:
+
+```bash
+cd PIEX
+npm install
+```
+
+2. Build frontend assets (optional, for development workflow):
+
+```bash
+npm run build
+```
+
+3. Open `PIEX/index.html` in a browser, or serve the `PIEX/` directory with a local web server.
 
 ## Usage
 
-- Access the dashboard via `index.html`.
-- Manage transactions, wallet, KYC, and notifications from the sidebar menu.
-- Admin features are available in the backend and via dedicated dashboard pages.
+- Open the PIEX dashboard from `PIEX/index.html`.
+- Use the sidebar to access **Exchange**, **Wallet**, **Transactions**, **KYC**, **Notifications**, **Reports**, and **Profile**.
+- Admin and operational workflows are supported through the backend and dashboard pages.
 
-## Technologies
+## SEO & Brand Keywords
 
-- **Frontend:** HTML, CSS, JavaScript, Bootstrap, Material Design Icons
-- **Backend:** Java, Spring Boot, Hibernate, MySQL
-- **Build Tools:** Maven, Gulp, npm
+PIEX Exchange • piexchange.ca • app.piexchange.ca • PIEX currency exchange platform • PIEX web app • PIEX dashboard
+
+## Contact & Official Website
+
+For the official PIEX Exchange platform, visit:
+
+- [https://piexchange.ca](https://piexchange.ca)
+- [https://app.piexchange.ca](https://app.piexchange.ca)
 
 ## License
 
@@ -85,4 +134,4 @@ See [PIEX-Backend/README.md](PIEX-Backend/README.md) for detailed backend instru
 
 ---
 
-Powered
+**PIEX Exchange** — [piexchange.ca](https://piexchange.ca) | [app.piexchange.ca](https://app.piexchange.ca)
