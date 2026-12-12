@@ -17,7 +17,7 @@ public class Mail {
         mailSender.setHost("mail12.ezhostingserver.com");
         mailSender.setPort(587);
         mailSender.setUsername("noreply@piexchange.ca");
-        mailSender.setPassword("CHANGE_ME_SMTP_PASSWORD");
+        mailSender.setPassword(System.getenv().getOrDefault("SMTP_PASSWORD", ""));
 
         Properties props = mailSender.getJavaMailProperties();
         props.put("mail.transport.protocol", "smtp");

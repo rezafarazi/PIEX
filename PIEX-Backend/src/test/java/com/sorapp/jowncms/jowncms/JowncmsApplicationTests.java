@@ -16,7 +16,7 @@ class JowncmsApplicationTests {
 //		mail.SendSimpleEmail("test@example.com","reza test message","000000000000000");
 
 
-//		Assert.isTrue(new Mail().SendVerifyEmail("test@example.com","1020315"));
+//		Assert.isTrue(new Mail().SendVerifyEmail("test@example.com","0000000"));
 
 	}
 

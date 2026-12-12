@@ -23,7 +23,7 @@ public class Mail
             mailSender.setPort(587);
 
             mailSender.setUsername("noreply@boomcam.live");
-            mailSender.setPassword("CHANGE_ME_SMTP_PASSWORD");
+            mailSender.setPassword(System.getenv().getOrDefault("SMTP_PASSWORD", ""));
 
             Properties props = mailSender.getJavaMailProperties();
             props.put("mail.transport.protocol", "smtp");
